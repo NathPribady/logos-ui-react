@@ -36,6 +36,8 @@ npm run docs:build && npm run check
 
 `npm run check` opens the built docs in Chrome. It renders every page on a server and hydrates it in a browser with another language, time zone, theme and screen size; runs axe on every page in light and dark themes; runs the keyboard, pointer and touch interaction checks; and looks for overflow at four sizes, from a 320 px phone to a desktop. It needs Chrome or Chromium installed (`CHROME_PATH` overrides the location).
 
+Text is wider when Inter is missing and a system font takes over, as it is on the CI runner. If you have Inter installed, also run `node scripts/visual-check.mjs --font="DejaVu Sans"` (or another wide font you have, such as Verdana) to see what CI sees.
+
 ## Writing
 
 Docs and messages are in plain English: say what a thing does and what happens next. Demo content must be clearly sample data.

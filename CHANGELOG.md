@@ -34,6 +34,7 @@ A rewrite. The library grows from about 40 components to more than 140, and ever
 - Without a `LocaleProvider`, dates and numbers are formatted as `en` instead of in the browser's language, so a server and a browser always agree. Pass `locale` to follow your visitors.
 - On touch screens buttons and fields are 44 px tall, the smaller controls grow to 36 to 44 px, and fields use 16 px text so iOS does not zoom the page. Small links, sort buttons and close buttons answer on at least 24 px everywhere (WCAG 2.5.8).
 - Vertical `Tabs` become a horizontal list on phones.
+- When a wider system font stands in for Inter on a 320 px screen, the `Navbar` cuts the site name short and `Carousel` dots take a second row, instead of pushing controls off screen.
 - `invalid` sets `aria-invalid` on the control in every field (`Select`, `Combobox`, `MultiSelect`, `SearchInput`, `PasswordInput`, `NumberInput`, `InputOTP`, `FileUpload`, `DateRangePicker`), and is no longer lost inside a `Field` that has no error of its own.
 - A radio group with nothing chosen no longer draws every option as chosen.
 - The package ships type declarations for CommonJS as well as ES modules, and no source maps: 315 kB packed instead of 580 kB.

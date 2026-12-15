@@ -61,9 +61,9 @@ The documentation also has four worked patterns built only from these components
 | `Map`, `MapMarker` | 6.9 kB |
 | `GeoMap` | 4.4 kB |
 | `MessageList`, `Message`, `Bubble`, `MessageInput` | 3.5 kB |
-| Everything | 62.8 kB |
+| Everything | 62.9 kB |
 
-The stylesheet for every component is 24.7 kB gzipped, and each component's styles can be loaded separately. The map and the charts are written from scratch for this library rather than wrapping a map or chart library.
+The stylesheet for every component is 24.8 kB gzipped, and each component's styles can be loaded separately. The map and the charts are written from scratch for this library rather than wrapping a map or chart library.
 
 **Accessible.** The target is WCAG 2.2 AA.
 
