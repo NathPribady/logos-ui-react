@@ -79,9 +79,17 @@ export function Navbar({ brand, end, hideEndOnMobile, menuEnd, label, sticky = t
   );
 }
 
-/** The logo and site name, linking home. */
-export function NavBrand({ className, ...rest }: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
-  return <a className={cx("lg-navbar__brand", className)} {...rest} />;
+/**
+ * The logo and site name, linking home. When the bar runs out of room (a
+ * narrow phone, a wide typeface, a long name) the name is cut short with an
+ * ellipsis; the logo and the controls beside it keep their size.
+ */
+export function NavBrand({ className, children, ...rest }: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
+  return (
+    <a className={cx("lg-navbar__brand", className)} {...rest}>
+      {React.Children.map(children, (child) => (typeof child === "string" || typeof child === "number" ? <span className="lg-navbar__brand-text">{child}</span> : child))}
+    </a>
+  );
 }
 
 export interface NavLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
