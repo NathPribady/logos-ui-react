@@ -46,9 +46,9 @@ jobs:
       - run: npm run check:visual
       # GitHub Pages needs a public repository on the free plan, so a private repository runs every check and skips publishing.
       - if: github.ref == 'refs/heads/main' && !github.event.repository.private
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - if: github.ref == 'refs/heads/main' && !github.event.repository.private
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs/dist
   deploy:
@@ -65,4 +65,4 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
