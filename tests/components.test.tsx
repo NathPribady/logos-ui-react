@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import {
   Accordion, AccordionItem, AlertDialog, Attachment, BarChart, Bubble, Button, Calendar, Checkbox, CodeBlock, Combobox, CopyButton, DataTable, DatePicker, DateRangePicker, Dialog, FacetList, Field, FileUpload, Form, GeoMap,
-  Highlight, Input, InputAddon, InputGroup, InputOTP, Lightbox, LocaleProvider, Map, MapBubbles, MapMarker, Marker, Menu, MenuItem, Message, MessageList, MultiSelect, NativeSelect, NumberInput, Pagination, PasswordInput,
+  Highlight, Input, InputAddon, InputGroup, InputOTP, Lightbox, LocaleProvider, Map, MapBubbles, MapMarker, Marker, Menu, MenuItem, Message, MessageList, MultiSelect, NativeSelect, NavBrand, Navbar, NumberInput, Pagination, PasswordInput,
   MessageInput, Questionnaire, Radio, RadioGroup, Rating, SearchInput, Select, Stepper, Tab, TabList, TabPanel, Tabs, Textarea, Toaster, Trace, TraceStep, Tree, localeId, toast, type Question,
 } from "../src";
 
@@ -61,6 +61,19 @@ describe("Field and Form", () => {
     await user().click(screen.getByRole("button", { name: "Kirim" }));
     expect(onSubmit).toHaveBeenCalledTimes(1);
     expect((onSubmit.mock.calls[0]![0] as FormData).get("name")).toBe("Siti");
+  });
+});
+
+describe("navigation bar", () => {
+  it("wraps the site name so it can be cut short, without changing what the link is called", () => {
+    render(
+      <Navbar label="Main" brand={<NavBrand href="/"><img src="logo.png" alt="" width={28} height={28} />Logos ID</NavBrand>} />,
+    );
+    const brand = screen.getByRole("link", { name: "Logos ID" });
+    // Only the text gives way when the bar runs out of room; the logo is a direct child and keeps its size.
+    expect(brand.querySelector(".lg-navbar__brand-text")).toHaveTextContent("Logos ID");
+    expect(brand.querySelector("img")!.parentElement).toBe(brand);
+    expect(brand.querySelectorAll(".lg-navbar__brand-text")).toHaveLength(1);
   });
 });
 
