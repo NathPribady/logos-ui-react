@@ -1,0 +1,95 @@
+{
+  "name": "@logosid/ui",
+  "version": "0.2.0",
+  "description": "Lightweight, accessible React component library. Designed for Logos ID websites and mobile apps.",
+  "license": "MIT",
+  "homepage": "https://nathpribady.github.io/logos-ui-react/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NathPribady/logos-ui-react.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NathPribady/logos-ui-react/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./css/*": "./dist/css/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsup && node scripts/build-css.mjs",
+    "dev": "node scripts/extract-props.mjs && vite --config docs/vite.config.ts",
+    "docs:build": "node scripts/extract-props.mjs && vite build --config docs/vite.config.ts",
+    "typecheck": "node scripts/extract-props.mjs && tsc --noEmit",
+    "test": "vitest run",
+    "size": "node scripts/size.mjs",
+    "check:a11y": "node scripts/a11y-check.mjs",
+    "check:e2e": "node scripts/e2e-check.mjs && node scripts/e2e-check.mjs --motion",
+    "check:visual": "node scripts/visual-check.mjs && node scripts/visual-check.mjs --theme=dark",
+    "check": "npm run check:ssr && npm run check:a11y && npm run check:e2e && npm run check:visual",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "check:ssr": "node scripts/ssr-check.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "design-system",
+    "accessible",
+    "wcag",
+    "lightweight",
+    "logosid",
+    "date-picker",
+    "map",
+    "charts"
+  ],
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^19.2.8",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "jsdom": "^27.3.0",
+    "playwright-core": "^1.65.2",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "vitest": "^4.0.16",
+    "vitest-axe": "^0.1.0"
+  }
+}
