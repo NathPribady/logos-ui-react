@@ -1,0 +1,35 @@
+.lg-tabs { display: flex; flex-direction: column; gap: var(--lg-space-4); min-width: 0; }
+.lg-tabs__list { position: relative; display: flex; gap: var(--lg-space-1); border-bottom: 1px solid var(--lg-border); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.lg-tabs__list::-webkit-scrollbar { display: none; }
+.lg-tabs__tab {
+  position: relative; display: inline-flex; align-items: center; gap: var(--lg-space-2); flex-shrink: 0; height: 40px; padding: 0 var(--lg-space-3); margin: 0 0 -1px;
+  font: 500 var(--lg-text-sm)/1 var(--lg-font-sans); color: var(--lg-fg-muted); white-space: nowrap;
+  background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; transition: color var(--lg-duration) var(--lg-ease);
+}
+.lg-tabs__tab:hover { color: var(--lg-fg); }
+.lg-tabs__tab[aria-selected="true"] { color: var(--lg-primary); border-bottom-color: var(--lg-primary); }
+.lg-tabs__tab:disabled { color: var(--lg-fg-disabled); cursor: not-allowed; }
+.lg-tabs__tab:focus-visible { outline-offset: -2px; border-radius: var(--lg-radius-sm); }
+.lg-tabs__panel { min-width: 0; }
+.lg-tabs__panel[hidden] { display: none; }
+.lg-tabs__panel:focus-visible { border-radius: var(--lg-radius-sm); }
+
+/* Pills: the selected tab is an inverted pill, so the state survives without colour */
+.lg-tabs[data-variant="pills"] .lg-tabs__list { gap: var(--lg-space-2); border: 0; padding: 2px; }
+.lg-tabs[data-variant="pills"] .lg-tabs__tab { height: 36px; margin: 0; padding: 0 var(--lg-space-4); color: var(--lg-fg-2); border: 1px solid var(--lg-border-strong); border-radius: var(--lg-radius-full); }
+.lg-tabs[data-variant="pills"] .lg-tabs__tab:hover { border-color: var(--lg-border-control); }
+.lg-tabs[data-variant="pills"] .lg-tabs__tab[aria-selected="true"] { color: var(--lg-on-inverse); background: var(--lg-bg-inverse); border-color: var(--lg-bg-inverse); }
+.lg-tabs[data-variant="pills"] .lg-tabs__tab:focus-visible { outline-offset: 2px; border-radius: var(--lg-radius-full); }
+
+/* Side tabs only where there is room for them; the component also switches its arrow keys at this width */
+@media (min-width: 640px) {
+  .lg-tabs[data-orientation="vertical"] { flex-direction: row; gap: var(--lg-space-6); }
+  .lg-tabs[data-orientation="vertical"] .lg-tabs__list { flex-direction: column; flex-shrink: 0; border-bottom: 0; border-left: 1px solid var(--lg-border); overflow: visible; }
+  .lg-tabs[data-orientation="vertical"] .lg-tabs__tab { justify-content: flex-start; margin: 0 0 0 -1px; border-bottom: 0; border-left: 2px solid transparent; }
+  .lg-tabs[data-orientation="vertical"] .lg-tabs__tab[aria-selected="true"] { border-left-color: var(--lg-primary); }
+  .lg-tabs[data-orientation="vertical"] .lg-tabs__panel { flex: 1; }
+  .lg-tabs[data-orientation="vertical"][data-variant="pills"] .lg-tabs__list { border: 0; }
+  .lg-tabs[data-orientation="vertical"][data-variant="pills"] .lg-tabs__tab { border: 1px solid var(--lg-border-strong); margin: 0; }
+}
+@media (pointer: coarse) { .lg-tabs__tab { height: 44px; } .lg-tabs[data-variant="pills"] .lg-tabs__tab { height: 40px; } }
+@media (forced-colors: active) { .lg-tabs__tab[aria-selected="true"] { border-color: Highlight; } }

@@ -1,0 +1,66 @@
+/* Checkbox, Radio and Switch: real inputs, repainted. */
+.lg-check, .lg-switch { display: inline-flex; align-items: flex-start; gap: var(--lg-space-3); font-size: var(--lg-text-sm); line-height: 1.45; color: var(--lg-fg); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lg-check[data-disabled="true"], .lg-switch[data-disabled="true"] { cursor: not-allowed; color: var(--lg-fg-disabled); }
+.lg-check__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lg-check__label { font-weight: 500; }
+.lg-check__desc { font-size: var(--lg-text-sm); color: var(--lg-fg-subtle); font-weight: 400; }
+
+.lg-check__input {
+  -webkit-appearance: none; appearance: none; flex-shrink: 0; display: grid; place-items: center;
+  width: 20px; height: 20px; margin: 0; cursor: inherit;
+  background: var(--lg-bg); border: 1.5px solid var(--lg-border-control); border-radius: 6px;
+  transition: background var(--lg-duration) var(--lg-ease), border-color var(--lg-duration) var(--lg-ease);
+}
+.lg-check__input[type="radio"] { border-radius: 50%; }
+.lg-check__input:hover:not(:disabled) { border-color: var(--lg-primary); }
+.lg-check__input:checked, .lg-check__input[type="checkbox"]:indeterminate { background: var(--lg-primary); border-color: var(--lg-primary); }
+.lg-check__input::before { content: ""; width: 12px; height: 12px; transform: scale(0); transition: transform var(--lg-duration) var(--lg-ease); background: var(--lg-on-primary); }
+.lg-check__input[type="checkbox"]::before { clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%); }
+.lg-check__input[type="checkbox"]:indeterminate::before { clip-path: inset(41% 8% 41% 8%); }
+.lg-check__input[type="radio"]::before { width: 8px; height: 8px; border-radius: 50%; }
+.lg-check__input:checked::before, .lg-check__input[type="checkbox"]:indeterminate::before { transform: scale(1); }
+.lg-check__input:disabled { opacity: 0.5; }
+.lg-check__input[aria-invalid="true"] { border-color: var(--lg-danger); }
+
+.lg-choices { display: flex; flex-direction: column; gap: var(--lg-space-3); }
+.lg-choices[data-orientation="horizontal"] { flex-direction: row; flex-wrap: wrap; gap: var(--lg-space-3) var(--lg-space-6); }
+.lg-choices[data-variant="cards"] { gap: var(--lg-space-2); }
+.lg-choices[data-variant="cards"][data-orientation="horizontal"] > * { flex: 1 1 140px; }
+
+/* Card choice: the whole card is the hit area; selection shows as a 2px brand outline, not colour alone */
+.lg-check[data-card="true"] { display: flex; padding: var(--lg-space-3) var(--lg-space-4); background: var(--lg-bg); border: 1px solid var(--lg-border-strong); border-radius: var(--lg-radius-lg); transition: border-color var(--lg-duration) var(--lg-ease); }
+.lg-check[data-card="true"]:hover:not([data-disabled="true"]) { border-color: var(--lg-border-control); }
+.lg-check[data-card="true"]:has(.lg-check__input:checked) { border-color: var(--lg-primary); box-shadow: inset 0 0 0 1px var(--lg-primary); background: var(--lg-primary-soft); }
+.lg-check[data-card="true"]:has(.lg-check__input:focus-visible) { outline: var(--lg-ring-width) solid var(--lg-ring); outline-offset: var(--lg-ring-offset); }
+.lg-check[data-card="true"] .lg-check__input:focus-visible { outline: none; }
+
+.lg-switch { align-items: center; }
+.lg-switch:has(.lg-check__desc) { align-items: flex-start; }
+.lg-switch[data-label="start"] { display: flex; flex-direction: row-reverse; justify-content: space-between; width: 100%; }
+.lg-switch__input {
+  -webkit-appearance: none; appearance: none; position: relative; flex-shrink: 0; margin: 0; cursor: inherit;
+  width: 40px; height: 24px; border-radius: var(--lg-radius-full);
+  background: var(--lg-border-control); transition: background var(--lg-duration) var(--lg-ease);
+}
+.lg-switch__input::before { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--lg-bg); transition: transform var(--lg-duration) var(--lg-ease); }
+.lg-switch__input:checked { background: var(--lg-primary); }
+.lg-switch__input:checked::before { transform: translateX(16px); }
+.lg-switch__input:disabled { opacity: 0.5; }
+.lg-switch[data-size="sm"] .lg-switch__input { width: 32px; height: 20px; }
+/* The small switch still answers on a 24px tall area */
+.lg-switch[data-size="sm"] .lg-switch__input::after { content: ""; position: absolute; inset: -2px 0; }
+.lg-switch[data-size="sm"] .lg-switch__input::before { width: 14px; height: 14px; }
+.lg-switch[data-size="sm"] .lg-switch__input:checked::before { transform: translateX(12px); }
+
+@media (pointer: coarse) {
+  .lg-check__input { width: 24px; height: 24px; }
+  .lg-check, .lg-switch { min-height: 32px; }
+  .lg-switch__input, .lg-switch[data-size="sm"] .lg-switch__input { width: 48px; height: 28px; }
+  .lg-switch__input::before, .lg-switch[data-size="sm"] .lg-switch__input::before { width: 22px; height: 22px; }
+  .lg-switch__input:checked::before, .lg-switch[data-size="sm"] .lg-switch__input:checked::before { transform: translateX(20px); }
+}
+@media (forced-colors: active) {
+  .lg-check__input, .lg-switch__input { border: 1px solid ButtonText; }
+  .lg-check__input:checked, .lg-switch__input:checked { background: Highlight; }
+  .lg-switch__input::before { background: ButtonText; }
+}

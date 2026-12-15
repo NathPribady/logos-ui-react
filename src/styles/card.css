@@ -1,0 +1,28 @@
+/* Card: a padded, flat surface. Parts stack with an even gap; CardMedia bleeds to the edges. */
+.lg-card { --_pad: var(--lg-space-5); position: relative; display: flex; flex-direction: column; gap: var(--lg-space-3); min-width: 0; padding: var(--_pad); background: var(--lg-bg); border: 1px solid var(--lg-border); border-radius: var(--lg-radius-lg); color: var(--lg-fg); overflow: hidden; }
+.lg-card[data-padding="sm"] { --_pad: var(--lg-space-4); gap: var(--lg-space-2); }
+.lg-card[data-padding="none"] { --_pad: 0px; gap: 0; }
+@media (max-width: 639px) { .lg-card:not([data-padding="none"]) { --_pad: var(--lg-space-4); } }
+.lg-card > * { min-width: 0; }
+.lg-card[data-variant="tinted"] { border-color: var(--lg-primary-border); }
+.lg-card[data-variant="soft"] { background: var(--lg-primary-soft); border-color: var(--lg-primary-border); }
+.lg-card[data-variant="muted"] { background: var(--lg-bg-alt); }
+.lg-card[data-variant="accent"]::before { content: ""; position: absolute; inset-block: 0; left: 0; width: 3px; background: var(--lg-primary); }
+.lg-card__header { display: flex; flex-direction: column; gap: var(--lg-space-1); }
+.lg-card__title { margin: 0; font-size: var(--lg-text-md); font-weight: 600; line-height: var(--lg-leading-snug); color: var(--lg-fg); }
+.lg-card__title a { color: inherit; text-decoration: none; }
+.lg-card__title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lg-card__description { margin: 0; font-size: var(--lg-text-sm); line-height: 1.5; color: var(--lg-fg-muted); }
+.lg-card__footer { display: flex; align-items: center; flex-wrap: wrap; gap: var(--lg-space-2); margin-top: auto; padding-top: var(--lg-space-1); }
+.lg-card__media { display: block; width: calc(100% + var(--_pad) * 2); max-width: none; height: auto; margin-inline: calc(var(--_pad) * -1); object-fit: cover; }
+.lg-card__media:first-child { margin-top: calc(var(--_pad) * -1); }
+.lg-card__media:last-child { margin-bottom: calc(var(--_pad) * -1); }
+
+/* Clickable card: the title's link is stretched over the whole surface, so there is one link with a clear name */
+.lg-card[data-interactive="true"] { transition: border-color var(--lg-duration) var(--lg-ease); }
+.lg-card[data-interactive="true"]:hover { border-color: var(--lg-primary); }
+.lg-card[data-interactive="true"] .lg-card__title a::after { content: ""; position: absolute; inset: 0; }
+.lg-card[data-interactive="true"] .lg-card__title a:focus-visible { outline: none; }
+.lg-card[data-interactive="true"]:has(.lg-card__title a:focus-visible) { border-color: var(--lg-primary); outline: var(--lg-ring-width) solid var(--lg-ring); outline-offset: var(--lg-ring-offset); }
+.lg-card[data-interactive="true"] :is(button, input, select, textarea, a:not(.lg-card__title a)) { position: relative; z-index: 1; }
+@media print { .lg-card { break-inside: avoid; } }

@@ -1,0 +1,20 @@
+.lg-accordion { display: flex; flex-direction: column; border-top: 1px solid var(--lg-border); }
+.lg-accordion__item { border-bottom: 1px solid var(--lg-border); }
+.lg-accordion__heading { margin: 0; font: inherit; }
+.lg-accordion__trigger { display: flex; align-items: center; justify-content: space-between; gap: var(--lg-space-3); width: 100%; min-height: 48px; padding: var(--lg-space-3) 0; margin: 0; font: 500 var(--lg-text-md)/1.4 var(--lg-font-sans); color: var(--lg-fg); text-align: left; background: none; border: 0; border-radius: var(--lg-radius-sm); cursor: pointer; }
+.lg-accordion__trigger:hover { color: var(--lg-primary); }
+.lg-accordion__trigger:disabled { color: var(--lg-fg-disabled); cursor: not-allowed; }
+.lg-accordion__chevron { flex-shrink: 0; color: var(--lg-fg-subtle); transition: transform 200ms var(--lg-ease); }
+.lg-accordion__trigger[aria-expanded="true"] .lg-accordion__chevron { transform: rotate(180deg); }
+.lg-accordion__panel { padding: 0 0 var(--lg-space-4); font-size: var(--lg-text-sm); line-height: 1.6; color: var(--lg-fg-2); }
+.lg-accordion__panel[hidden], .lg-collapsible__content[hidden] { display: none; }
+
+.lg-details { border-bottom: 1px solid var(--lg-border); }
+.lg-details__summary { display: flex; align-items: center; gap: var(--lg-space-2); min-height: 40px; padding: var(--lg-space-2) 0; font-size: var(--lg-text-sm); font-weight: 600; color: var(--lg-fg); cursor: pointer; list-style: none; border-radius: var(--lg-radius-sm); }
+.lg-details__summary::-webkit-details-marker { display: none; }
+.lg-details__chevron { flex-shrink: 0; color: var(--lg-fg-subtle); transform: rotate(-90deg); transition: transform 200ms var(--lg-ease); }
+.lg-details[open] > .lg-details__summary .lg-details__chevron { transform: none; }
+.lg-details__content { padding: 0 0 var(--lg-space-3); font-size: var(--lg-text-sm); color: var(--lg-fg-2); }
+
+.lg-showmore { display: flex; flex-direction: column; align-items: flex-start; gap: var(--lg-space-1); }
+.lg-showmore__content[data-clamped="true"] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lg-clamp); line-clamp: var(--lg-clamp); overflow: hidden; }

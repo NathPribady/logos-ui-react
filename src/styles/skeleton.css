@@ -1,0 +1,4 @@
+.lg-skeleton { display: block; background: var(--lg-bg-hover); border-radius: var(--lg-radius-sm); animation: lg-pulse 1.6s var(--lg-ease) infinite; }
+.lg-skeleton[data-shape="circle"] { border-radius: 50%; }
+.lg-skeleton[data-shape="text"] { height: 0.85em; margin-block: 0.375em; border-radius: var(--lg-radius-xs); }
+@keyframes lg-pulse { 50% { opacity: 0.5; } }

@@ -1,0 +1,51 @@
+.lg-toggle { display: inline-flex; align-items: center; justify-content: center; gap: var(--lg-space-2); height: 36px; min-width: 36px; padding: 0 var(--lg-space-3); margin: 0; font: 500 var(--lg-text-sm)/1 var(--lg-font-sans); color: var(--lg-fg-2); background: transparent; border: 1px solid transparent; border-radius: 8px; cursor: pointer; transition: background var(--lg-duration) var(--lg-ease), color var(--lg-duration) var(--lg-ease); }
+.lg-toggle[data-size="sm"] { height: 30px; min-width: 30px; padding: 0 var(--lg-space-2); font-size: var(--lg-text-xs); }
+.lg-toggle:hover { background: var(--lg-bg-hover); color: var(--lg-fg); }
+.lg-toggle[data-variant="outline"] { border-color: var(--lg-border-strong); }
+/* Pressed: tint plus a solid brand outline (3:1), not colour alone */
+.lg-toggle[aria-pressed="true"] { background: var(--lg-primary-soft); color: var(--lg-primary); border-color: var(--lg-primary); box-shadow: inset 0 0 0 1px var(--lg-primary); }
+.lg-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+.lg-toggle > svg { width: 16px; height: 16px; }
+
+/* Segmented control / toggle group */
+.lg-seg { display: inline-flex; max-width: 100%; gap: 2px; padding: 3px; background: var(--lg-bg-hover); border-radius: var(--lg-radius); }
+.lg-seg[data-full="true"] { display: flex; }
+.lg-seg[data-full="true"] .lg-seg__item { flex: 1; }
+.lg-seg__item { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; height: 32px; padding: 0 var(--lg-space-3); margin: 0; font: 500 var(--lg-text-sm)/1 var(--lg-font-sans); color: var(--lg-fg-2); white-space: nowrap; background: transparent; border: 0; border-radius: 7px; cursor: pointer; transition: background var(--lg-duration) var(--lg-ease), color var(--lg-duration) var(--lg-ease); }
+.lg-seg[data-size="sm"] .lg-seg__item { height: 26px; padding: 0 var(--lg-space-2); font-size: var(--lg-text-xs); }
+.lg-seg__item:hover { color: var(--lg-fg); }
+.lg-seg__item:disabled { color: var(--lg-fg-disabled); cursor: not-allowed; }
+.lg-seg__item[aria-checked="true"], .lg-seg__item[aria-pressed="true"] { color: var(--lg-on-inverse); background: var(--lg-bg-inverse); }
+.lg-seg__item > svg { width: 16px; height: 16px; }
+.lg-seg__count { font-weight: 400; font-size: 0.92em; font-variant-numeric: tabular-nums; color: var(--lg-fg-subtle); }
+.lg-seg__item[aria-checked="true"] .lg-seg__count, .lg-seg__item[aria-pressed="true"] .lg-seg__count { color: inherit; }
+
+.lg-seg[data-variant="pills"] { flex-wrap: wrap; gap: var(--lg-space-2); padding: 0; background: none; border-radius: 0; }
+.lg-seg[data-variant="pills"] .lg-seg__item { height: 34px; padding: 0 var(--lg-space-3); border: 1px solid var(--lg-border-strong); border-radius: var(--lg-radius-full); }
+.lg-seg[data-variant="pills"][data-size="sm"] .lg-seg__item { height: 28px; }
+.lg-seg[data-variant="pills"] .lg-seg__item:hover:not(:disabled) { border-color: var(--lg-border-control); }
+.lg-seg[data-variant="pills"] .lg-seg__item[aria-checked="true"], .lg-seg[data-variant="pills"] .lg-seg__item[aria-pressed="true"] { color: var(--lg-on-primary); background: var(--lg-primary); border-color: var(--lg-primary); }
+
+.lg-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; height: 32px; padding: 0 var(--lg-space-3); margin: 0; font: 500 var(--lg-text-sm)/1 var(--lg-font-sans); color: var(--lg-fg-2); white-space: nowrap; text-decoration: none; background: var(--lg-bg); border: 1px solid var(--lg-border-strong); border-radius: var(--lg-radius-full); }
+.lg-chip[data-size="sm"] { height: 26px; padding: 0 var(--lg-space-2); font-size: var(--lg-text-xs); }
+a.lg-chip, button.lg-chip { cursor: pointer; transition: border-color var(--lg-duration) var(--lg-ease), background var(--lg-duration) var(--lg-ease); }
+a.lg-chip:hover, button.lg-chip:hover:not(:disabled) { border-color: var(--lg-primary); color: var(--lg-primary); }
+button.lg-chip[aria-pressed="true"] { color: var(--lg-on-primary); background: var(--lg-primary); border-color: var(--lg-primary); }
+button.lg-chip:disabled { opacity: 0.5; cursor: not-allowed; }
+.lg-chip__label { overflow: hidden; text-overflow: ellipsis; }
+.lg-chip > svg { width: 14px; height: 14px; flex-shrink: 0; }
+.lg-chip[data-removable="true"] { padding-right: 4px; background: var(--lg-bg-hover); border-color: transparent; }
+.lg-chip__remove { display: grid; place-items: center; width: 22px; height: 22px; padding: 0; margin: 0; color: var(--lg-fg-muted); background: none; border: 0; border-radius: 50%; cursor: pointer; }
+.lg-chip__remove:hover { color: var(--lg-fg); background: var(--lg-bg-active); }
+
+@media (pointer: coarse) {
+  .lg-toggle, .lg-toggle[data-size="sm"] { height: 44px; min-width: 44px; }
+  .lg-seg__item, .lg-seg[data-size="sm"] .lg-seg__item { height: 40px; }
+  .lg-seg[data-variant="pills"] .lg-seg__item, .lg-seg[data-variant="pills"][data-size="sm"] .lg-seg__item, a.lg-chip, button.lg-chip, .lg-chip[data-removable="true"], a.lg-chip[data-size="sm"], button.lg-chip[data-size="sm"], .lg-chip[data-removable="true"][data-size="sm"] { height: 40px; }
+  /* The remove button looks the same size and answers on a 40px area */
+  .lg-chip__remove { position: relative; width: 32px; height: 32px; }
+  .lg-chip__remove::after { content: ""; position: absolute; inset: -4px; }
+}
+@media (forced-colors: active) {
+  .lg-seg__item[aria-checked="true"], .lg-seg__item[aria-pressed="true"], button.lg-chip[aria-pressed="true"], .lg-toggle[aria-pressed="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}

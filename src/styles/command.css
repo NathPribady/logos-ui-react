@@ -1,0 +1,11 @@
+.lg-command { display: flex; flex-direction: column; min-width: 0; background: var(--lg-bg-elevated); border: 1px solid var(--lg-border); border-radius: var(--lg-radius-lg); overflow: hidden; }
+.lg-command__search { display: flex; align-items: center; gap: var(--lg-space-3); padding: 0 var(--lg-space-4); border-bottom: 1px solid var(--lg-border); color: var(--lg-fg-subtle); }
+.lg-command__search input { flex: 1; min-width: 0; height: 48px; padding: 0; margin: 0; font: 400 var(--lg-text-md)/1.5 var(--lg-font-sans); color: var(--lg-fg); background: none; border: 0; outline: none; }
+.lg-command__search input::placeholder { color: var(--lg-fg-subtle); opacity: 1; }
+.lg-command__search:focus-within { box-shadow: inset 0 -2px 0 var(--lg-ring); }
+.lg-command__list { max-height: 320px; overflow-y: auto; overscroll-behavior: contain; padding: var(--lg-space-1); font-size: var(--lg-text-sm); scrollbar-width: thin; }
+.lg-command a.lg-option { color: inherit; text-decoration: none; }
+.lg-command-dialog { top: 12vh; transform: translateX(-50%); width: min(calc(100vw - 1.5rem), 560px); padding: 0; overflow: hidden; border-radius: var(--lg-radius-lg); animation: lg-fade 120ms var(--lg-ease); }
+.lg-command-dialog .lg-command { border: 0; border-radius: 0; }
+.lg-command-dialog .lg-command__list { max-height: min(400px, 60vh); }
+@media (max-width: 639px) { .lg-command-dialog { top: 0.75rem; } }

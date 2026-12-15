@@ -1,0 +1,22 @@
+/* The option list shared by Select, Combobox, MultiSelect and Command */
+.lg-listbox {
+  z-index: var(--lg-z-popover); max-height: min(320px, var(--lg-available-height, 320px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  padding: var(--lg-space-1); background: var(--lg-bg-elevated); border: 1px solid var(--lg-border); border-radius: var(--lg-radius-lg); box-shadow: var(--lg-shadow);
+  font-size: var(--lg-text-sm); color: var(--lg-fg); animation: lg-pop 120ms var(--lg-ease);
+}
+.lg-listbox__group + .lg-listbox__group, .lg-option + .lg-listbox__group { margin-top: var(--lg-space-1); padding-top: var(--lg-space-1); border-top: 1px solid var(--lg-border-2); }
+.lg-listbox__heading { padding: var(--lg-space-2) var(--lg-space-3) var(--lg-space-1); font-size: var(--lg-text-xs); font-weight: 600; color: var(--lg-fg-subtle); }
+.lg-listbox__empty { padding: var(--lg-space-4) var(--lg-space-3); text-align: center; color: var(--lg-fg-subtle); }
+.lg-option { display: flex; align-items: center; gap: var(--lg-space-2); min-height: 36px; padding: 6px var(--lg-space-3); line-height: 1.4; border-radius: 7px; cursor: pointer; scroll-margin: var(--lg-space-1); -webkit-tap-highlight-color: transparent; }
+/* The active option: a tint plus a brand bar on the leading edge (3:1), since focus itself stays on the input */
+.lg-option[data-active="true"] { background: var(--lg-bg-hover); box-shadow: inset 3px 0 0 var(--lg-primary); }
+.lg-option[aria-disabled="true"] { color: var(--lg-fg-disabled); cursor: not-allowed; }
+.lg-option__icon { flex-shrink: 0; display: grid; place-items: center; width: 18px; color: var(--lg-fg-muted); }
+.lg-option__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.lg-option__label { overflow: hidden; text-overflow: ellipsis; }
+.lg-option__desc { font-size: var(--lg-text-xs); color: var(--lg-fg-subtle); }
+.lg-option__check { flex-shrink: 0; display: grid; place-items: center; width: 16px; color: var(--lg-primary); }
+.lg-option[aria-selected="true"] .lg-option__label { font-weight: 600; }
+.lg-option__shortcut { flex-shrink: 0; font-size: var(--lg-text-xs); color: var(--lg-fg-subtle); }
+@media (pointer: coarse) { .lg-option { min-height: 44px; } }
+@media (forced-colors: active) { .lg-listbox { border: 1px solid CanvasText; } .lg-option[data-active="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }

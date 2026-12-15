@@ -1,0 +1,7 @@
+.lg-spinner {
+  display: inline-block; width: 1.25em; height: 1.25em; flex-shrink: 0;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+  animation: lg-spin 0.7s linear infinite;
+}
+.lg-spinner[data-size="sm"] { width: 1em; height: 1em; }
+.lg-spinner[data-size="lg"] { width: 2em; height: 2em; border-width: 3px; }

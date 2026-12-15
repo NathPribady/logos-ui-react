@@ -1,0 +1,36 @@
+.lg-cal { --_cell: 36px; position: relative; display: inline-block; max-width: 100%; font-size: var(--lg-text-sm); color: var(--lg-fg); user-select: none; }
+.lg-cal__months { display: flex; gap: var(--lg-space-6); }
+.lg-cal__month { min-width: 0; }
+.lg-cal__nav { position: absolute; top: 0; right: 0; left: 0; display: flex; justify-content: space-between; pointer-events: none; }
+.lg-cal__navbtn { pointer-events: auto; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; margin: 0; color: var(--lg-fg-2); background: none; border: 1px solid var(--lg-border-strong); border-radius: 8px; cursor: pointer; }
+.lg-cal__navbtn:hover:not(:disabled) { background: var(--lg-bg-hover); color: var(--lg-fg); }
+.lg-cal__navbtn:disabled { color: var(--lg-fg-disabled); border-color: var(--lg-border); cursor: not-allowed; }
+.lg-cal__caption { display: flex; align-items: center; justify-content: center; gap: var(--lg-space-1); height: 32px; margin: 0 40px var(--lg-space-2); }
+.lg-cal__title { font-weight: 600; }
+.lg-cal__select { -webkit-appearance: none; appearance: none; height: 30px; padding: 0 var(--lg-space-5) 0 var(--lg-space-2); margin: 0; font: 600 var(--lg-text-sm)/1 var(--lg-font-sans); color: var(--lg-fg); background: transparent no-repeat right 4px center; border: 1px solid transparent; border-radius: 7px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+.lg-cal__select:hover { background-color: var(--lg-bg-hover); }
+.lg-cal__select option { color: var(--lg-fg); background: var(--lg-bg-elevated); font-weight: 400; }
+.lg-cal__grid { border-collapse: collapse; border-spacing: 0; }
+.lg-cal__grid th { width: var(--_cell); height: 28px; padding: 0; font-size: var(--lg-text-xs); font-weight: 500; color: var(--lg-fg-subtle); text-align: center; }
+.lg-cal__grid td { width: var(--_cell); height: var(--_cell); padding: 1px 0; text-align: center; }
+.lg-cal__day { display: grid; place-items: center; width: var(--_cell); height: calc(var(--_cell) - 2px); padding: 0; margin: 0; font: 400 var(--lg-text-sm)/1 var(--lg-font-sans); font-variant-numeric: tabular-nums; color: var(--lg-fg); background: none; border: 0; border-radius: 8px; cursor: pointer; }
+.lg-cal__day:hover:not([aria-disabled="true"]) { background: var(--lg-bg-hover); }
+.lg-cal__day:focus-visible { outline-offset: -2px; position: relative; z-index: 1; }
+.lg-cal__day[data-outside] { color: var(--lg-fg-subtle); }
+.lg-cal__day[aria-disabled="true"] { color: var(--lg-fg-disabled); text-decoration: line-through; cursor: not-allowed; }
+/* Today: a ring. Selected: a filled cell. Neither relies on colour alone. */
+.lg-cal__day[data-today="true"] { font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--lg-border-control); }
+td[data-range="selected"] .lg-cal__day, td[data-range="start"] .lg-cal__day, td[data-range="end"] .lg-cal__day { color: var(--lg-on-primary); background: var(--lg-primary); font-weight: 600; box-shadow: none; }
+td[data-range="selected"] .lg-cal__day:focus-visible, td[data-range="start"] .lg-cal__day:focus-visible, td[data-range="end"] .lg-cal__day:focus-visible { outline-color: var(--lg-fg); }
+td[data-range="middle"] { background: var(--lg-primary-soft); background-clip: content-box; }
+td[data-range="middle"] .lg-cal__day { border-radius: 0; }
+td[data-range="middle"] .lg-cal__day:hover { background: var(--lg-primary-soft-hover); }
+td[data-range="start"] { background: linear-gradient(to right, transparent 50%, var(--lg-primary-soft) 50%); background-clip: content-box; }
+td[data-range="end"] { background: linear-gradient(to left, transparent 50%, var(--lg-primary-soft) 50%); background-clip: content-box; }
+@media (pointer: coarse) { .lg-cal { --_cell: 42px; } .lg-cal__navbtn { width: 40px; height: 40px; } .lg-cal__caption { height: 40px; margin-inline: 48px; } .lg-cal__select { height: 38px; font-size: max(16px, var(--lg-text-md)); } }
+@media (max-width: 359px) { .lg-cal { --_cell: 38px; } }
+@media (forced-colors: active) {
+  td[data-range] .lg-cal__day { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .lg-cal__day[data-today="true"] { outline: 1px solid CanvasText; outline-offset: -3px; }
+}

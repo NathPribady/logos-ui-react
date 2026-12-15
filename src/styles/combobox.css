@@ -1,0 +1,5 @@
+.lg-combobox__spinner { flex-shrink: 0; margin-right: var(--lg-space-1); color: var(--lg-fg-subtle); }
+.lg-multiselect { flex-wrap: wrap; height: auto; min-height: var(--lg-control-md); padding-block: 4px; gap: 4px; }
+.lg-multiselect[data-size="lg"] { min-height: 52px; }
+.lg-multiselect .lg-control__input { flex: 1 1 80px; height: 30px; }
+.lg-multiselect .lg-chip { max-width: 100%; }

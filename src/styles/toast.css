@@ -1,0 +1,29 @@
+.lg-toaster { position: fixed; z-index: var(--lg-z-toast); display: flex; flex-direction: column; gap: var(--lg-space-2); width: min(380px, 100vw); max-width: 100vw; padding: var(--lg-space-4); pointer-events: none; }
+.lg-toaster:empty { display: none; }
+.lg-toaster[data-position="bottom-right"] { right: 0; bottom: 0; }
+.lg-toaster[data-position="bottom-left"] { left: 0; bottom: 0; }
+.lg-toaster[data-position="top-right"] { right: 0; top: 0; }
+.lg-toaster[data-position="top-center"] { top: 0; left: 50%; transform: translateX(-50%); }
+.lg-toaster[data-position="bottom-center"] { bottom: 0; left: 50%; transform: translateX(-50%); }
+.lg-toaster[data-position^="bottom"] { padding-bottom: calc(var(--lg-space-4) + env(safe-area-inset-bottom)); }
+.lg-toast {
+  --_c: var(--lg-border-control); pointer-events: auto; display: flex; align-items: flex-start; gap: var(--lg-space-3); padding: var(--lg-space-3) var(--lg-space-3) var(--lg-space-3) var(--lg-space-4);
+  background: var(--lg-bg-elevated); color: var(--lg-fg); border: 1px solid var(--lg-border); border-left: 3px solid var(--_c); border-radius: var(--lg-radius-lg); box-shadow: var(--lg-shadow);
+  font-size: var(--lg-text-sm); line-height: 1.45; animation: lg-toast-in 200ms var(--lg-ease);
+}
+.lg-toast[data-variant="success"] { --_c: var(--lg-success); }
+.lg-toast[data-variant="danger"] { --_c: var(--lg-danger); }
+.lg-toast[data-variant="warning"] { --_c: var(--lg-warning); }
+.lg-toast[data-variant="info"] { --_c: var(--lg-info); }
+.lg-toast[data-variant="primary"] { --_c: var(--lg-primary); }
+.lg-toast__body { flex: 1; min-width: 0; padding-block: 2px; }
+.lg-toast__title { margin: 0; font-weight: 600; }
+.lg-toast__desc { margin: 2px 0 0; color: var(--lg-fg-muted); }
+.lg-toast__action { margin-top: 6px; }
+.lg-toast__close { flex-shrink: 0; margin: -2px 0; }
+@keyframes lg-toast-in { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 639px) {
+  .lg-toaster { width: 100vw; padding: var(--lg-space-3); }
+  .lg-toaster[data-position$="center"] { left: 0; transform: none; }
+}
+@media print { .lg-toaster { display: none; } }

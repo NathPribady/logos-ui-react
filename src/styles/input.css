@@ -1,0 +1,68 @@
+/* Text fields. .lg-input is a single element; .lg-control is the same box built
+   from a wrapper, used when a field holds buttons or icons inside its border. */
+.lg-input, .lg-control {
+  display: block; width: 100%; min-width: 0; height: var(--lg-control-md); margin: 0;
+  font: 400 var(--lg-text-sm)/1.5 var(--lg-font-sans); color: var(--lg-fg);
+  background: var(--lg-bg); border: 1px solid var(--lg-border-control); border-radius: var(--lg-radius);
+  transition: border-color var(--lg-duration) var(--lg-ease);
+}
+.lg-input { padding: 0 var(--lg-space-3); }
+.lg-input::placeholder, .lg-control__input::placeholder { color: var(--lg-fg-subtle); opacity: 1; }
+.lg-input:hover, .lg-control:hover { border-color: var(--lg-fg-muted); }
+.lg-input:focus-visible, .lg-control:focus-within { outline: 2px solid var(--lg-ring); outline-offset: -1px; border-color: var(--lg-ring); }
+.lg-input:disabled, .lg-control[data-disabled="true"] { color: var(--lg-fg-disabled); background: var(--lg-bg-alt); border-color: var(--lg-border-strong); cursor: not-allowed; }
+.lg-input[aria-invalid="true"], .lg-control[data-invalid="true"] { border-color: var(--lg-danger); box-shadow: inset 0 0 0 1px var(--lg-danger); }
+.lg-input[aria-invalid="true"]:focus-visible, .lg-control[data-invalid="true"]:focus-within { outline-color: var(--lg-danger); box-shadow: none; }
+.lg-input[readonly] { background: var(--lg-bg-alt); }
+
+.lg-input[data-size="sm"], .lg-control[data-size="sm"] { height: var(--lg-control-sm); font-size: var(--lg-text-xs); border-radius: 8px; }
+.lg-input[data-size="lg"], .lg-control[data-size="lg"] { height: 52px; font-size: var(--lg-text-md); border-radius: var(--lg-radius-lg); }
+.lg-input[data-size="lg"] { padding-inline: var(--lg-space-4); }
+
+.lg-input[type="file"] { padding-block: 7px; }
+.lg-input[type="file"]::file-selector-button { margin-right: var(--lg-space-3); padding: 2px var(--lg-space-3); font: inherit; font-weight: 500; color: var(--lg-primary); background: var(--lg-primary-soft); border: 0; border-radius: var(--lg-radius-sm); cursor: pointer; }
+.lg-input[type="search"]::-webkit-search-cancel-button { display: none; }
+
+.lg-textarea { height: auto; min-height: 96px; padding: var(--lg-space-2) var(--lg-space-3); resize: vertical; line-height: 1.55; }
+
+.lg-select { -webkit-appearance: none; appearance: none; padding-right: var(--lg-space-8); cursor: pointer; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right var(--lg-space-3) center; }
+.lg-select option { color: var(--lg-fg); background: var(--lg-bg-elevated); }
+
+/* Composite control: borderless input plus inline affixes */
+.lg-control { display: flex; align-items: center; gap: 2px; padding: 0 4px 0 var(--lg-space-3); cursor: text; }
+.lg-control[data-size="lg"] { padding-left: var(--lg-space-4); padding-right: 6px; }
+.lg-control__input { flex: 1; width: 100%; min-width: 0; height: 100%; padding: 0; margin: 0; font: inherit; color: inherit; background: none; border: 0; outline: none; }
+.lg-control__input:focus-visible { outline: none; }
+.lg-control__input:disabled { cursor: not-allowed; }
+.lg-control__icon { flex-shrink: 0; display: grid; place-items: center; margin-right: var(--lg-space-2); color: var(--lg-fg-subtle); pointer-events: none; }
+.lg-control__btn {
+  flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; margin: 0;
+  color: var(--lg-fg-muted); background: none; border: 0; border-radius: 7px; cursor: pointer;
+}
+.lg-control__btn:hover { color: var(--lg-fg); background: var(--lg-bg-hover); }
+.lg-control__btn:disabled { color: var(--lg-fg-disabled); cursor: not-allowed; background: none; }
+.lg-control[data-size="sm"] .lg-control__btn { width: 24px; height: 24px; }
+.lg-control[data-size="lg"] .lg-control__btn { width: 38px; height: 38px; border-radius: 9px; }
+
+.lg-input-group { display: flex; align-items: stretch; width: 100%; }
+.lg-input-group > :where(.lg-input, .lg-control) { flex: 1; min-width: 0; }
+.lg-input-group > :where(.lg-input, .lg-control):focus-visible, .lg-input-group > .lg-control:focus-within { z-index: 1; }
+.lg-input-group > :not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.lg-input-group > :not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.lg-input-group > :where(.lg-input, .lg-control, .lg-btn):not(:first-child) { margin-left: -1px; }
+.lg-input-group__addon { display: inline-flex; align-items: center; padding: 0 var(--lg-space-3); font-size: var(--lg-text-sm); color: var(--lg-fg-muted); background: var(--lg-bg-alt); border: 1px solid var(--lg-border-control); white-space: nowrap; }
+.lg-input-group__addon:first-child { border-right: 0; border-radius: var(--lg-radius) 0 0 var(--lg-radius); }
+.lg-input-group__addon:last-child { border-left: 0; border-radius: 0 var(--lg-radius) var(--lg-radius) 0; }
+.lg-input-group > .lg-btn { height: auto; }
+
+@media (pointer: coarse) {
+  .lg-input:not(.lg-textarea), .lg-control { min-height: 44px; }
+  /* 16px text stops iOS from zooming the page when a field takes focus; this holds for every size */
+  .lg-input, .lg-control, .lg-input[data-size], .lg-control[data-size] { font-size: max(16px, var(--lg-text-md)); }
+  .lg-control__btn, .lg-control[data-size] .lg-control__btn { width: 36px; height: 36px; }
+}
+@media (forced-colors: active) {
+  .lg-input, .lg-control { border: 1px solid FieldText; }
+}

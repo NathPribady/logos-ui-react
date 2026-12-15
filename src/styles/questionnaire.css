@@ -1,0 +1,27 @@
+/* One question at a time */
+.lg-questionnaire { display: flex; flex-direction: column; gap: var(--lg-space-5); min-width: 0; }
+.lg-questionnaire__progress { display: flex; flex-direction: column; gap: var(--lg-space-2); font-size: var(--lg-text-xs); font-weight: 500; line-height: 1.5; color: var(--lg-fg-muted); }
+.lg-questionnaire__bar { display: block; height: 4px; background: var(--lg-border); border-radius: var(--lg-radius-full); overflow: hidden; }
+.lg-questionnaire__bar > span { display: block; height: 100%; background: var(--lg-primary); border-radius: inherit; transition: width var(--lg-duration) var(--lg-ease); }
+.lg-questionnaire__question { display: flex; flex-direction: column; gap: var(--lg-space-3); min-width: 0; margin: 0; padding: 0; border: 0; }
+/* A legend is not a flex item, so the gap above does not reach it */
+.lg-questionnaire__title { padding: 0; margin-bottom: var(--lg-space-3); font-size: var(--lg-text-lg); font-weight: 600; line-height: 1.35; color: var(--lg-fg); border-radius: var(--lg-radius-xs); overflow-wrap: anywhere; }
+.lg-questionnaire__title:focus { outline: none; }
+.lg-questionnaire__title:focus-visible { outline: 2px solid var(--lg-ring); outline-offset: 4px; }
+.lg-questionnaire__optional { font-size: var(--lg-text-sm); font-weight: 400; color: var(--lg-fg-muted); }
+.lg-questionnaire__desc { margin: calc(var(--lg-space-2) * -1) 0 0; font-size: var(--lg-text-sm); line-height: 1.5; color: var(--lg-fg-muted); }
+.lg-questionnaire__options { display: grid; gap: var(--lg-space-2); }
+.lg-questionnaire__option { display: flex; align-items: flex-start; gap: var(--lg-space-3); min-height: 48px; padding: 13px var(--lg-space-4); font-size: var(--lg-text-sm); line-height: 1.45; color: var(--lg-fg); background: var(--lg-bg); border: 1px solid var(--lg-border-control); border-radius: var(--lg-radius); cursor: pointer; transition: border-color var(--lg-duration) var(--lg-ease), background var(--lg-duration) var(--lg-ease); -webkit-tap-highlight-color: transparent; }
+.lg-questionnaire__option:hover { border-color: var(--lg-fg-muted); }
+.lg-questionnaire__option[data-checked="true"] { background: var(--lg-primary-soft); border-color: var(--lg-primary); box-shadow: inset 0 0 0 1px var(--lg-primary); }
+.lg-questionnaire__option:has(input:focus-visible) { outline: 2px solid var(--lg-ring); outline-offset: 2px; }
+.lg-questionnaire__option input:focus-visible { outline: none; }
+.lg-questionnaire__text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.lg-questionnaire__hint { font-size: var(--lg-text-xs); color: var(--lg-fg-muted); }
+.lg-questionnaire__key { flex-shrink: 0; }
+.lg-questionnaire__error { margin: 0; font-size: var(--lg-text-sm); font-weight: 500; line-height: 1.5; color: var(--lg-danger); }
+.lg-questionnaire__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lg-space-2); }
+.lg-questionnaire__actions > :first-child { margin-right: auto; }
+/* Number keys are for keyboards; a touch screen has no use for the hint */
+@media (pointer: coarse) { .lg-questionnaire__key { display: none; } }
+@media (forced-colors: active) { .lg-questionnaire__option[data-checked="true"] { border: 2px solid Highlight; } }

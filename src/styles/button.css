@@ -1,0 +1,52 @@
+.lg-btn {
+  --_bg: var(--lg-primary); --_fg: var(--lg-on-primary); --_bd: var(--lg-primary);
+  --_bg-h: var(--lg-primary-hover); --_bd-h: var(--lg-primary-hover); --_fg-h: var(--_fg);
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--lg-space-2);
+  height: var(--lg-control-md); padding: 0 var(--lg-space-4); margin: 0;
+  font: 500 var(--lg-text-sm)/1 var(--lg-font-sans); white-space: nowrap; letter-spacing: 0;
+  color: var(--_fg); background: var(--_bg); border: 1px solid var(--_bd); border-radius: var(--lg-radius);
+  cursor: pointer; text-decoration: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: background var(--lg-duration) var(--lg-ease), border-color var(--lg-duration) var(--lg-ease), color var(--lg-duration) var(--lg-ease);
+}
+.lg-btn:hover { background: var(--_bg-h); border-color: var(--_bd-h); color: var(--_fg-h); }
+.lg-btn:active { transform: translateY(0.5px); }
+.lg-btn:disabled, .lg-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.lg-btn[aria-disabled="true"] { pointer-events: none; }
+
+.lg-btn[data-variant="secondary"] { --_bg: transparent; --_fg: var(--lg-primary); --_bd: var(--lg-primary); --_bg-h: var(--lg-primary-soft); --_bd-h: var(--lg-primary-hover); --_fg-h: var(--lg-primary-hover); }
+.lg-btn[data-variant="outline"] { --_bg: var(--lg-bg); --_fg: var(--lg-fg); --_bd: var(--lg-border-strong); --_bg-h: var(--lg-bg-hover); --_bd-h: var(--lg-border-control); }
+.lg-btn[data-variant="soft"] { --_bg: var(--lg-primary-soft); --_fg: var(--lg-primary); --_bd: transparent; --_bg-h: var(--lg-primary-soft-hover); --_bd-h: transparent; --_fg-h: var(--lg-primary-hover); }
+.lg-btn[data-variant="ghost"] { --_bg: transparent; --_fg: var(--lg-fg-2); --_bd: transparent; --_bg-h: var(--lg-bg-hover); --_bd-h: transparent; --_fg-h: var(--lg-fg); }
+.lg-btn[data-variant="danger"] { --_bg: var(--lg-danger); --_fg: var(--lg-on-danger); --_bd: var(--lg-danger); --_bg-h: var(--lg-danger-hover); --_bd-h: var(--lg-danger-hover); }
+.lg-btn[data-variant="link"] { --_bg: transparent; --_fg: var(--lg-primary); --_bd: transparent; --_bg-h: transparent; --_bd-h: transparent; --_fg-h: var(--lg-primary-hover); height: auto; min-height: 0; padding: 0; border-radius: var(--lg-radius-xs); text-decoration: underline; text-underline-offset: 3px; }
+
+.lg-btn[data-size="sm"] { height: var(--lg-control-sm); padding: 0 var(--lg-space-3); font-size: var(--lg-text-xs); border-radius: 8px; }
+.lg-btn[data-size="lg"] { height: var(--lg-control-lg); padding: 0 var(--lg-space-6); font-size: var(--lg-text-md); border-radius: var(--lg-radius-lg); }
+.lg-btn[data-size="icon"] { width: var(--lg-control-md); padding: 0; }
+.lg-btn[data-size="icon-sm"] { width: var(--lg-control-sm); height: var(--lg-control-sm); padding: 0; border-radius: 8px; }
+.lg-btn[data-pill="true"] { border-radius: var(--lg-radius-full); }
+.lg-btn[data-full="true"] { width: 100%; }
+
+.lg-btn[data-loading="true"] { color: transparent !important; pointer-events: none; opacity: 1; }
+.lg-btn__spinner { position: absolute; inset: 0; display: grid; place-items: center; color: var(--_fg); }
+.lg-btn > svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
+.lg-btn[data-size="icon"] > svg, .lg-btn[data-size="icon-sm"] > svg { width: 18px; height: 18px; }
+
+.lg-btn-group { display: inline-flex; }
+.lg-btn-group > .lg-btn:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; }
+.lg-btn-group > .lg-btn:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.lg-btn-group > .lg-btn:hover, .lg-btn-group > .lg-btn:focus-visible { z-index: 1; }
+
+/* A text-sized button is easier to hit when the area around it also answers */
+.lg-btn[data-variant="link"] { position: relative; }
+.lg-btn[data-variant="link"]::after { content: ""; position: absolute; inset: -4px 0; }
+
+/* Comfortable touch targets (WCAG 2.5.8 asks for 24px; 44px is kinder) */
+@media (pointer: coarse) {
+  .lg-btn:not([data-variant="link"]) { min-height: 44px; }
+  .lg-btn[data-size="icon"], .lg-btn[data-size="icon-sm"] { min-width: 44px; }
+  .lg-btn[data-variant="link"]::after { inset: -10px 0; }
+}
+@media (forced-colors: active) {
+  .lg-btn { border: 1px solid ButtonText; }
+}

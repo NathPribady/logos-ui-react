@@ -1,0 +1,74 @@
+/* Tile map */
+.lg-map { --lg-map-height: 400px; position: relative; width: 100%; height: var(--lg-map-height); overflow: hidden; isolation: isolate; background: var(--lg-bg-hover); border: 1px solid var(--lg-border); border-radius: var(--lg-radius-lg); cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: pan-x pan-y; }
+.lg-map[data-gestures="greedy"] { touch-action: none; }
+.lg-map[data-dragging="true"] { cursor: grabbing; }
+.lg-map:focus-visible { outline: var(--lg-ring-width) solid var(--lg-ring); outline-offset: var(--lg-ring-offset); }
+@media (max-width: 639px) { .lg-map { --lg-map-height: min(70vh, 360px); } }
+.lg-map__tiles { position: absolute; inset: 0; z-index: 0; filter: var(--lg-map-filter); pointer-events: none; }
+.lg-map__tiles > img { position: absolute; max-width: none; opacity: 0; transition: opacity 180ms linear; }
+.lg-map__tiles > img[data-loaded="true"] { opacity: 1; }
+.lg-map__layer { position: absolute; top: 0; left: 0; z-index: 1; width: 0; height: 0; will-change: transform; }
+.lg-map__svg { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; }
+.lg-map__dot, .lg-map__dot-ring, .lg-map__dot-hover, .lg-map__line { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.lg-map__dot { pointer-events: stroke; }
+.lg-map__dot-ring { stroke: var(--lg-bg); }
+.lg-map__dot-hover { stroke: var(--lg-fg); opacity: 0.9; pointer-events: none; }
+.lg-map__line { stroke: var(--lg-chart-2); }
+.lg-map__tip { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; pointer-events: none; }
+/* Circles sized by a value. The fill is see-through so the map and overlapping circles stay readable */
+.lg-map__bubble { position: absolute; display: grid; place-items: center; padding: 0; margin: 0; background: none; border: 0; border-radius: 50%; transform: translate(-50%, -50%); }
+.lg-map__bubble-dot { display: grid; place-items: center; box-sizing: border-box; font: 600 11px/1 var(--lg-font-sans); font-variant-numeric: tabular-nums; color: var(--lg-fg); text-shadow: 0 0 2px var(--lg-bg), 0 0 2px var(--lg-bg), 0 0 3px var(--lg-bg); white-space: nowrap; background: color-mix(in srgb, var(--_c, var(--lg-chart-1)) 28%, transparent); border: 1.5px solid var(--_c, var(--lg-chart-1)); border-radius: 50%; }
+button.lg-map__bubble { cursor: pointer; }
+button.lg-map__bubble:hover > .lg-map__bubble-dot { background: color-mix(in srgb, var(--_c, var(--lg-chart-1)) 45%, transparent); }
+button.lg-map__bubble:focus-visible { outline: 2px solid var(--lg-ring); outline-offset: 2px; z-index: 1; }
+
+/* Markers: the button's box is the hit area (at least 28 x 28), anchored on its position */
+.lg-map__marker { position: absolute; z-index: 1; display: grid; place-items: center; padding: 0; margin: 0; color: var(--lg-primary); background: none; border: 0; cursor: pointer; }
+.lg-map__marker[data-variant="pin"] { width: 28px; height: 36px; transform: translate(-50%, -100%); transform-origin: 50% 100%; transition: transform 120ms var(--lg-ease); }
+.lg-map__marker[data-variant="pin"]:hover, .lg-map__marker[data-variant="pin"][data-selected="true"] { transform: translate(-50%, -100%) scale(1.15); z-index: 2; }
+.lg-map__pin { fill: currentColor; stroke: var(--lg-bg); stroke-width: 2; }
+.lg-map__pin-dot { fill: var(--lg-bg); }
+.lg-map__marker-icon { position: absolute; top: 5px; left: 50%; display: grid; place-items: center; width: 18px; height: 18px; transform: translateX(-50%); color: var(--lg-bg); }
+.lg-map__marker[data-variant="dot"] { width: 28px; height: 28px; transform: translate(-50%, -50%); border-radius: 50%; }
+.lg-map__marker[data-variant="dot"]::before { content: ""; width: 14px; height: 14px; background: currentColor; border: 2px solid var(--lg-bg); border-radius: 50%; box-sizing: content-box; transition: transform 120ms var(--lg-ease); }
+.lg-map__marker[data-variant="dot"]:hover::before, .lg-map__marker[data-variant="dot"][data-selected="true"]::before { transform: scale(1.3); }
+.lg-map__marker[data-variant="dot"][data-selected="true"] { z-index: 2; }
+.lg-map__marker[data-variant="dot"][data-selected="true"]::before { box-shadow: 0 0 0 2px var(--lg-fg); }
+.lg-map__marker[data-variant="dot"] .lg-map__marker-icon { position: static; transform: none; }
+.lg-map__marker:focus-visible { outline: var(--lg-ring-width) solid var(--lg-ring); outline-offset: 2px; border-radius: var(--lg-radius-sm); z-index: 3; }
+.lg-map__marker[data-variant="dot"]:focus-visible { border-radius: 50%; }
+
+.lg-map__popup { position: absolute; z-index: 4; width: max-content; min-width: 180px; max-width: min(280px, 80vw); padding: var(--lg-space-3) var(--lg-space-4); transform: translate(-50%, calc(-100% - 44px)); font-size: var(--lg-text-sm); line-height: 1.5; color: var(--lg-fg-2); background: var(--lg-bg-elevated); border: 1px solid var(--lg-border); border-radius: var(--lg-radius-lg); box-shadow: var(--lg-shadow); cursor: auto; user-select: text; -webkit-user-select: text; outline: none; animation: lg-fade 120ms var(--lg-ease); }
+.lg-map__popup[data-variant="dot"] { transform: translate(-50%, calc(-100% - 18px)); }
+.lg-map__popup::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; background: inherit; border: solid var(--lg-border); border-width: 0 1px 1px 0; transform: translateX(-50%) rotate(45deg); }
+.lg-map__popup-title { padding-right: 28px; font-weight: 600; color: var(--lg-fg); }
+.lg-map__popup-body:not(:empty) { margin-top: 2px; }
+.lg-map__popup-close { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; color: var(--lg-fg-subtle); background: none; border: 0; border-radius: var(--lg-radius-sm); cursor: pointer; }
+.lg-map__popup-close:hover { color: var(--lg-fg); background: var(--lg-bg-hover); }
+
+.lg-map__controls { position: absolute; top: var(--lg-space-3); right: var(--lg-space-3); z-index: 3; display: flex; flex-direction: column; overflow: hidden; background: var(--lg-bg-elevated); border: 1px solid var(--lg-border-strong); border-radius: var(--lg-radius); box-shadow: var(--lg-shadow-sm); cursor: auto; }
+.lg-map__controls > button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; margin: 0; color: var(--lg-fg); background: none; border: 0; cursor: pointer; }
+.lg-map__controls > button + button { border-top: 1px solid var(--lg-border); }
+.lg-map__controls > button:hover:not(:disabled) { background: var(--lg-bg-hover); }
+.lg-map__controls > button:disabled { color: var(--lg-fg-disabled); cursor: not-allowed; }
+.lg-map__controls > button:focus-visible { outline-offset: -2px; }
+@media (pointer: coarse) { .lg-map__controls > button { width: 44px; height: 44px; } .lg-map__popup-close { width: 36px; height: 36px; } }
+.lg-map__attribution { position: absolute; right: 0; bottom: 0; z-index: 2; padding: 2px 6px; font-size: 11px; line-height: 1.4; color: var(--lg-fg-2); background: color-mix(in srgb, var(--lg-bg) 82%, transparent); border-top-left-radius: var(--lg-radius-sm); cursor: auto; }
+.lg-map__attribution a { display: inline-block; padding-block: 5px; margin-block: -5px; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.lg-map__hint { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: var(--lg-space-6); font-size: var(--lg-text-md); font-weight: 600; text-align: center; color: #fff; background: rgb(0 0 0 / 0.55); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 200ms var(--lg-ease), visibility 200ms; }
+.lg-map__hint[data-visible="true"] { opacity: 1; visibility: visible; }
+@media (forced-colors: active) { .lg-map__marker, .lg-map__svg { forced-color-adjust: none; } }
+@media print { .lg-map__controls, .lg-map__hint { display: none; } }
+
+/* Region map (choropleth) */
+.lg-geo { position: relative; display: flex; flex-direction: column; gap: var(--lg-space-3); min-width: 0; }
+.lg-geo__plot { position: relative; border-radius: var(--lg-radius-sm); -webkit-tap-highlight-color: transparent; }
+.lg-geo__plot:focus-visible { outline: var(--lg-ring-width) solid var(--lg-ring); outline-offset: var(--lg-ring-offset); }
+.lg-geo__plot > svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* Outlines reach 3:1 against the page, so every region's shape is visible whatever its fill */
+.lg-geo__region { stroke: var(--lg-border-control); stroke-width: 0.75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.lg-geo__region[data-nodata="true"] { fill: var(--lg-bg-active); }
+.lg-geo[data-interactive="true"] .lg-geo__region { cursor: pointer; }
+.lg-geo__outline { fill: none; stroke: var(--lg-fg); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.lg-geo__outline[data-kind="selected"] { stroke-width: 2.5; }
+@media (forced-colors: active) { .lg-geo__plot svg { forced-color-adjust: none; } }

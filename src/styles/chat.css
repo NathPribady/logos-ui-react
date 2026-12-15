@@ -1,0 +1,77 @@
+/* Conversations: transcript, messages, bubbles, attachments, markers and the composer */
+.lg-chat { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.lg-chat__viewport { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; border-radius: var(--lg-radius); }
+.lg-chat__viewport:focus-visible { outline: 2px solid var(--lg-ring); outline-offset: 2px; }
+.lg-chat__content { display: flex; flex-direction: column; gap: var(--lg-space-4); padding: var(--lg-space-4); }
+.lg-chat__jump { position: absolute; left: 50%; bottom: var(--lg-space-3); display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 var(--lg-space-3); margin: 0; font: 500 var(--lg-text-xs)/1 var(--lg-font-sans); color: var(--lg-fg); white-space: nowrap; background: var(--lg-bg-elevated); border: 1px solid var(--lg-border-strong); border-radius: var(--lg-radius-full); box-shadow: var(--lg-shadow); cursor: pointer; transform: translateX(-50%); visibility: hidden; opacity: 0; transition: opacity var(--lg-duration) var(--lg-ease), visibility 0s linear var(--lg-duration); }
+.lg-chat__jump[data-visible="true"] { visibility: visible; opacity: 1; transition-delay: 0s; }
+.lg-chat__jump:hover { border-color: var(--lg-border-control); }
+
+.lg-msg { display: flex; align-items: flex-start; gap: var(--lg-space-2); min-width: 0; }
+.lg-msg[data-from="me"] { flex-direction: row-reverse; }
+.lg-msg__avatar { flex-shrink: 0; }
+.lg-msg__body { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; max-width: min(100%, 36rem); }
+.lg-msg[data-from="me"] .lg-msg__body { align-items: flex-end; }
+.lg-msg__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--lg-space-2); padding-inline: 2px; font-size: var(--lg-text-xs); line-height: 1.5; color: var(--lg-fg-muted); }
+.lg-msg__name { font-weight: 600; color: var(--lg-fg-2); }
+.lg-msg__content { display: flex; flex-direction: column; align-items: inherit; gap: 6px; min-width: 0; max-width: 100%; }
+.lg-msg__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--lg-space-2); padding-inline: 2px; font-size: var(--lg-text-xs); line-height: 1.5; color: var(--lg-fg-muted); }
+
+.lg-bubble { min-width: 0; max-width: 100%; padding: var(--lg-space-2) var(--lg-space-3); font-size: var(--lg-text-sm); line-height: 1.55; color: var(--lg-fg); background: var(--lg-bg-alt); border: 1px solid var(--lg-border); border-radius: 16px; overflow-wrap: anywhere; }
+.lg-bubble[data-tone="primary"] { color: var(--lg-on-primary); background: var(--lg-primary); border-color: transparent; }
+.lg-bubble[data-tone="primary"] a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.lg-bubble > :first-child { margin-top: 0; }
+.lg-bubble > :last-child { margin-bottom: 0; }
+/* The corner nearest the sender is squarer, like a speech balloon's tail */
+.lg-msg[data-from="them"] .lg-bubble:last-child { border-end-start-radius: 4px; }
+.lg-msg[data-from="me"] .lg-bubble:last-child { border-end-end-radius: 4px; }
+.lg-bubble__dots { display: inline-flex; align-items: center; gap: 4px; height: 1.55em; vertical-align: top; }
+.lg-bubble__dots > span { width: 6px; height: 6px; background: currentColor; border-radius: 50%; opacity: 0.45; animation: lg-typing 1.2s ease-in-out infinite; }
+.lg-bubble__dots > span:nth-child(2) { animation-delay: 0.15s; }
+.lg-bubble__dots > span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes lg-typing { 0%, 60%, 100% { opacity: 0.45; transform: none; } 30% { opacity: 1; transform: translateY(-2px); } }
+
+.lg-attachment { position: relative; display: flex; align-items: center; gap: var(--lg-space-3); min-width: 0; max-width: min(100%, 20rem); padding: var(--lg-space-2) var(--lg-space-3) var(--lg-space-2) var(--lg-space-2); font-size: var(--lg-text-sm); line-height: 1.4; color: var(--lg-fg); text-align: left; background: var(--lg-bg); border: 1px solid var(--lg-border-strong); border-radius: var(--lg-radius); overflow: hidden; }
+.lg-attachment:has(a.lg-attachment__name:hover) { border-color: var(--lg-border-control); }
+.lg-attachment:has(a.lg-attachment__name:focus-visible) { outline: 2px solid var(--lg-ring); outline-offset: 2px; }
+.lg-attachment__icon { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; color: var(--lg-fg-muted); background: var(--lg-bg-alt); border-radius: 8px; overflow: hidden; }
+.lg-attachment__icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lg-attachment__text { display: flex; flex-direction: column; min-width: 0; }
+.lg-attachment__name { font-weight: 500; color: inherit; overflow-wrap: anywhere; }
+a.lg-attachment__name { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--lg-border-control); outline: none; }
+/* The whole tile opens the file */
+a.lg-attachment__name::after { content: ""; position: absolute; inset: 0; }
+.lg-attachment__meta { font-size: var(--lg-text-xs); color: var(--lg-fg-muted); }
+.lg-attachment__remove { position: relative; z-index: 1; flex-shrink: 0; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; margin: 0 -4px 0 auto; color: var(--lg-fg-muted); background: none; border: 0; border-radius: 50%; cursor: pointer; }
+.lg-attachment__remove:hover { color: var(--lg-fg); background: var(--lg-bg-hover); }
+.lg-attachment__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--lg-border); }
+.lg-attachment__progress > span { display: block; height: 100%; background: var(--lg-primary); transition: width var(--lg-duration) var(--lg-ease); }
+
+.lg-marker { display: flex; align-items: center; justify-content: center; gap: var(--lg-space-3); font-size: var(--lg-text-xs); font-weight: 500; line-height: 1.5; color: var(--lg-fg-muted); text-align: center; }
+.lg-marker[data-variant="separator"]::before, .lg-marker[data-variant="separator"]::after { content: ""; flex: 1; min-width: var(--lg-space-4); height: 1px; background: var(--lg-border-strong); }
+.lg-marker[data-tone="primary"] { color: var(--lg-primary); }
+.lg-marker[data-tone="primary"]::before, .lg-marker[data-tone="primary"]::after { background: var(--lg-primary); }
+
+.lg-compose { display: flex; flex-direction: column; gap: var(--lg-space-2); min-width: 0; padding: var(--lg-space-2); background: var(--lg-bg); border: 1px solid var(--lg-border-control); border-radius: var(--lg-radius-lg); transition: border-color var(--lg-duration) var(--lg-ease); cursor: text; }
+.lg-compose:hover { border-color: var(--lg-fg-muted); }
+.lg-compose:focus-within { outline: 2px solid var(--lg-ring); outline-offset: -1px; border-color: var(--lg-ring); }
+.lg-compose[data-disabled="true"] { background: var(--lg-bg-alt); border-color: var(--lg-border-strong); cursor: not-allowed; }
+.lg-compose__attachments { display: flex; flex-wrap: wrap; gap: var(--lg-space-2); }
+.lg-compose__input { display: block; width: 100%; min-width: 0; padding: 6px var(--lg-space-2); margin: 0; font: 400 var(--lg-text-sm)/1.5 var(--lg-font-sans); color: var(--lg-fg); background: none; border: 0; outline: none; resize: none; }
+.lg-compose__input::placeholder { color: var(--lg-fg-subtle); opacity: 1; }
+.lg-compose__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--lg-space-2); cursor: auto; }
+.lg-compose__tools { display: flex; align-items: center; gap: var(--lg-space-1); min-width: 0; }
+.lg-compose__send { flex-shrink: 0; border-radius: var(--lg-radius-full); }
+.lg-compose__stop { width: 10px; height: 10px; background: currentColor; border-radius: 2px; }
+.lg-compose__hint { margin: 0; padding-inline: var(--lg-space-2); font-size: var(--lg-text-xs); line-height: 1.5; color: var(--lg-fg-muted); cursor: auto; }
+
+@media (pointer: coarse) {
+  .lg-chat__jump { height: 40px; }
+  .lg-attachment__remove { width: 36px; height: 36px; }
+  /* 16px text stops iOS from zooming the page when the field takes focus */
+  .lg-compose__input { font-size: max(16px, var(--lg-text-md)); }
+}
+@media (forced-colors: active) {
+  .lg-bubble, .lg-compose, .lg-attachment { border: 1px solid CanvasText; }
+  .lg-bubble[data-tone="primary"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}

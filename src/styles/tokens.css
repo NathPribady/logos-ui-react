@@ -1,0 +1,341 @@
+/* ==========================================================================
+   @logosid/ui — design tokens
+   Used for Logos ID websites.
+
+   Every value is a CSS custom property. Override any of them on :root, or on
+   any element to retheme just that subtree.
+
+   Themes
+     light  default, or data-theme="light" / .light on any element
+     dark   data-theme="dark" / .dark on any element
+     auto   data-theme="auto" on <html> follows the operating system
+
+   Contrast (WCAG 2.2 AA), checked for both themes:
+     text tokens on their surfaces        >= 4.5:1
+     --lg-border-control on surfaces      >= 3:1   (form-control boundaries, 1.4.11)
+     --lg-chart-1..6 on surfaces          >= 3:1   (order validated for colour-blind separation)
+   ========================================================================== */
+
+:root,
+[data-theme="light"],
+.light {
+  /* Typography */
+  --lg-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --lg-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --lg-text-xs: 0.75rem;    /* 12 */
+  --lg-text-sm: 0.875rem;   /* 14 */
+  --lg-text-md: 1rem;       /* 16 */
+  --lg-text-lg: 1.125rem;   /* 18 */
+  --lg-text-xl: 1.25rem;    /* 20  section titles */
+  --lg-text-2xl: 1.625rem;  /* 26  page titles */
+  --lg-text-3xl: 2.25rem;   /* 36 */
+  --lg-text-4xl: 3.25rem;   /* 52  hero */
+  --lg-leading: 1.6;
+  --lg-leading-snug: 1.4;
+  --lg-leading-tight: 1.2;
+  --lg-tracking-tight: -0.02em;
+
+  /* Spacing (4px grid) */
+  --lg-space-1: 0.25rem;
+  --lg-space-2: 0.5rem;
+  --lg-space-3: 0.75rem;
+  --lg-space-4: 1rem;
+  --lg-space-5: 1.25rem;
+  --lg-space-6: 1.5rem;
+  --lg-space-8: 2rem;
+  --lg-space-10: 2.5rem;
+  --lg-space-12: 3rem;
+  --lg-space-16: 4rem;
+
+  /* Radii: tags 6, controls 10, surfaces 12, dialogs 16, pills full */
+  --lg-radius-xs: 4px;
+  --lg-radius-sm: 6px;
+  --lg-radius: 10px;
+  --lg-radius-lg: 12px;
+  --lg-radius-xl: 16px;
+  --lg-radius-full: 9999px;
+
+  /* Control heights */
+  --lg-control-sm: 32px;
+  --lg-control-md: 40px;
+  --lg-control-lg: 48px;
+
+  /* Layout */
+  --lg-container: 1120px;
+  --lg-nav-height: 60px;
+
+  /* Motion */
+  --lg-ease: cubic-bezier(0.2, 0, 0, 1);
+  --lg-duration: 150ms;
+
+  /* Layers */
+  --lg-z-sticky: 40;
+  --lg-z-overlay: 50;
+  --lg-z-popover: 60;
+  --lg-z-tooltip: 70;
+  --lg-z-toast: 100;
+
+  /* Focus ring */
+  --lg-ring-width: 2px;
+  --lg-ring-offset: 2px;
+  --lg-ring: var(--lg-primary);
+
+  /* ---------- Colours: light ---------- */
+  --lg-brand: #e92063;              /* logo pink; large text and fills only (4.3:1 on white) */
+  --lg-primary: #c81a54;            /* text, links and filled buttons (5.6:1 on white) */
+  --lg-primary-hover: #ac1648;
+  --lg-primary-active: #92113c;
+  --lg-primary-soft: #fdf0f4;
+  --lg-primary-soft-hover: #fbe3eb;
+  --lg-primary-border: #f7c3d4;
+  --lg-on-primary: #ffffff;
+
+  --lg-bg: #ffffff;
+  --lg-bg-alt: #f9fafb;
+  --lg-bg-hover: #f3f4f6;
+  --lg-bg-active: #e5e7eb;
+  --lg-bg-elevated: #ffffff;
+  --lg-bg-inverse: #18181b;
+  --lg-on-inverse: #fafafa;
+  --lg-overlay: rgb(9 9 11 / 0.5);
+
+  --lg-fg: #09090b;                 /* headings, primary text */
+  --lg-fg-2: #374151;               /* body text */
+  --lg-fg-muted: #4b5563;           /* secondary text */
+  --lg-fg-subtle: #616876;          /* captions, placeholders (4.8:1) */
+  --lg-fg-disabled: #9ca3af;
+
+  --lg-border: #e4e4e7;             /* surfaces and dividers (decorative) */
+  --lg-border-2: #f3f4f6;           /* hairlines */
+  --lg-border-strong: #d4d4d8;
+  --lg-border-control: #85858f;     /* inputs, checkboxes, switches (3.6:1) */
+
+  --lg-success: #15803d;
+  --lg-success-fg: #166534;
+  --lg-success-soft: #dcfce7;
+  --lg-on-success: #ffffff;
+  --lg-warning: #b45309;
+  --lg-warning-fg: #92400e;
+  --lg-warning-soft: #fef3c7;
+  --lg-on-warning: #ffffff;
+  --lg-danger: #dc2626;
+  --lg-danger-hover: #b91c1c;
+  --lg-danger-fg: #b91c1c;
+  --lg-danger-soft: #fee2e2;
+  --lg-on-danger: #ffffff;
+  --lg-info: #2563eb;
+  --lg-info-fg: #1d4ed8;
+  --lg-info-soft: #dbeafe;
+  --lg-on-info: #ffffff;
+
+  --lg-highlight: #fbd5e2;          /* <mark> background for search hits */
+
+  /* Charts: categorical, in this fixed order; sequential, one hue */
+  --lg-chart-1: #c81a54;
+  --lg-chart-2: #6d28d9;
+  --lg-chart-3: #d97706;
+  --lg-chart-4: #0891b2;
+  --lg-chart-5: #1d4ed8;
+  --lg-chart-6: #4d7c0f;
+  --lg-chart-muted: #a1a1aa;
+  --lg-chart-grid: #e4e4e7;
+  --lg-chart-axis: #d4d4d8;
+  --lg-seq-1: #fedfe4;
+  --lg-seq-2: #fbb4c2;
+  --lg-seq-3: #f3829d;
+  --lg-seq-4: #e54d7a;
+  --lg-seq-5: #c6185c;
+  --lg-seq-6: #8f063f;
+
+  /* Elevation: surfaces are flat; shadows are for floating layers only */
+  --lg-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --lg-shadow: 0 4px 16px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.06);
+  --lg-shadow-lg: 0 16px 48px rgb(0 0 0 / 0.14), 0 2px 6px rgb(0 0 0 / 0.08);
+
+  /* Map tiles: toned down so data marks lead; inverted in dark */
+  --lg-map-filter: saturate(0.6) contrast(0.95);
+
+  /* Code: syntax colours, each 4.5:1 or better on --lg-bg-alt */
+  --lg-code-comment: #616876;
+  --lg-code-keyword: #c81a54;
+  --lg-code-string: #166534;
+  --lg-code-number: #1d4ed8;
+  --lg-code-fn: #6d28d9;
+  --lg-code-attr: #92400e;
+
+  color-scheme: light;
+}
+
+/* ---------- Colours: dark ---------- */
+[data-theme="dark"],
+.dark {
+  --lg-brand: #ff80ab;
+  --lg-primary: #ff80ab;
+  --lg-primary-hover: #ff9abb;
+  --lg-primary-active: #ffb3cb;
+  --lg-primary-soft: #2b1420;
+  --lg-primary-soft-hover: #3a1a2b;
+  --lg-primary-border: #7a2a4a;
+  --lg-on-primary: #111114;
+
+  --lg-bg: #111114;
+  --lg-bg-alt: #18181c;
+  --lg-bg-hover: #25252a;
+  --lg-bg-active: #2e2e34;
+  --lg-bg-elevated: #1c1c21;
+  --lg-bg-inverse: #f4f4f5;
+  --lg-on-inverse: #111114;
+  --lg-overlay: rgb(0 0 0 / 0.6);
+
+  --lg-fg: #f4f4f5;
+  --lg-fg-2: #d4d4d8;
+  --lg-fg-muted: #a1a1aa;
+  --lg-fg-subtle: #9797a1;
+  --lg-fg-disabled: #63636e;
+
+  --lg-border: #2e2e34;
+  --lg-border-2: #25252a;
+  --lg-border-strong: #3f3f46;
+  --lg-border-control: #767682;
+
+  --lg-success: #4ade80;
+  --lg-success-fg: #4ade80;
+  --lg-success-soft: #052e16;
+  --lg-on-success: #052e16;
+  --lg-warning: #fbbf24;
+  --lg-warning-fg: #fbbf24;
+  --lg-warning-soft: #2a1d05;
+  --lg-on-warning: #2a1d05;
+  --lg-danger: #f87171;
+  --lg-danger-hover: #fca5a5;
+  --lg-danger-fg: #f87171;
+  --lg-danger-soft: #2f0b0b;
+  --lg-on-danger: #111114;
+  --lg-info: #60a5fa;
+  --lg-info-fg: #60a5fa;
+  --lg-info-soft: #0b1a33;
+  --lg-on-info: #0b1a33;
+
+  --lg-highlight: #5c1f3b;
+
+  --lg-chart-1: #f0568f;
+  --lg-chart-2: #8b5cf6;
+  --lg-chart-3: #ca8a04;
+  --lg-chart-4: #0ea5a5;
+  --lg-chart-5: #3b82f6;
+  --lg-chart-6: #3fb950;
+  --lg-chart-muted: #63636e;
+  --lg-chart-grid: #25252a;
+  --lg-chart-axis: #3f3f46;
+  --lg-seq-1: #3e1822;
+  --lg-seq-2: #662135;
+  --lg-seq-3: #942c4c;
+  --lg-seq-4: #c53764;
+  --lg-seq-5: #ec5480;
+  --lg-seq-6: #ff88a6;
+
+  --lg-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --lg-shadow: 0 4px 16px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.5);
+  --lg-shadow-lg: 0 16px 48px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.4);
+
+  --lg-map-filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.5);
+
+  /* Code: syntax colours, each 4.5:1 or better on --lg-bg-alt */
+  --lg-code-comment: #9797a1;
+  --lg-code-keyword: #ff80ab;
+  --lg-code-string: #86efac;
+  --lg-code-number: #93c5fd;
+  --lg-code-fn: #c4b5fd;
+  --lg-code-attr: #fcd34d;
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --lg-brand: #ff80ab;
+    --lg-primary: #ff80ab;
+    --lg-primary-hover: #ff9abb;
+    --lg-primary-active: #ffb3cb;
+    --lg-primary-soft: #2b1420;
+    --lg-primary-soft-hover: #3a1a2b;
+    --lg-primary-border: #7a2a4a;
+    --lg-on-primary: #111114;
+
+    --lg-bg: #111114;
+    --lg-bg-alt: #18181c;
+    --lg-bg-hover: #25252a;
+    --lg-bg-active: #2e2e34;
+    --lg-bg-elevated: #1c1c21;
+    --lg-bg-inverse: #f4f4f5;
+    --lg-on-inverse: #111114;
+    --lg-overlay: rgb(0 0 0 / 0.6);
+
+    --lg-fg: #f4f4f5;
+    --lg-fg-2: #d4d4d8;
+    --lg-fg-muted: #a1a1aa;
+    --lg-fg-subtle: #9797a1;
+    --lg-fg-disabled: #63636e;
+
+    --lg-border: #2e2e34;
+    --lg-border-2: #25252a;
+    --lg-border-strong: #3f3f46;
+    --lg-border-control: #767682;
+
+    --lg-success: #4ade80;
+    --lg-success-fg: #4ade80;
+    --lg-success-soft: #052e16;
+    --lg-on-success: #052e16;
+    --lg-warning: #fbbf24;
+    --lg-warning-fg: #fbbf24;
+    --lg-warning-soft: #2a1d05;
+    --lg-on-warning: #2a1d05;
+    --lg-danger: #f87171;
+    --lg-danger-hover: #fca5a5;
+    --lg-danger-fg: #f87171;
+    --lg-danger-soft: #2f0b0b;
+    --lg-on-danger: #111114;
+    --lg-info: #60a5fa;
+    --lg-info-fg: #60a5fa;
+    --lg-info-soft: #0b1a33;
+    --lg-on-info: #0b1a33;
+
+    --lg-highlight: #5c1f3b;
+
+    --lg-chart-1: #f0568f;
+    --lg-chart-2: #8b5cf6;
+    --lg-chart-3: #ca8a04;
+    --lg-chart-4: #0ea5a5;
+    --lg-chart-5: #3b82f6;
+    --lg-chart-6: #3fb950;
+    --lg-chart-muted: #63636e;
+    --lg-chart-grid: #25252a;
+    --lg-chart-axis: #3f3f46;
+    --lg-seq-1: #3e1822;
+    --lg-seq-2: #662135;
+    --lg-seq-3: #942c4c;
+    --lg-seq-4: #c53764;
+    --lg-seq-5: #ec5480;
+    --lg-seq-6: #ff88a6;
+
+    --lg-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --lg-shadow: 0 4px 16px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.5);
+    --lg-shadow-lg: 0 16px 48px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.4);
+
+    --lg-map-filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.5);
+
+    /* Code: syntax colours, each 4.5:1 or better on --lg-bg-alt */
+    --lg-code-comment: #9797a1;
+    --lg-code-keyword: #ff80ab;
+    --lg-code-string: #86efac;
+    --lg-code-number: #93c5fd;
+    --lg-code-fn: #c4b5fd;
+    --lg-code-attr: #fcd34d;
+
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --lg-duration: 0ms; }
+}

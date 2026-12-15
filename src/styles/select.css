@@ -1,0 +1,5 @@
+.lg-select-trigger { justify-content: space-between; gap: var(--lg-space-2); padding-right: var(--lg-space-3); text-align: left; cursor: pointer; }
+.lg-select-trigger:focus-visible { outline: 2px solid var(--lg-ring); outline-offset: -1px; border-color: var(--lg-ring); }
+.lg-select-trigger__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg-select-trigger[data-placeholder="true"] .lg-select-trigger__value { color: var(--lg-fg-subtle); }
+.lg-select-trigger__icon { flex-shrink: 0; color: var(--lg-fg-subtle); }

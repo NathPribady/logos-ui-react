@@ -1,0 +1,42 @@
+.lg-alert { --_c: var(--lg-info-fg); --_bg: var(--lg-info-soft); display: flex; gap: var(--lg-space-3); padding: var(--lg-space-3) var(--lg-space-4); color: var(--lg-fg); background: var(--_bg); border: 1px solid color-mix(in srgb, var(--_c) 30%, transparent); border-radius: var(--lg-radius-lg); font-size: var(--lg-text-sm); line-height: 1.5; }
+.lg-alert[data-variant="success"] { --_c: var(--lg-success-fg); --_bg: var(--lg-success-soft); }
+.lg-alert[data-variant="warning"] { --_c: var(--lg-warning-fg); --_bg: var(--lg-warning-soft); }
+.lg-alert[data-variant="danger"] { --_c: var(--lg-danger-fg); --_bg: var(--lg-danger-soft); }
+.lg-alert[data-variant="primary"] { --_c: var(--lg-primary); --_bg: var(--lg-primary-soft); }
+.lg-alert[data-variant="neutral"] { --_c: var(--lg-fg-muted); --_bg: var(--lg-bg-alt); }
+.lg-alert__icon { flex-shrink: 0; display: grid; place-items: center; height: 21px; color: var(--_c); }
+.lg-alert__body { flex: 1; min-width: 0; }
+.lg-alert__title { margin: 0; font-weight: 600; color: var(--lg-fg); }
+.lg-alert__desc { color: var(--lg-fg-2); }
+.lg-alert__desc > :first-child { margin-top: 0; }
+.lg-alert__desc > :last-child { margin-bottom: 0; }
+.lg-alert__title + .lg-alert__desc { margin-top: 2px; }
+.lg-alert__actions { display: flex; flex-wrap: wrap; gap: var(--lg-space-2); margin-top: var(--lg-space-3); }
+.lg-alert__close { flex-shrink: 0; margin: -4px -8px -4px 0; }
+
+.lg-callout { --_c: var(--lg-border-control); display: flex; gap: var(--lg-space-3); margin: 0; padding: var(--lg-space-3) var(--lg-space-4); background: var(--lg-bg-alt); border-left: 3px solid var(--_c); border-radius: 0 var(--lg-radius) var(--lg-radius) 0; font-size: var(--lg-text-sm); line-height: 1.6; color: var(--lg-fg-2); }
+.lg-callout[data-tone="primary"] { --_c: var(--lg-primary); background: var(--lg-primary-soft); }
+.lg-callout[data-tone="info"] { --_c: var(--lg-info); background: var(--lg-info-soft); }
+.lg-callout[data-tone="success"] { --_c: var(--lg-success); background: var(--lg-success-soft); }
+.lg-callout[data-tone="warning"] { --_c: var(--lg-warning); background: var(--lg-warning-soft); }
+.lg-callout[data-tone="danger"] { --_c: var(--lg-danger); background: var(--lg-danger-soft); }
+.lg-callout__icon { flex-shrink: 0; display: grid; place-items: center; height: 22px; color: var(--lg-fg-muted); }
+.lg-callout__body { flex: 1; min-width: 0; }
+.lg-callout__body > :first-child { margin-top: 0; }
+.lg-callout__body > :last-child { margin-bottom: 0; }
+.lg-callout__title { margin: 0 0 2px; font-weight: 600; color: var(--lg-fg); }
+
+.lg-banner { --_bn-bg: var(--lg-primary); --_bn-fg: var(--lg-on-primary); --lg-ring: var(--_bn-fg); position: relative; display: flex; align-items: center; justify-content: center; gap: var(--lg-space-2); padding: var(--lg-space-2) var(--lg-space-12) var(--lg-space-2) var(--lg-space-4); background: var(--_bn-bg); color: var(--_bn-fg); font-size: var(--lg-text-sm); line-height: 1.45; }
+.lg-banner[data-tone="neutral"] { --_bn-bg: var(--lg-bg-inverse); --_bn-fg: var(--lg-on-inverse); }
+.lg-banner[data-tone="soft"] { --_bn-bg: var(--lg-primary-soft); --_bn-fg: var(--lg-fg); border-bottom: 1px solid var(--lg-primary-border); --lg-ring: var(--lg-primary); }
+.lg-banner__inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--lg-space-1) var(--lg-space-3); min-width: 0; text-align: center; }
+.lg-banner__text { min-width: 0; }
+.lg-banner a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* Buttons in a banner take the banner's own colours, inverted, so they stand out on any tone */
+.lg-banner .lg-banner__action .lg-btn:not([data-variant="link"]) { --_bg: var(--_bn-fg); --_fg: var(--_bn-bg); --_bd: var(--_bn-fg); --_bg-h: var(--_bn-fg); --_fg-h: var(--_bn-bg); --_bd-h: var(--_bn-fg); }
+.lg-banner .lg-banner__action .lg-btn:not([data-variant="link"]):hover { opacity: 0.88; }
+.lg-banner .lg-btn[data-variant="link"] { --_fg: currentColor; --_fg-h: currentColor; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.lg-banner__close { position: absolute; right: var(--lg-space-2); top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 32px; height: 32px; padding: 0; color: inherit; background: none; border: 0; border-radius: 8px; cursor: pointer; }
+.lg-banner__close:hover { background: color-mix(in srgb, currentColor 15%, transparent); }
+@media (pointer: coarse) { .lg-banner__close { width: 44px; height: 44px; right: 0; } }
+@media print { .lg-banner { display: none; } }

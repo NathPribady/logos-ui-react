@@ -1,0 +1,35 @@
+.lg-table-wrap { position: relative; width: 100%; max-width: 100%; overflow: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.lg-table-wrap[data-variant="bordered"] { border: 1px solid var(--lg-border); border-radius: var(--lg-radius-lg); }
+.lg-table { width: 100%; min-width: var(--_min, 0); border-collapse: collapse; font-size: var(--lg-text-sm); line-height: 1.45; text-align: left; color: var(--lg-fg); }
+.lg-table caption { padding: var(--lg-space-3) var(--lg-space-4); text-align: left; color: var(--lg-fg-subtle); caption-side: bottom; }
+.lg-table th { padding: var(--lg-space-3) var(--lg-space-4); font-weight: 600; color: var(--lg-fg-muted); white-space: nowrap; vertical-align: bottom; border-bottom: 1px solid var(--lg-border); }
+.lg-table-wrap[data-variant="bordered"] .lg-table thead th { background: var(--lg-bg-alt); }
+.lg-table td { padding: var(--lg-space-3) var(--lg-space-4); vertical-align: top; border-bottom: 1px solid var(--lg-border-2); }
+.lg-table tbody th { color: var(--lg-fg); font-weight: 500; white-space: normal; vertical-align: top; border-bottom: 1px solid var(--lg-border-2); background: none; }
+.lg-table-wrap[data-variant="bordered"] .lg-table tbody tr:last-child > * { border-bottom: 0; }
+.lg-table [data-numeric="true"] { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lg-table[data-striped="true"] tbody tr:nth-child(even) > * { background: var(--lg-bg-alt); }
+.lg-table[data-hover="true"] tbody tr:hover > * { background: var(--lg-bg-hover); }
+.lg-table tbody tr[data-selected="true"] > * { background: var(--lg-primary-soft); }
+.lg-table tbody tr[data-selected="true"] > :first-child { box-shadow: inset 3px 0 0 var(--lg-primary); }
+.lg-table[data-density="compact"] th, .lg-table[data-density="compact"] td { padding: var(--lg-space-2) var(--lg-space-3); }
+.lg-table[data-sticky="true"] thead th { position: sticky; top: 0; z-index: 1; background: var(--lg-bg-alt); box-shadow: 0 1px 0 var(--lg-border); }
+.lg-table tfoot td, .lg-table tfoot th { font-weight: 600; border-top: 1px solid var(--lg-border); border-bottom: 0; }
+.lg-table__sort { display: inline-flex; align-items: center; gap: 4px; padding: 6px 4px; margin: -6px -4px; font: inherit; color: inherit; background: none; border: 0; border-radius: var(--lg-radius-xs); cursor: pointer; }
+.lg-table__sort:hover { color: var(--lg-fg); }
+.lg-table__sort > svg { color: var(--lg-fg-subtle); flex-shrink: 0; }
+.lg-table th[aria-sort="ascending"] .lg-table__sort, .lg-table th[aria-sort="descending"] .lg-table__sort { color: var(--lg-fg); }
+.lg-table th[aria-sort="ascending"] .lg-table__sort > svg, .lg-table th[aria-sort="descending"] .lg-table__sort > svg { color: var(--lg-primary); }
+
+/* Stacked rows on phones: each row becomes a card of label/value pairs */
+@media (max-width: 639px) {
+  .lg-table-wrap[data-stack="true"] { border: 0; overflow: visible; }
+  .lg-table-wrap[data-stack="true"] .lg-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .lg-table-wrap[data-stack="true"] .lg-table, .lg-table-wrap[data-stack="true"] .lg-table tbody, .lg-table-wrap[data-stack="true"] .lg-table tr, .lg-table-wrap[data-stack="true"] .lg-table td, .lg-table-wrap[data-stack="true"] .lg-table tbody th { display: block; }
+  .lg-table-wrap[data-stack="true"] .lg-table tbody tr { margin-bottom: var(--lg-space-3); padding: var(--lg-space-2) 0; border: 1px solid var(--lg-border); border-radius: var(--lg-radius-lg); }
+  /* The column name sits above its value, so values of any length and any markup wrap normally */
+  .lg-table-wrap[data-stack="true"] .lg-table { min-width: 0; }
+  .lg-table-wrap[data-stack="true"] .lg-table tbody tr > * { padding: 6px var(--lg-space-4); border: 0; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .lg-table-wrap[data-stack="true"] .lg-table tbody tr > [data-label]::before { content: attr(data-label); display: block; margin-bottom: 1px; font-size: var(--lg-text-xs); font-weight: 600; color: var(--lg-fg-muted); }
+}
+@media print { .lg-table-wrap { overflow: visible; } }

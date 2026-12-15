@@ -1,0 +1,30 @@
+.lg-progress { width: 100%; height: 8px; background: var(--lg-bg-active); border-radius: var(--lg-radius-full); overflow: hidden; }
+.lg-progress[data-size="sm"] { height: 4px; }
+.lg-progress[data-size="lg"] { height: 12px; }
+.lg-progress__bar { height: 100%; background: var(--lg-primary); border-radius: inherit; transition: width 300ms var(--lg-ease); }
+.lg-progress[data-indeterminate="true"] .lg-progress__bar { width: 40%; animation: lg-indeterminate 1.2s var(--lg-ease) infinite; }
+@keyframes lg-indeterminate { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
+
+.lg-ring { position: relative; display: inline-grid; place-items: center; flex-shrink: 0; }
+.lg-ring svg { display: block; }
+.lg-ring circle { fill: none; }
+.lg-ring__track { stroke: var(--lg-bg-active); }
+.lg-ring__bar { stroke: var(--lg-primary); stroke-linecap: round; transition: stroke-dasharray 300ms var(--lg-ease); }
+.lg-ring[data-indeterminate="true"] svg { animation: lg-spin 0.9s linear infinite; }
+.lg-ring__label { position: absolute; font-size: var(--lg-text-xs); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--lg-fg); }
+
+.lg-meter { --_c: var(--lg-primary); --_t: var(--lg-primary-soft-hover); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lg-meter[data-tone="success"] { --_c: var(--lg-success); --_t: var(--lg-success-soft); }
+.lg-meter[data-tone="warning"] { --_c: var(--lg-warning); --_t: var(--lg-warning-soft); }
+.lg-meter[data-tone="danger"] { --_c: var(--lg-danger); --_t: var(--lg-danger-soft); }
+.lg-meter__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--lg-space-3); font-size: var(--lg-text-sm); }
+.lg-meter__label { color: var(--lg-fg); font-weight: 500; }
+.lg-meter__value { color: var(--lg-fg-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lg-meter__track { height: 8px; background: var(--_t); border-radius: var(--lg-radius-full); overflow: hidden; }
+.lg-meter[data-size="sm"] .lg-meter__track { height: 4px; }
+.lg-meter__bar { height: 100%; background: var(--_c); border-radius: inherit; transition: width 300ms var(--lg-ease); }
+@media (forced-colors: active) {
+  .lg-progress, .lg-meter__track { border: 1px solid CanvasText; }
+  .lg-progress__bar, .lg-meter__bar { background: Highlight; }
+  .lg-ring__bar { stroke: Highlight; }
+}
