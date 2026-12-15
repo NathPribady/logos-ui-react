@@ -5,8 +5,10 @@
 .lg-carousel__track:focus-visible { outline: var(--lg-ring-width) solid var(--lg-ring); outline-offset: var(--lg-ring-offset); }
 .lg-carousel__slide { flex: 0 0 calc((100% - var(--lg-carousel-gap, 16px) * (var(--lg-carousel-per, 1) - 1)) / var(--lg-carousel-per, 1)); min-width: 0; scroll-snap-align: start; }
 @media (max-width: 639px) { .lg-carousel:not([data-per="1"]) .lg-carousel__slide { flex-basis: 82%; } }
-.lg-carousel__nav { display: flex; align-items: center; justify-content: center; gap: var(--lg-space-3); }
-.lg-carousel__dots { display: flex; align-items: center; gap: 2px; }
+.lg-carousel__nav { display: flex; align-items: center; justify-content: center; gap: var(--lg-space-3); min-width: 0; }
+.lg-carousel__nav > .lg-btn { flex-shrink: 0; }
+/* With many slides on a narrow screen the dots take a second row instead of pushing the arrows out */
+.lg-carousel__dots { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px; min-width: 0; }
 .lg-carousel__dot { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; background: none; border: 0; border-radius: 50%; cursor: pointer; }
 .lg-carousel__dot::before { content: ""; width: 8px; height: 8px; background: var(--lg-border-control); border-radius: 50%; transition: transform var(--lg-duration) var(--lg-ease), background var(--lg-duration) var(--lg-ease); }
 .lg-carousel__dot:hover::before { background: var(--lg-fg-muted); }

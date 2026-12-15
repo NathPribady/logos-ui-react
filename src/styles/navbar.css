@@ -1,7 +1,10 @@
 .lg-navbar { position: relative; z-index: var(--lg-z-sticky); height: var(--lg-nav-height); background: var(--lg-bg); border-bottom: 1px solid var(--lg-border-2); }
 .lg-navbar[data-sticky="true"] { position: sticky; top: 0; background: color-mix(in srgb, var(--lg-bg) 92%, transparent); -webkit-backdrop-filter: saturate(1.5) blur(8px); backdrop-filter: saturate(1.5) blur(8px); }
 .lg-navbar__inner { height: 100%; display: flex; align-items: center; gap: var(--lg-space-5); min-width: 0; }
-.lg-navbar__brand { display: inline-flex; align-items: center; gap: var(--lg-space-2); flex-shrink: 0; font-size: var(--lg-text-md); font-weight: 700; color: var(--lg-primary); text-decoration: none; white-space: nowrap; border-radius: var(--lg-radius-sm); }
+/* The brand is the one part of the bar that may give way: its name is cut short before anything is pushed off screen */
+.lg-navbar__brand { display: inline-flex; align-items: center; gap: var(--lg-space-2); flex: 0 1 auto; min-width: 0; font-size: var(--lg-text-md); font-weight: 700; color: var(--lg-primary); text-decoration: none; white-space: nowrap; border-radius: var(--lg-radius-sm); }
+.lg-navbar__brand > :is(img, svg, picture) { flex-shrink: 0; }
+.lg-navbar__brand > :not(img, svg, picture) { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .lg-navbar__brand img { display: block; border-radius: 50%; }
 @media (pointer: coarse) { .lg-navbar__brand { min-height: 44px; } }
 .lg-navbar__navwrap { display: contents; }
