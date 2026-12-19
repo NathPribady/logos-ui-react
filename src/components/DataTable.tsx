@@ -104,7 +104,11 @@ export interface DataTableProps<T> extends Omit<React.HTMLAttributes<HTMLDivElem
   stickyHeader?: boolean;
   /** Scroll the rows beyond this height. */
   maxHeight?: number | string;
-  /** On phones, show each row as a stacked card instead of scrolling sideways. */
+  /**
+   * On phones, show each row as a stacked card instead of scrolling sideways.
+   * Sorting then moves from the header row, which is hidden there, to a
+   * "Sort by" select above the rows.
+   */
   stack?: boolean;
   /** The narrowest the table may get before it scrolls sideways, e.g. 640. Ignored while rows are stacked. */
   minWidth?: number | string;
@@ -206,6 +210,7 @@ export function DataTable<T>({
     setSort(sort?.key !== key ? { key, direction: "ascending" } : sort.direction === "ascending" ? { key, direction: "descending" } : null);
     setPage(1);
   };
+  const sortable = columns.filter((c) => c.sortable);
 
   return (
     <div className={cx("lg-datatable", className)} {...rest}>
@@ -231,6 +236,22 @@ export function DataTable<T>({
             </div>
           )}
         </div>
+      )}
+      {/* A stacked table has no header row to press on a narrow screen: there, sorting moves to a select. */}
+      {stack && sortable.length > 0 && (
+        <label className="lg-datatable__sort">
+          <span>{t.sortLabel}</span>
+          <NativeSelect
+            size="sm"
+            value={sort ? `${sort.key}:${sort.direction}` : ""}
+            options={[{ value: "", label: t.sortOriginal }, ...sortable.flatMap((c) => [{ value: `${c.key}:ascending`, label: t.sortAscending(c.header) }, { value: `${c.key}:descending`, label: t.sortDescending(c.header) }])]}
+            onChange={(e) => {
+              const at = e.target.value.lastIndexOf(":");
+              setSort(at < 0 ? null : { key: e.target.value.slice(0, at), direction: e.target.value.slice(at + 1) === "descending" ? "descending" : "ascending" });
+              setPage(1);
+            }}
+          />
+        </label>
       )}
       <Table caption={caption} captionHidden={captionHidden ?? true} striped={striped} density={density} stickyHeader={stickyHeader} maxHeight={maxHeight} stack={stack} minWidth={minWidth} hoverable aria-busy={loading || undefined} data-loading={flag(loading)}>
         <THead>

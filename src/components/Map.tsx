@@ -534,11 +534,19 @@ export function MapMarker({ position, label, children, color, variant = "pin", i
     const box = container.current;
     if (!open || !pop || !box) return;
     pop.focus({ preventScroll: true });
+    // The popup is brought fully into view, and clear of the map's own buttons.
     const c = box.getBoundingClientRect();
     const r = pop.getBoundingClientRect();
     const pad = 12;
-    const dx = r.left < c.left + pad ? c.left + pad - r.left : r.right > c.right - pad ? c.right - pad - r.right : 0;
-    const dy = r.top < c.top + pad ? c.top + pad - r.top : r.bottom > c.bottom - pad ? c.bottom - pad - r.bottom : 0;
+    let dx = r.left < c.left + pad ? c.left + pad - r.left : r.right > c.right - pad ? c.right - pad - r.right : 0;
+    let dy = r.top < c.top + pad ? c.top + pad - r.top : r.bottom > c.bottom - pad ? c.bottom - pad - r.bottom : 0;
+    const k = box.querySelector(":scope > .lg-map__controls")?.getBoundingClientRect();
+    if (k && k.width && r.right + dx > k.left - pad && r.left + dx < k.right && r.top + dy < k.bottom + pad && r.bottom + dy > k.top) {
+      // Beside the buttons if there is room, otherwise below them.
+      const aside = k.left - pad - (r.right + dx);
+      if (r.left + dx + aside >= c.left + pad) dx += aside;
+      else dy += k.bottom + pad - (r.top + dy);
+    }
     if (dx || dy) panBy(dx, dy);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);

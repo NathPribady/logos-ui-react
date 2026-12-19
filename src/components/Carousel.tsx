@@ -18,6 +18,9 @@ export interface CarouselProps extends React.HTMLAttributes<HTMLElement> {
   onIndexChange?: (index: number) => void;
 }
 
+/** One page of a track: its visible width plus the gap that follows it. */
+const pageStep = (el: HTMLElement) => (el.clientWidth || 1) + (parseFloat(getComputedStyle(el).columnGap) || 0);
+
 /**
  * A row of slides that scrolls sideways with native scrolling and scroll-snap:
  * swipe, trackpad, the arrow keys and the buttons all work, and nothing moves
@@ -34,8 +37,10 @@ export function Carousel({ label, perView = 1, gap = 16, arrows = true, dots = t
     const el = track.current;
     if (!el) return;
     const left = Math.abs(el.scrollLeft);
-    const count = Math.max(1, Math.ceil((el.scrollWidth - 2) / (el.clientWidth || 1)));
-    const at = left + el.clientWidth >= el.scrollWidth - 2 ? count - 1 : Math.min(count - 1, Math.round(left / (el.clientWidth || 1)));
+    // The gaps between slides are not pages of their own: four slides shown one at a time are four pages.
+    const step = pageStep(el);
+    const count = Math.max(1, Math.ceil((el.scrollWidth + step - el.clientWidth - 2) / step));
+    const at = left + el.clientWidth >= el.scrollWidth - 2 ? count - 1 : Math.min(count - 1, Math.round(left / step));
     setPages(count);
     setIndex((prev) => {
       if (prev !== at) onIndexChange?.(at);
@@ -66,7 +71,7 @@ export function Carousel({ label, perView = 1, gap = 16, arrows = true, dots = t
     const el = track.current;
     if (!el) return;
     const rtl = getComputedStyle(el).direction === "rtl";
-    el.scrollTo({ left: page * el.clientWidth * (rtl ? -1 : 1), behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    el.scrollTo({ left: page * pageStep(el) * (rtl ? -1 : 1), behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
   return (
