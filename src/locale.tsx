@@ -103,6 +103,11 @@ export interface Messages {
   noData: string;
   chartKeyboardHelp: string;
   sortBy: (column: string) => string;
+  /** Label of the select that sorts a stacked table on a narrow screen. */
+  sortLabel: string;
+  sortOriginal: string;
+  sortAscending: (column: string) => string;
+  sortDescending: (column: string) => string;
   selectAllRows: string;
   selectRow: string;
   rowsSelected: (n: number, total: number) => string;
@@ -231,6 +236,10 @@ export const localeEn: Messages = {
   noData: "No data",
   chartKeyboardHelp: "Use the left and right arrow keys to read the values.",
   sortBy: (column) => `Sort by ${column}`,
+  sortLabel: "Sort by",
+  sortOriginal: "Original order",
+  sortAscending: (column) => `${column}, ascending`,
+  sortDescending: (column) => `${column}, descending`,
   selectAllRows: "Select all rows",
   selectRow: "Select row",
   rowsSelected: (n, total) => `${n} of ${total} selected`,
