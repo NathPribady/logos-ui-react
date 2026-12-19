@@ -1,0 +1,36 @@
+name: Publish to npm
+# Publishing a GitHub release named after the version (v0.2.1 for 0.2.1) publishes that version.
+#
+# No token is stored. npm trusts this workflow once the package names it as a trusted publisher: on npmjs.com,
+# in the package's Settings, add a trusted publisher for GitHub Actions with NathPribady, logos-ui-react and
+# release.yml, and allow "npm publish". npm gives a new entry two days to make its first publish, so add it
+# when a version is ready to go out.
+on:
+  release:
+    types: [published]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Lets npm see which repository and workflow is asking.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      # No cache here: what is published is built from a clean install.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      # A version can be published once and never replaced, so the tag has to say what package.json says.
+      - name: Check that the tag names the version in package.json
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but package.json says $version. Name the release v$version."
+            exit 1
+          fi
+      # Trusted publishing needs npm 11.5.1 or later, and Node 22 comes with npm 10. npm adds the provenance
+      # statement itself.
+      - run: npx --yes npm@^11.5.1 publish --access public
