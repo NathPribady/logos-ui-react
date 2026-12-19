@@ -158,7 +158,70 @@ test("data table: sorts, searches, selects and pages", "data-table", async (page
   await table.locator("tbody tr").first().locator("input[type=checkbox]").check();
   ok((await table.locator(".lg-datatable__bulk").innerText()).includes("1"), "selection count shown");
   eq(await table.locator("thead input[type=checkbox]").evaluate((el) => el.indeterminate), true, "header checkbox is mixed");
+  ok(await table.locator(".lg-datatable__sort").isHidden(), "the Sort by select is for narrow screens only");
 });
+
+test("data table: on a phone the rows are cards and a Sort by select stands in for the header row", "data-table", async (page) => {
+  const table = page.locator("#full ~ .docs-example .lg-datatable");
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const years = async () => (await table.locator('tbody tr td[data-label="Year"]').allTextContents()).map(Number);
+  const titles = () => table.locator("tbody tr th[scope=row]").allTextContents();
+  eq((await titles()).length, 5, "five rows, as cards");
+  const [first, second] = await table.locator("tbody tr").evaluateAll((rows) => rows.slice(0, 2).map((r) => r.getBoundingClientRect().toJSON()));
+  ok(second.top >= first.bottom && first.width > 200, "each row is a block of its own");
+  eq(await table.locator("thead").evaluate((el) => getComputedStyle(el).visibility), "hidden", "the header row is out of the way, and out of the tab order");
+  const sort = table.locator(".lg-datatable__sort select");
+  ok(await sort.isVisible(), "a Sort by control takes its place");
+  eq(await table.locator(".lg-datatable__sort span").innerText(), "Sort by", "with a visible label");
+  eq(await sort.inputValue(), "year:ascending", "it shows the sort in effect");
+  await sort.selectOption("year:descending");
+  const down = await years();
+  ok(same(down, [...down].sort((a, b) => b - a)), `choosing an option sorts the rows (${down})`);
+  eq(await table.locator(".lg-datatable__status").textContent(), "1–5 of 16", "from the first page");
+  await sort.selectOption("title:ascending");
+  const byTitle = await titles();
+  ok(same(byTitle, [...byTitle].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base", numeric: true }))), "by another column");
+  await sort.selectOption("");
+  eq((await titles())[0], "Minutes of the teachers' union congress", "Original order returns to the order of the data");
+  // Nothing that cannot be seen takes focus on the way from the select to the first row.
+  await sort.focus();
+  await page.keyboard.press("Tab");
+  ok(await page.evaluate(() => !document.activeElement.closest("thead")), "Tab must not land on the hidden header row");
+  await table.getByRole("button", { name: "Next page" }).click();
+  eq(await table.locator(".lg-datatable__status").textContent(), "6–10 of 16", "and paging still pages");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no sideways scroll");
+}, { touch: true, viewport: { width: 390, height: 844 } });
+
+test("carousel: one dot per page; the buttons move by a page and stop at the ends", "carousel", async (page) => {
+  const carousel = page.locator("#slides ~ .docs-example .lg-carousel");
+  await page.waitForTimeout(300);
+  eq(await carousel.locator(".lg-carousel__dot").count(), await carousel.locator(".lg-carousel__slide").count(), "one dot per slide, none for the gaps between them");
+  ok(await carousel.getByRole("button", { name: "Previous slide" }).isDisabled(), "previous is disabled at the start");
+  await carousel.getByRole("button", { name: "Next slide" }).click();
+  await page.waitForTimeout(900);
+  eq(await carousel.locator('.lg-carousel__dot[aria-current="true"]').getAttribute("aria-label"), "Go to slide 2", "next moves to the second slide");
+  const [track, slide] = await carousel.evaluate((el) => [el.querySelector(".lg-carousel__track").getBoundingClientRect().left, el.querySelectorAll(".lg-carousel__slide")[1].getBoundingClientRect().left]);
+  ok(Math.abs(track - slide) < 2, `the second slide sits at the start of the track (${Math.round(slide - track)} px off)`);
+  await carousel.getByRole("button", { name: "Go to slide 4" }).click();
+  await page.waitForTimeout(900);
+  ok(await carousel.getByRole("button", { name: "Next slide" }).isDisabled(), "next is disabled at the end");
+  const cards = await page.locator("#cards ~ .docs-example .lg-carousel .lg-carousel__dot").count();
+  ok(cards >= 2 && cards <= 7, `several per view: pages follow the width (${cards})`);
+});
+
+test("map: on a phone a marker's popup opens inside the map and clear of its buttons", "map", async (page) => {
+  const map = page.locator("#markers ~ .docs-example .lg-map");
+  await page.waitForSelector(".lg-map__marker");
+  await map.scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollBy(0, -80));
+  await map.getByRole("button", { name: "Jayapura" }).tap();
+  await page.waitForTimeout(500);
+  const popup = map.getByRole("dialog", { name: "Jayapura" });
+  ok(await popup.isVisible(), "a tap on a marker opens its popup");
+  const [frame, bubble, controls] = [await map.boundingBox(), await popup.boundingBox(), await map.locator(".lg-map__controls").boundingBox()];
+  ok(bubble.x >= frame.x && bubble.x + bubble.width <= frame.x + frame.width + 1, "the popup is brought inside the map");
+  ok(bubble.x + bubble.width <= controls.x || bubble.y >= controls.y + controls.height, "and clear of the zoom buttons");
+}, { touch: true, viewport: { width: 390, height: 844 } });
 
 test("tree: arrow keys open, close and move", "tree", async (page) => {
   const tree = page.locator(".lg-tree");
