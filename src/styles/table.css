@@ -24,7 +24,8 @@
 /* Stacked rows on phones: each row becomes a card of label/value pairs */
 @media (max-width: 639px) {
   .lg-table-wrap[data-stack="true"] { border: 0; overflow: visible; }
-  .lg-table-wrap[data-stack="true"] .lg-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  /* The header row leaves the screen, and the tab order with it: its sort buttons could otherwise take focus unseen */
+  .lg-table-wrap[data-stack="true"] .lg-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); visibility: hidden; }
   .lg-table-wrap[data-stack="true"] .lg-table, .lg-table-wrap[data-stack="true"] .lg-table tbody, .lg-table-wrap[data-stack="true"] .lg-table tr, .lg-table-wrap[data-stack="true"] .lg-table td, .lg-table-wrap[data-stack="true"] .lg-table tbody th { display: block; }
   .lg-table-wrap[data-stack="true"] .lg-table tbody tr { margin-bottom: var(--lg-space-3); padding: var(--lg-space-2) 0; border: 1px solid var(--lg-border); border-radius: var(--lg-radius-lg); }
   /* The column name sits above its value, so values of any length and any markup wrap normally */

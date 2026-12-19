@@ -10,7 +10,11 @@
 .lg-datatable__status { margin: 0 auto 0 0; font-size: var(--lg-text-sm); color: var(--lg-fg-muted); font-variant-numeric: tabular-nums; }
 .lg-datatable__size { display: flex; align-items: center; gap: var(--lg-space-2); font-size: var(--lg-text-sm); color: var(--lg-fg-muted); white-space: nowrap; }
 .lg-datatable__size .lg-select { width: auto; }
+/* A stacked table has no header row on narrow screens: sorting moves to this select, shown only there */
+.lg-datatable__sort { display: none; }
 @media (max-width: 639px) {
+  .lg-datatable__sort { display: flex; align-items: center; gap: var(--lg-space-2); font-size: var(--lg-text-sm); color: var(--lg-fg-muted); white-space: nowrap; }
+  .lg-datatable__sort > .lg-select { flex: 1 1 auto; min-width: 0; }
   .lg-datatable__search { max-width: none; flex-basis: 100%; }
   .lg-datatable__bulk { margin-left: 0; }
   .lg-table-wrap[data-stack="true"] .lg-datatable__check { width: auto; }
