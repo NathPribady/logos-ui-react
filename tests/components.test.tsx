@@ -397,6 +397,34 @@ describe("data display", () => {
     await u.click(screen.getByRole("checkbox", { name: "Select all rows" }));
     expect(onSelected).toHaveBeenLastCalledWith(["3", "1", "2"]);
   });
+  it("DataTable with stack offers a Sort by select, for screens where the header row is hidden", async () => {
+    const u = user();
+    const onSort = vi.fn();
+    render(<DataTable caption="Records" columns={columns} rows={rows} getRowId={(r) => r.id} stack defaultSort={{ key: "year", direction: "ascending" }} onSortChange={onSort} />);
+    const select = screen.getByRole("combobox", { name: "Sort by" });
+    expect(select).toHaveValue("year:ascending");
+    expect(within(select).getAllByRole("option").map((o) => o.textContent)).toEqual(["Original order", "Title, ascending", "Title, descending", "Year, ascending", "Year, descending"]);
+    await u.selectOptions(select, "title:descending");
+    expect(onSort).toHaveBeenLastCalledWith({ key: "title", direction: "descending" });
+    expect(titles()).toEqual(["Letters", "Harbour census", "Áo dài patterns"]);
+    expect(screen.getByRole("columnheader", { name: /Title/ })).toHaveAttribute("aria-sort", "descending");
+    await u.selectOptions(select, "");
+    expect(onSort).toHaveBeenLastCalledWith(null);
+    expect(titles()).toEqual(["Harbour census", "Áo dài patterns", "Letters"]);
+    // The header row and the select stay in step.
+    await u.click(screen.getByRole("button", { name: /Year/ }));
+    expect(select).toHaveValue("year:ascending");
+  });
+  it("DataTable leaves the Sort by select out when rows do not stack or no column sorts", () => {
+    const { rerender } = render(<DataTable caption="Records" columns={columns} rows={rows} />);
+    expect(screen.queryByRole("combobox", { name: "Sort by" })).toBeNull();
+    rerender(<DataTable caption="Records" columns={[{ key: "title", header: "Title" }]} rows={rows} stack />);
+    expect(screen.queryByRole("combobox", { name: "Sort by" })).toBeNull();
+  });
+  it("DataTable names the Sort by select in the page's language", () => {
+    render(<LocaleProvider locale="id-ID" messages={localeId}><DataTable caption="Arsip" columns={columns} rows={rows} stack /></LocaleProvider>);
+    expect(within(screen.getByRole("combobox", { name: "Urutkan menurut" })).getAllByRole("option").map((o) => o.textContent).slice(0, 3)).toEqual(["Urutan asli", "Title, menaik", "Title, menurun"]);
+  });
   it("Highlight marks every search term", () => {
     const { container } = render(<Highlight text="Harbour census and price lists" query="census PRICE" />);
     expect([...container.querySelectorAll("mark")].map((m) => m.textContent)).toEqual(["census", "price"]);
