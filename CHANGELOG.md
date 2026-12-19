@@ -18,6 +18,7 @@ A rewrite. The library grows from about 40 components to more than 140, and ever
 - `LocaleProvider` with English and Indonesian messages for every built-in label and announcement.
 - `useToday` and `useModKey`, for today's date and the name of the ⌘ or Ctrl key without a hydration mismatch.
 - `minWidth` on `Table` and `DataTable`: below it the table scrolls sideways instead of squeezing its columns.
+- `stack` on `DataTable`: on phones the header row gives way to a “Sort by” select, and the header's buttons leave the tab order while they are off screen.
 - Per-component CSS files under `@logosid/ui/css/*`, next to the all-in-one `styles.css`.
 - A documentation site with live examples, generated props tables, keyboard tables, accessibility notes and four worked patterns.
 - A description for every prop of every component, shown in the documentation and in editor hints.
