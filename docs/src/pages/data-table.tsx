@@ -53,7 +53,7 @@ export default definePage({
   usage: [
     "Keep to the columns people compare. Details belong on the record's own page.",
     "For server-side data, pass manual and rowCount, and react to onSortChange, onQueryChange and onPageChange.",
-    "Turn on stack for tables that must work on phones; otherwise the table scrolls sideways.",
+    "Turn on stack for tables that must work on phones; otherwise the table scrolls sideways. A stacked table has no header row to press, so on narrow screens a “Sort by” control appears above the rows.",
   ],
   a11y: [
     "Built on Table: real markup, a caption, scoped headers and aria-sort.",
