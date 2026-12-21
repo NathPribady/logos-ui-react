@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `MapAreas`: shapes such as provinces or districts on a `Map`, from GeoJSON geometries, named on hover and pressable.
+- `tileUrl={null}` on `Map`: no tiles and no outside requests, with `MapAreas` as the base. The tile credit is left out unless you give one.
+
 ## 0.2.0
 
 A rewrite. The library grows from about 40 components to more than 140, and every component now lives in its own module with its own stylesheet.
