@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import {
   Accordion, AccordionItem, AlertDialog, Attachment, BarChart, Bubble, Button, Calendar, Checkbox, CodeBlock, Combobox, CopyButton, DataTable, DatePicker, DateRangePicker, Dialog, FacetList, Field, FileUpload, Form, GeoMap,
-  Highlight, Input, InputAddon, InputGroup, InputOTP, Lightbox, LocaleProvider, Map, MapBubbles, MapMarker, Marker, Menu, MenuItem, Message, MessageList, MultiSelect, NativeSelect, NavBrand, Navbar, NumberInput, Pagination, PasswordInput,
+  Highlight, Input, InputAddon, InputGroup, InputOTP, Lightbox, LocaleProvider, Map, MapAreas, MapBubbles, MapMarker, Marker, Menu, MenuItem, Message, MessageList, MultiSelect, NativeSelect, NavBrand, Navbar, NumberInput, Pagination, PasswordInput,
   MessageInput, Questionnaire, Radio, RadioGroup, Rating, SearchInput, Select, Stepper, Tab, TabList, TabPanel, Tabs, Textarea, Toaster, Trace, TraceStep, Tree, localeId, toast, type Question,
 } from "../src";
 
@@ -484,6 +484,27 @@ describe("charts and maps", () => {
     await u.keyboard("+");
     await act(() => new Promise((r) => setTimeout(r, 400)));
     expect(onView.mock.calls[onView.mock.calls.length - 1]![0].zoom).toBe(7);
+  });
+  it("Map without tiles draws MapAreas as its base and asks nothing from outside", async () => {
+    sized(800, 400);
+    const u = user();
+    const onArea = vi.fn();
+    const square = (x: number, label: string) => ({ label, geometry: { type: "Polygon", coordinates: [[[x, 0], [x + 1, 0], [x + 1, 1], [x, 1], [x, 0]]] } });
+    render(
+      <Map label="Districts" defaultCenter={[1, 0.5]} defaultZoom={6} tileUrl={null}>
+        <MapAreas areas={[square(0, "West"), square(1, "East")]} onAreaClick={onArea} />
+      </Map>,
+    );
+    const region = screen.getByRole("region", { name: "Districts" });
+    expect(region).toHaveAttribute("data-tiles", "none");
+    expect(region.querySelectorAll(".lg-map__tiles img")).toHaveLength(0);
+    expect(region.querySelector(".lg-map__attribution")).toBeNull();
+    const areas = region.querySelectorAll<SVGPathElement>(".lg-map__area");
+    expect(areas).toHaveLength(2);
+    expect(areas[0]!.getAttribute("d")).toMatch(/^M0\.0 0\.0L.*Z$/);
+    await u.click(areas[1]!);
+    expect(onArea).toHaveBeenCalledWith(expect.objectContaining({ label: "East" }), 1);
+    expect(within(region).getByText("East")).toHaveClass("lg-map__tip");
   });
   it("GeoMap announces regions, colours by value and marks missing data", async () => {
     const square = (x: number, id: string, name: string) => ({ type: "Feature", id, properties: { name }, geometry: { type: "Polygon", coordinates: [[[x, 0], [x + 1, 0], [x + 1, 1], [x, 1], [x, 0]]] } });

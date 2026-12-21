@@ -98,6 +98,6 @@ describe("package integrity", () => {
   it("keeps internal helpers out of the public API", () => {
     expect(Object.keys(ui)).not.toContain("OptionList");
     expect(Object.keys(ui).length).toBeGreaterThan(200);
-    for (const name of ["Button", "DatePicker", "DateRangePicker", "Calendar", "Map", "MapMarker", "MapPoints", "GeoMap", "BarChart", "LineChart", "DataTable", "Combobox", "Command", "Carousel", "Lightbox", "Tree", "FacetList", "toast", "MapBubbles", "MessageList", "Message", "Bubble", "Attachment", "Marker", "MessageInput", "Trace", "TraceStep", "Questionnaire", "useToday", "useModKey"]) expect(ui).toHaveProperty(name);
+    for (const name of ["Button", "DatePicker", "DateRangePicker", "Calendar", "Map", "MapMarker", "MapPoints", "GeoMap", "BarChart", "LineChart", "DataTable", "Combobox", "Command", "Carousel", "Lightbox", "Tree", "FacetList", "toast", "MapBubbles", "MapAreas", "MessageList", "Message", "Bubble", "Attachment", "Marker", "MessageInput", "Trace", "TraceStep", "Questionnaire", "useToday", "useModKey"]) expect(ui).toHaveProperty(name);
   });
 });
