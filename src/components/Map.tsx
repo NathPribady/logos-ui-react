@@ -2,7 +2,7 @@ import * as React from "react";
 import { clamp, cx, flag, toLength, useLatest } from "../utils";
 import { useElementSize, useModKey } from "../hooks";
 import { useLocale } from "../locale";
-import { TILE_SIZE, project, unproject, type LngLat } from "../geo";
+import { TILE_SIZE, polygonRings, project, unproject, type GeoGeometry, type LngLat } from "../geo";
 import { IconMinus, IconPlus, IconRotateCcw, IconX } from "./icons";
 
 /** [[west, south], [east, north]] */
@@ -36,7 +36,7 @@ interface MapContextValue {
 const MapContext = /* @__PURE__ */ React.createContext<MapContextValue | null>(null);
 function useMap(): MapContextValue {
   const ctx = React.useContext(MapContext);
-  if (!ctx) throw new Error("Map layers (MapMarker, MapPoints, MapLines) must be rendered inside <Map>.");
+  if (!ctx) throw new Error("Map layers (MapMarker, MapPoints, MapBubbles, MapLines, MapAreas) must be rendered inside <Map>.");
   return ctx;
 }
 
@@ -63,9 +63,12 @@ export interface MapProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "on
   maxZoom?: number;
   /** Height of the map. Defaults to 400px, less on phones. */
   height?: number | string;
-  /** Tile address with {z}, {x} and {y}. Defaults to OpenStreetMap's public tiles, which suit light use only: point this at your own tile provider in production. */
-  tileUrl?: string;
-  /** Credit for the tiles. Required by every tile provider; defaults to OpenStreetMap's. */
+  /**
+   * Tile address with {z}, {x} and {y}. Defaults to OpenStreetMap's public tiles, which suit light use only: point this at your own tile provider in production.
+   * `null` draws no tiles: a plain background with your own MapAreas as the base, with no outside requests.
+   */
+  tileUrl?: string | null;
+  /** Credit for the tiles. Required by every tile provider; defaults to OpenStreetMap's, and to none when `tileUrl` is `null`. */
   attribution?: React.ReactNode;
   /**
    * `cooperative` (default) keeps the page scrollable: zooming needs Ctrl/⌘ +
@@ -346,7 +349,7 @@ export const Map = /* @__PURE__ */ React.forwardRef<MapHandle, MapProps>(functio
   /* ---- Tiles: the level nearest the zoom, over its parent level so zooming never shows a blank map ---- */
   const tz = clamp(Math.round(view.zoom), 0, 19);
   const tiles: Array<{ key: string; src: string; style: React.CSSProperties }> = [];
-  if (ready)
+  if (ready && tileUrl)
     for (const z of tz > 0 ? [tz - 1, tz] : [tz]) {
       const s = 2 ** (view.zoom - z);
       const n = 2 ** z;
@@ -415,6 +418,7 @@ export const Map = /* @__PURE__ */ React.forwardRef<MapHandle, MapProps>(functio
       tabIndex={0}
       className={cx("lg-map", className)}
       data-gestures={gestures}
+      data-tiles={tileUrl ? undefined : "none"}
       data-dragging={flag(dragging)}
       style={{ ...style, height: toLength(height) ?? style?.height }}
       onPointerDown={onPointerDown}
@@ -477,13 +481,15 @@ export const Map = /* @__PURE__ */ React.forwardRef<MapHandle, MapProps>(functio
           </button>
         </div>
       )}
-      <div className="lg-map__attribution" data-map-ui="">
-        {attribution ?? (
-          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
-            © OpenStreetMap
-          </a>
-        )}
-      </div>
+      {(tileUrl || attribution != null) && (
+        <div className="lg-map__attribution" data-map-ui="">
+          {attribution ?? (
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
+              © OpenStreetMap
+            </a>
+          )}
+        </div>
+      )}
       <div className="lg-map__hint" data-visible={flag(hint)} aria-hidden="true">
         {hint === "touch" ? t.mapTouchHint : t.mapWheelHint(mod)}
       </div>
@@ -878,5 +884,89 @@ export function MapLines({ lines, color = "var(--lg-chart-2)", width = 2, curved
         ))}
       </g>
     </svg>
+  );
+}
+
+export interface MapArea {
+  /** Its shape, as a GeoJSON geometry. Polygon and MultiPolygon are drawn. */
+  geometry: GeoGeometry | null;
+  /** Names the area. Shown on hover. */
+  label?: string;
+  /** Any CSS colour for its fill. */
+  color?: string;
+}
+
+export interface MapAreasProps<A extends MapArea = MapArea> {
+  /** The areas to draw, such as provinces or districts. */
+  areas: A[];
+  /** Fill for areas without their own colour. Defaults to the page background, so with `tileUrl={null}` the areas read as land. */
+  color?: string;
+  /** Lower it to let what lies below show through. */
+  opacity?: number;
+  /** Called when an area is pressed. Pair it with a list or table of the same areas, so they can be reached by keyboard. */
+  onAreaClick?: (area: A, index: number) => void;
+}
+
+/** Path of every ring of an area, in zoom-12 pixels relative to `base`. */
+function areaPath(geometry: GeoGeometry | null, base: readonly [number, number]): string {
+  return polygonRings(geometry)
+    .map((ring) =>
+      ring
+        .map((p, i) => {
+          const [x, y] = project(p as unknown as LngLat, 0);
+          return `${i ? "L" : "M"}${((x - base[0]) * REF).toFixed(1)} ${((y - base[1]) * REF).toFixed(1)}`;
+        })
+        .join("") + "Z",
+    )
+    .join("");
+}
+
+/**
+ * Shapes on the map, such as provinces or districts. With `tileUrl={null}`
+ * they are the map's whole base: no tiles, no outside requests. Decorative for
+ * assistive technology: name the areas in text too.
+ */
+export function MapAreas<A extends MapArea = MapArea>({ areas, color, opacity, onAreaClick }: MapAreasProps<A>) {
+  const svg = React.useRef<SVGSVGElement>(null);
+  const [hover, setHover] = React.useState<{ i: number; x: number; y: number } | null>(null);
+  const model = React.useMemo(() => {
+    const first = areas.map((a) => polygonRings(a.geometry)[0]?.[0]).find(Boolean);
+    if (!first) return null;
+    const base = project(first as unknown as LngLat, 0);
+    return { base, paths: areas.map((a) => areaPath(a.geometry, base)) };
+  }, [areas]);
+  const { scale, tx, ty } = useLayerTransform(model?.base ?? null);
+  if (!model) return null;
+  const live = !!onAreaClick || areas.some((a) => a.label);
+  const at = (e: React.PointerEvent | React.MouseEvent, i: number) => {
+    const o = svg.current!.getBoundingClientRect();
+    return { i, x: e.clientX - o.left, y: e.clientY - o.top };
+  };
+  const shown = hover && hover.i < areas.length ? hover : null;
+  return (
+    <>
+      <svg ref={svg} className="lg-map__svg" width="1" height="1" aria-hidden="true" focusable="false">
+        <g transform={`translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${scale})`} style={{ opacity }}>
+          {model.paths.map((d, i) => (
+            <path
+              key={i}
+              className="lg-map__area"
+              d={d}
+              data-live={live ? "" : undefined}
+              data-active={flag(shown?.i === i)}
+              style={{ cursor: onAreaClick ? "pointer" : undefined, ["--_c" as string]: areas[i]!.color ?? color }}
+              onPointerMove={live ? (e) => e.pointerType !== "touch" && setHover(at(e, i)) : undefined}
+              onPointerLeave={live ? () => setHover(null) : undefined}
+              onClick={onAreaClick ? (e) => (setHover(at(e, i)), onAreaClick(areas[i]!, i)) : undefined}
+            />
+          ))}
+        </g>
+      </svg>
+      {shown && areas[shown.i]!.label && (
+        <div className="lg-tooltip lg-map__tip" style={{ left: shown.x, top: shown.y - 10 }}>
+          {areas[shown.i]!.label}
+        </div>
+      )}
+    </>
   );
 }
