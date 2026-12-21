@@ -7,6 +7,11 @@
 .lg-map__tiles { position: absolute; inset: 0; z-index: 0; filter: var(--lg-map-filter); pointer-events: none; }
 .lg-map__tiles > img { position: absolute; max-width: none; opacity: 0; transition: opacity 180ms linear; }
 .lg-map__tiles > img[data-loaded="true"] { opacity: 1; }
+/* Without tiles the background is the sea and MapAreas are the land */
+.lg-map[data-tiles="none"] { background: var(--lg-bg-hover); }
+.lg-map__area { fill: var(--_c, var(--lg-bg)); fill-rule: evenodd; stroke: var(--lg-border-control); stroke-width: 0.75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.lg-map__area[data-live] { pointer-events: fill; }
+.lg-map__area[data-active="true"] { fill: color-mix(in srgb, var(--_c, var(--lg-bg)) 88%, var(--lg-fg)); stroke: var(--lg-fg-2); stroke-width: 1.25; }
 .lg-map__layer { position: absolute; top: 0; left: 0; z-index: 1; width: 0; height: 0; will-change: transform; }
 .lg-map__svg { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; }
 .lg-map__dot, .lg-map__dot-ring, .lg-map__dot-hover, .lg-map__line { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
@@ -14,7 +19,7 @@
 .lg-map__dot-ring { stroke: var(--lg-bg); }
 .lg-map__dot-hover { stroke: var(--lg-fg); opacity: 0.9; pointer-events: none; }
 .lg-map__line { stroke: var(--lg-chart-2); }
-.lg-map__tip { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; pointer-events: none; }
+.lg-map__tip { position: absolute; z-index: 3; transform: translate(-50%, -100%); white-space: nowrap; pointer-events: none; }
 /* Circles sized by a value. The fill is see-through so the map and overlapping circles stay readable */
 .lg-map__bubble { position: absolute; display: grid; place-items: center; padding: 0; margin: 0; background: none; border: 0; border-radius: 50%; transform: translate(-50%, -50%); }
 .lg-map__bubble-dot { display: grid; place-items: center; box-sizing: border-box; font: 600 11px/1 var(--lg-font-sans); font-variant-numeric: tabular-nums; color: var(--lg-fg); text-shadow: 0 0 2px var(--lg-bg), 0 0 2px var(--lg-bg), 0 0 3px var(--lg-bg); white-space: nowrap; background: color-mix(in srgb, var(--_c, var(--lg-chart-1)) 28%, transparent); border: 1.5px solid var(--_c, var(--lg-chart-1)); border-radius: 50%; }
