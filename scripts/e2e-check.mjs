@@ -423,6 +423,23 @@ test("map: circles can be pressed, from the keyboard too", "map", async (page) =
   ok(await demo.locator(".lg-map__tip", { hasText: "Pontianak: 35 records" }).isVisible(), "the focused circle shows its label");
 });
 
+test("map: without tiles, areas are the base and answer the pointer", "map", async (page) => {
+  const demo = page.locator("#areas ~ .docs-example").first();
+  const map = demo.locator(".lg-map");
+  await map.scrollIntoViewIfNeeded();
+  eq(await map.getAttribute("data-tiles"), "none", "the map is marked tile-free");
+  eq(await map.locator(".lg-map__tiles img").count(), 0, "no tile is requested");
+  eq(await map.locator(".lg-map__attribution").count(), 0, "no tile credit is shown");
+  ok((await map.locator(".lg-map__area").count()) > 5, "every country is drawn");
+  const box = await map.boundingBox();
+  // Borneo, left of the middle of the default view.
+  await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.4);
+  const tip = map.locator(".lg-map__tip");
+  ok(await tip.isVisible(), "hovering an area names it");
+  await page.mouse.click(box.x + box.width * 0.4, box.y + box.height * 0.4);
+  eq(await demo.locator(".lg-text[role=status]").innerText(), await tip.innerText(), "pressing an area reports it");
+});
+
 test("search results pattern: filtering updates the count and chips", "pattern-search", async (page) => {
   await page.locator(".lg-facet-list label", { hasText: "Photograph" }).click();
   ok((await page.locator('section[aria-label="Results"] [role=status]').innerText()).startsWith("3 "), "three photographs expected");
