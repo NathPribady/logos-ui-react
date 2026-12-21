@@ -1,5 +1,6 @@
 import * as React from "react";
-import { BarList, Button, Code, Grid, Legend, Map, MapBubbles, MapLines, MapMarker, MapPoints, Text, type MapHandle } from "@logosid/ui";
+import { BarList, Button, Code, Grid, Legend, Map, MapAreas, MapBubbles, MapLines, MapMarker, MapPoints, Text, type GeoFeature, type MapHandle } from "@logosid/ui";
+import shapes from "../data/southeast-asia.json";
 import { Col, Row, definePage } from "../lib/page";
 import { places, records } from "../lib/sample";
 
@@ -118,22 +119,41 @@ function Guide() {
   );
 }
 
+const countries = (shapes as unknown as GeoFeature[]).map((f) => ({ geometry: f.geometry, label: String(f.properties?.name) }));
+
+export function Areas() {
+  const [picked, setPicked] = React.useState("Click a country");
+  return (
+    <Col>
+      <Map label="Sample records over country outlines, no tiles" bounds={[[95, -11], [141, 6]]} height={380} tileUrl={null} maxZoom={9}>
+        <MapAreas areas={countries} onAreaClick={(a) => setPicked(a.label)} />
+        <MapPoints points={cloud} radius={3} opacity={0.85} />
+      </Map>
+      <Text as="span" size="sm" tone="muted" role="status">
+        {picked}
+      </Text>
+    </Col>
+  );
+}
+
 export default definePage({
   title: "Map",
   summary: "A pannable, zoomable map with markers, popups, bulk points and lines, at a fraction of the weight of a map library.",
-  components: ["Map", "MapMarker", "MapPoints", "MapBubbles", "MapLines"],
+  components: ["Map", "MapMarker", "MapPoints", "MapBubbles", "MapLines", "MapAreas"],
   Body: Guide,
   demos: [
     { id: "Markers", title: "Markers with popups", description: "Each marker is a button. Its popup takes focus, closes with Escape, and the map slides so it is fully in view.", render: Markers },
     { id: "Points", title: "Hundreds of points", description: "MapPoints draws all dots as a few SVG paths, so thousands stay smooth. Hover for a label, click to select.", render: Points },
     { id: "Bubbles", title: "Circles sized by a number", description: "MapBubbles scales each circle's area to its value and draws the large ones first, so small ones stay on top. Pair it with the same figures as a list.", render: Bubbles },
     { id: "Lines", title: "Lines and dot markers", description: "Curved lines suit connections between places; straight ones suit routes.", render: Lines },
+    { id: "Areas", title: "Outlines instead of tiles", description: "With tileUrl={null} the map loads nothing from outside: MapAreas draws the land from your own GeoJSON, and the layers sit on top.", render: Areas },
     { id: "Controlled", title: "Moving the map from outside", description: "A ref gives flyTo, fitBounds and getView. Changing the center or zoom props also moves it.", render: Controlled },
   ],
   usage: [
     "By default the map does not steal the page scroll: zooming needs Ctrl or ⌘ with the wheel, or two fingers on touch screens, and a hint says so. Use gestures=\"greedy\" only when the map fills the screen.",
     "Give the same records as a list or table next to the map. A map is a poor way to find one item, and bulk points cannot be reached from the keyboard.",
     "Markers pile up when zoomed out. Past a few dozen places, switch to MapPoints or group them by region.",
+    "With tileUrl={null} and MapAreas the map needs no tile provider, works offline and passes a strict Content-Security-Policy. Simplify the shapes first; a regional map rarely needs more than a few thousand points.",
     "On dark themes the tiles are inverted and muted with a CSS filter, so the data stays the brightest thing on the map.",
   ],
   a11y: [
