@@ -64,7 +64,7 @@ export default definePage({
   ],
   a11y: [
     "A code block that scrolls becomes a named, focusable group so it can be scrolled from the keyboard; one that fits adds no tab stop.",
-    "All syntax colours meet 4.5 to 1 on the code background in both themes, and comments are italic as well as grey.",
+    "All syntax colours meet 4.5 to 1 on the code background in both themes.",
     "Line numbers are not read out or selected with the code.",
   ],
 });
