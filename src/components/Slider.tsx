@@ -99,6 +99,17 @@ export function RangeSlider({
   const span = max - min || 1;
   const fmt = (n: number) => (valueFormat ? valueFormat(n) : String(n));
   const peak = histogram ? Math.max(1, ...histogram) : 1;
+  // A press on the track brings the nearer thumb there, so nobody has to drag (WCAG 2.5.7).
+  const press = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (disabled || (e.target as Element).tagName === "INPUT") return;
+    const track = e.currentTarget.getBoundingClientRect();
+    const thumb = parseFloat(getComputedStyle(e.currentTarget).getPropertyValue("--_t")) || 20;
+    const raw = min + clamp((e.clientX - track.left - thumb / 2) / (track.width - thumb), 0, 1) * span;
+    const at = Number((min + Math.round((raw - min) / step) * step).toFixed(6));
+    const low = Math.abs(at - from) < Math.abs(at - to) || (from === to && at < from);
+    e.currentTarget.querySelectorAll("input")[low ? 0 : 1]!.focus();
+    set(low ? [clamp(at, min, to - minDistance), to] : [from, clamp(at, from + minDistance, max)]);
+  };
   const vars = { ...style, "--lg-range-from": (from - min) / span, "--lg-range-to": (to - min) / span } as React.CSSProperties;
 
   return (
@@ -117,7 +128,7 @@ export function RangeSlider({
           })}
         </div>
       )}
-      <div className="lg-range__track">
+      <div className="lg-range__track" onClick={press}>
         <span className="lg-range__fill" />
         <input
           type="range"
