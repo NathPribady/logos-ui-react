@@ -51,7 +51,7 @@ class DemoBoundary extends React.Component<{ children: React.ReactNode }, { erro
   override render() {
     if (this.state.error)
       return (
-        <Alert variant="danger" title="This example failed to render">
+        <Alert tone="danger" title="This example failed to render">
           {this.state.error.message}
         </Alert>
       );
