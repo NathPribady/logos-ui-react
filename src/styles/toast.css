@@ -11,11 +11,11 @@
   background: var(--lg-bg-elevated); color: var(--lg-fg); border: 1px solid var(--lg-border); border-left: 3px solid var(--_c); border-radius: var(--lg-radius-lg); box-shadow: var(--lg-shadow);
   font-size: var(--lg-text-sm); line-height: 1.45; animation: lg-toast-in 200ms var(--lg-ease);
 }
-.lg-toast[data-variant="success"] { --_c: var(--lg-success); }
-.lg-toast[data-variant="danger"] { --_c: var(--lg-danger); }
-.lg-toast[data-variant="warning"] { --_c: var(--lg-warning); }
-.lg-toast[data-variant="info"] { --_c: var(--lg-info); }
-.lg-toast[data-variant="primary"] { --_c: var(--lg-primary); }
+.lg-toast[data-tone="success"] { --_c: var(--lg-success); }
+.lg-toast[data-tone="danger"] { --_c: var(--lg-danger); }
+.lg-toast[data-tone="warning"] { --_c: var(--lg-warning); }
+.lg-toast[data-tone="info"] { --_c: var(--lg-info); }
+.lg-toast[data-tone="primary"] { --_c: var(--lg-primary); }
 .lg-toast__body { flex: 1; min-width: 0; padding-block: 2px; }
 .lg-toast__title { margin: 0; font-weight: 600; }
 .lg-toast__desc { margin: 2px 0 0; color: var(--lg-fg-muted); }
