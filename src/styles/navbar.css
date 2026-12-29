@@ -71,6 +71,9 @@
 @media (pointer: coarse) { .lg-footer__link { display: inline-block; padding-block: 10px; } .lg-footer__column ul { gap: 0; } }
 
 :root { --lg-bottom-nav-height: 0px; }
+/* What takes focus, and what a link jumps to, stays clear of a sticky header and of the bottom bar (WCAG 2.4.11). */
+:root:has(.lg-navbar[data-sticky="true"]) { scroll-padding-top: calc(var(--lg-nav-height) + 12px); }
+:root:has(.lg-bottomnav) { scroll-padding-bottom: calc(var(--lg-bottom-nav-height) + 12px); }
 .lg-bottomnav { position: fixed; z-index: var(--lg-z-sticky); left: 0; right: 0; bottom: 0; display: none; padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--lg-bg) 94%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--lg-border); }
 .lg-bottomnav[data-always="true"] { display: block; }
 .lg-bottomnav ul { display: flex; margin: 0; padding: 0; list-style: none; }

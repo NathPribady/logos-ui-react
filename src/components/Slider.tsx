@@ -16,14 +16,14 @@ export interface SliderProps extends Omit<React.InputHTMLAttributes<HTMLInputEle
   /** Called with the value as the thumb moves. */
   onValueChange?: (value: number) => void;
   /** How the value is announced and, with `showValue`, displayed: e.g. (v) => `${v}%`. */
-  formatValue?: (value: number) => string;
+  valueFormat?: (value: number) => string;
   /** Show the current value beside the track. */
   showValue?: boolean;
 }
 
 /** A native range input: keyboard, touch and screen-reader support are built in. Give it a label through <Field> or aria-label. */
 export const Slider = /* @__PURE__ */ React.forwardRef<HTMLInputElement, SliderProps>(function Slider(
-  { min = 0, max = 100, step = 1, value, defaultValue, onValueChange, formatValue, showValue, className, style, ...rest },
+  { min = 0, max = 100, step = 1, value, defaultValue, onValueChange, valueFormat, showValue, className, style, ...rest },
   ref,
 ) {
   const [v, set] = useControllable<number>(value, defaultValue ?? min, onValueChange);
@@ -37,7 +37,7 @@ export const Slider = /* @__PURE__ */ React.forwardRef<HTMLInputElement, SliderP
       max={max}
       step={step}
       value={v}
-      aria-valuetext={formatValue?.(v)}
+      aria-valuetext={valueFormat?.(v)}
       onChange={(e) => set(Number(e.target.value))}
       style={{ ...(showValue ? undefined : style), "--lg-slider-ratio": ratio } as React.CSSProperties}
       {...rest}
@@ -48,7 +48,7 @@ export const Slider = /* @__PURE__ */ React.forwardRef<HTMLInputElement, SliderP
     <span className={cx("lg-slider-wrap", className)} style={style}>
       {input}
       <output className="lg-slider__value" aria-hidden="true">
-        {formatValue ? formatValue(v) : v}
+        {valueFormat ? valueFormat(v) : v}
       </output>
     </span>
   );
@@ -72,7 +72,7 @@ export interface RangeSliderProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   /** Smallest allowed gap between the two thumbs. */
   minDistance?: number;
   /** How values are announced and, with `showValues`, displayed. */
-  formatValue?: (value: number) => string;
+  valueFormat?: (value: number) => string;
   /** Show the selected range as text above the track. */
   showValues?: boolean;
   /**
@@ -92,13 +92,24 @@ export interface RangeSliderProps extends Omit<React.HTMLAttributes<HTMLDivEleme
  * announces its own value.
  */
 export function RangeSlider({
-  label, min = 0, max = 100, step = 1, value, defaultValue, onValueChange, minDistance = 0, formatValue, showValues, histogram, disabled, names, className, style, ...rest
+  label, min = 0, max = 100, step = 1, value, defaultValue, onValueChange, minDistance = 0, valueFormat, showValues, histogram, disabled, names, className, style, ...rest
 }: RangeSliderProps) {
   const { t } = useLocale();
   const [[from, to], set] = useControllable<[number, number]>(value, defaultValue ?? [min, max], onValueChange);
   const span = max - min || 1;
-  const fmt = (n: number) => (formatValue ? formatValue(n) : String(n));
+  const fmt = (n: number) => (valueFormat ? valueFormat(n) : String(n));
   const peak = histogram ? Math.max(1, ...histogram) : 1;
+  // A press on the track brings the nearer thumb there, so nobody has to drag (WCAG 2.5.7).
+  const press = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (disabled || (e.target as Element).tagName === "INPUT") return;
+    const track = e.currentTarget.getBoundingClientRect();
+    const thumb = parseFloat(getComputedStyle(e.currentTarget).getPropertyValue("--_t")) || 20;
+    const raw = min + clamp((e.clientX - track.left - thumb / 2) / (track.width - thumb), 0, 1) * span;
+    const at = Number((min + Math.round((raw - min) / step) * step).toFixed(6));
+    const low = Math.abs(at - from) < Math.abs(at - to) || (from === to && at < from);
+    e.currentTarget.querySelectorAll("input")[low ? 0 : 1]!.focus();
+    set(low ? [clamp(at, min, to - minDistance), to] : [from, clamp(at, from + minDistance, max)]);
+  };
   const vars = { ...style, "--lg-range-from": (from - min) / span, "--lg-range-to": (to - min) / span } as React.CSSProperties;
 
   return (
@@ -117,7 +128,7 @@ export function RangeSlider({
           })}
         </div>
       )}
-      <div className="lg-range__track">
+      <div className="lg-range__track" onClick={press}>
         <span className="lg-range__fill" />
         <input
           type="range"

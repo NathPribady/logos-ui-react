@@ -1,6 +1,10 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
-import { addDays, addMonths, clamp, dateInputPattern, fold, formatDateInput, getMonthGrid, getWeekStart, isBetween, localeEn, localeId, niceTicks, parseDateInput, parseISODate, project, scaleLinear, toISODate, unproject } from "../src";
+import { addDays, addMonths, fold, messagesEn, messagesId, parseISODate, toISODate } from "../src";
+import { dateInputPattern, formatDateInput, getMonthGrid, getWeekStart, isBetween, parseDateInput } from "../src/dates";
+import { project, unproject } from "../src/geo";
+import { niceTicks, scaleLinear } from "../src/scale";
+import { clamp } from "../src/utils";
 import * as ui from "../src";
 
 describe("dates", () => {
@@ -75,8 +79,8 @@ describe("package integrity", () => {
   });
   it("translates every message into Indonesian", () => {
     const keys = (o: object, prefix = ""): string[] => Object.entries(o).flatMap(([k, v]) => (v && typeof v === "object" ? keys(v, `${prefix}${k}.`) : [`${prefix}${k}`]));
-    expect(keys(localeId).sort()).toEqual(keys(localeEn).sort());
-    expect(localeId.close).not.toBe(localeEn.close);
+    expect(keys(messagesId).sort()).toEqual(keys(messagesEn).sort());
+    expect(messagesId.close).not.toBe(messagesEn.close);
   });
   it("exports every component module and imports every stylesheet", () => {
     const index = readFileSync("src/index.ts", "utf8");
@@ -95,7 +99,17 @@ describe("package integrity", () => {
     expect(missing).toEqual([]);
     expect(Object.keys(props).length).toBeGreaterThan(150);
   });
+  it("lists the public API as the generator writes it", () => {
+    execFileSync(process.execPath, ["scripts/gen-index.mjs", "--check"]);
+  });
+  it("uses one name for one idea, in every component", () => {
+    const props = JSON.parse(readFileSync("docs/src/generated/props.json", "utf8")) as Record<string, { props: Array<{ name: string }> }>;
+    // Old or stray name -> the one the library uses.
+    const instead: Record<string, string> = { dismissable: "dismissible", hideTitle: "titleHidden", hideLabel: "labelHidden", formatValue: "valueFormat", headingLevel: "titleLevel", destructive: "danger", action: "actions", onChangeValue: "onValueChange", isOpen: "open", isDisabled: "disabled" };
+    for (const [component, entry] of Object.entries(props)) for (const { name } of entry.props) expect(instead[name], `${component}.${name}`).toBeUndefined();
+  });
   it("keeps internal helpers out of the public API", () => {
+    for (const name of ["useModal", "cloneTrigger", "textWidth", "useControllable", "niceTicks"]) expect(ui).not.toHaveProperty(name);
     expect(Object.keys(ui)).not.toContain("OptionList");
     expect(Object.keys(ui).length).toBeGreaterThan(200);
     for (const name of ["Button", "DatePicker", "DateRangePicker", "Calendar", "Map", "MapMarker", "MapPoints", "GeoMap", "BarChart", "LineChart", "DataTable", "Combobox", "Command", "Carousel", "Lightbox", "Tree", "FacetList", "toast", "MapBubbles", "MapAreas", "MessageList", "Message", "Bubble", "Attachment", "Marker", "MessageInput", "Trace", "TraceStep", "Questionnaire", "useToday", "useModKey"]) expect(ui).toHaveProperty(name);

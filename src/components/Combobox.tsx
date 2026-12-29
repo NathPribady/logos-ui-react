@@ -17,10 +17,10 @@ export interface ComboboxProps extends InputProps {
   defaultValue?: string | null;
   /** Called with the option's value when one is chosen, or with null when the field is cleared. */
   onValueChange?: (value: string | null) => void;
-  /** The text in the field (controlled). Use with `onInputChange` to load options from a server. */
+  /** The text in the field (controlled). Use with `onInputValueChange` to load options from a server. */
   inputValue?: string;
   /** Called with the text as the person types. */
-  onInputChange?: (text: string) => void;
+  onInputValueChange?: (text: string) => void;
   /** Pass false when the options are already filtered (server-side search). */
   filter?: false | ((option: SelectOption, query: string) => boolean);
   /** Accept text that matches no option, as in a search box with suggestions. */
@@ -50,7 +50,7 @@ export interface ComboboxProps extends InputProps {
  */
 export const Combobox = /* @__PURE__ */ React.forwardRef<HTMLInputElement, ComboboxProps>(function Combobox(
   {
-    options, value, defaultValue = null, onValueChange, inputValue, onInputChange, filter, allowCustomValue, onSubmit, loading, emptyText, startIcon,
+    options, value, defaultValue = null, onValueChange, inputValue, onInputValueChange, filter, allowCustomValue, onSubmit, loading, emptyText, startIcon,
     size = "md", invalid, clearable = true, name, disabled, className, style: boxStyle, id: idProp, onKeyDown, onFocus, onBlur, placeholder, ...rest
   },
   ref,
@@ -58,7 +58,7 @@ export const Combobox = /* @__PURE__ */ React.forwardRef<HTMLInputElement, Combo
   const { t } = useLocale();
   const [current, setCurrent] = useControllable<string | null>(value, defaultValue, onValueChange);
   const selected = options.find((o) => o.value === current) ?? null;
-  const [text, setText] = useControllable<string>(inputValue, selected?.label ?? "", onInputChange);
+  const [text, setText] = useControllable<string>(inputValue, selected?.label ?? "", onInputValueChange);
   const [open, setOpen] = React.useState(false);
   // While the field still shows the selected label, list everything rather than only that one option.
   const [dirty, setDirty] = React.useState(false);
@@ -225,7 +225,7 @@ export interface MultiSelectProps extends Omit<InputProps, "name"> {
   /** Called with every chosen value when one is added or removed. */
   onValueChange?: (value: string[]) => void;
   /** Let people add values that are not in the list (a tag input). Enter or comma adds the typed text. */
-  creatable?: boolean;
+  allowCustomValue?: boolean;
   /** Most values that can be chosen. */
   max?: number;
   /** Shown when nothing matches. Defaults to "No results". */
@@ -244,7 +244,7 @@ export interface MultiSelectProps extends Omit<InputProps, "name"> {
  * removes the last chip.
  */
 export const MultiSelect = /* @__PURE__ */ React.forwardRef<HTMLInputElement, MultiSelectProps>(function MultiSelect(
-  { options, value, defaultValue = [], onValueChange, creatable, max, emptyText, size = "md", invalid, name, disabled, className, style: boxStyle, id: idProp, placeholder, onKeyDown, onBlur, ...rest },
+  { options, value, defaultValue = [], onValueChange, allowCustomValue, max, emptyText, size = "md", invalid, name, disabled, className, style: boxStyle, id: idProp, placeholder, onKeyDown, onBlur, ...rest },
   ref,
 ) {
   const { t } = useLocale();
@@ -265,7 +265,7 @@ export const MultiSelect = /* @__PURE__ */ React.forwardRef<HTMLInputElement, Mu
   const entries = React.useMemo(() => filterOptions(options, text), [options, text]);
   const labelOf = (v: string) => options.find((o) => o.value === v)?.label ?? v;
   const typed = text.trim();
-  const canCreate = !!creatable && !!typed && !full && !current.includes(typed) && !options.some((o) => o.label.toLowerCase() === typed.toLowerCase());
+  const canCreate = !!allowCustomValue && !!typed && !full && !current.includes(typed) && !options.some((o) => o.label.toLowerCase() === typed.toLowerCase());
   const createId = `${listId}-create`;
 
   const close = React.useCallback(() => {
@@ -300,7 +300,7 @@ export const MultiSelect = /* @__PURE__ */ React.forwardRef<HTMLInputElement, Mu
         setOpen(true);
         requestAnimationFrame(() => nav.move(e.key === "ArrowUp" ? "last" : "first"));
       } else nav.move(e.key === "ArrowDown" ? 1 : -1);
-    } else if (e.key === "Enter" || (creatable && e.key === ",")) {
+    } else if (e.key === "Enter" || (allowCustomValue && e.key === ",")) {
       const el = open && e.key === "Enter" ? nav.getActive() : null;
       if (el?.id === createId || (!el && canCreate)) {
         e.preventDefault();
@@ -352,7 +352,7 @@ export const MultiSelect = /* @__PURE__ */ React.forwardRef<HTMLInputElement, Mu
           onKeyDown={handleKey}
           onBlur={(e) => {
             onBlur?.(e);
-            if (creatable) create();
+            if (allowCustomValue) create();
             else setText("");
             close();
           }}
@@ -364,7 +364,7 @@ export const MultiSelect = /* @__PURE__ */ React.forwardRef<HTMLInputElement, Mu
       <span className="lg-sr-only" role="status">
         {current.length ? t.selectedCount(current.length) : ""}
       </span>
-      {open && (entries.length > 0 || canCreate || !creatable) && (
+      {open && (entries.length > 0 || canCreate || !allowCustomValue) && (
         <Portal>
           <OptionList
             listRef={list}

@@ -36,7 +36,7 @@ export function Numbers() {
         <NumberInput defaultValue={1} min={1} max={20} />
       </Field>
       <Field label="Donation" hint="Steps of Rp 10,000.">
-        <NumberInput value={amount} onValueChange={setAmount} min={10000} step={10000} format={(v) => `Rp ${v.toLocaleString("id-ID")}`} />
+        <NumberInput value={amount} onValueChange={setAmount} min={10000} step={10000} valueFormat={(v) => `Rp ${v.toLocaleString("id-ID")}`} />
       </Field>
     </Col>
   );

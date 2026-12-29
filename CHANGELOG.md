@@ -2,6 +2,38 @@
 
 ## Unreleased
 
+### From 0.x to 1.0
+
+The names are settled: from 1.0 on they change only with a new major version. Where two components used different words for the same thing, one remains. TypeScript points out every place to change.
+
+| Component | Before | Now |
+| --- | --- | --- |
+| `Dialog`, `Sheet`, `Drawer` | `dismissable` | `dismissible` |
+| `Dialog`, `AlertDialog`, `Sheet`, `Drawer`, `ChartFrame`, `BarChart`, `LineChart` | `hideTitle` | `titleHidden` |
+| `AlertDialog` | `destructive` | `danger` |
+| `Alert` | `variant`, `onClose` | `tone`, `onDismiss` |
+| `toast()` | `variant`, type `ToastVariant` | `tone`, type `ToastTone` |
+| `Banner`, `SectionHeader` | `action` | `actions` |
+| `PageHeader`, `SectionHeader` | `level` | `titleLevel` |
+| `Accordion` | `headingLevel` | `titleLevel` |
+| `Slider`, `RangeSlider` | `formatValue` | `valueFormat` |
+| `NumberInput` | `format` | `valueFormat` |
+| `Combobox` | `onInputChange` | `onInputValueChange` |
+| `MultiSelect` | `creatable` | `allowCustomValue` |
+| `SegmentedBar` | `size` | `thickness` |
+| `BarChart` | `barSize` | `maxBarWidth` |
+| `BottomNav` | `always` | `alwaysVisible` |
+| `Tooltip` | `delay` | `openDelay` |
+| `Gallery`, `Lightbox` images | `thumb` | `thumbnail` |
+| `MessageList` | `start="end"` | `start="bottom"` |
+| Messages | `localeEn`, `localeId` | `messagesEn`, `messagesId` |
+
+In HTML and CSS written by hand, `.lg-alert` and `.lg-toast` take `data-tone` instead of `data-variant`.
+
+### Removed
+
+- Helpers that only the components need are no longer exported, such as `useFocusTrap`, `usePosition`, `useModal`, `niceTicks` and `getMonthGrid`. The hooks that remain are `useLocale`, `useTheme`, `useToday`, `useModKey` and `useMediaQuery`.
+
 ### Changed
 
 - The look of the Logos ID sites is the default: the pink of the logo (`--lg-brand: #ed166b`), and corners of 4, 6, 8 and 12 px instead of 6, 10, 12 and 16. Small buttons and fields have the corners of the others. To keep the old ones, set `--lg-radius-sm`, `--lg-radius`, `--lg-radius-lg` and `--lg-radius-xl`.
@@ -9,6 +41,12 @@
 - No italics anywhere: `em`, `i` and `cite` stand upright, emphasis is weight, and comments in code are told apart by colour only.
 - `NavBrand` shows a logo as it is; it cut pictures to a circle. Round a square one yourself if you want that.
 - `Kbd` is set in the interface typeface. Only code uses a fixed-width one, which the system supplies.
+
+### Fixed
+
+- **WCAG 2.2, checked criterion by criterion.** What takes focus is no longer hidden behind a sticky `Navbar` or a `BottomNav` (2.4.11). `RangeSlider` and `Resizable` work without dragging: a press on the track moves the nearer thumb, and a press on the divider moves it by 10% (2.5.7). Focus is visible on a chosen day in the dark theme and on `VideoEmbed` over any picture, and in high-contrast mode on the divider, the chosen day, a selected tree row and the search field of `Command` (2.4.7). `npm run check:wcag` tests this on every page.
+- Large fields are 48 px high like large buttons. They were 52 px, so a search field and its button did not line up.
+- `import "@logosid/ui/styles.css"` type-checks with TypeScript 6 without a declaration of your own.
 
 ### Added
 

@@ -22,7 +22,7 @@
 /* Today: a ring. Selected: a filled cell. Neither relies on colour alone. */
 .lg-cal__day[data-today="true"] { font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--lg-border-control); }
 td[data-range="selected"] .lg-cal__day, td[data-range="start"] .lg-cal__day, td[data-range="end"] .lg-cal__day { color: var(--lg-on-primary); background: var(--lg-primary); font-weight: 600; box-shadow: none; }
-td[data-range="selected"] .lg-cal__day:focus-visible, td[data-range="start"] .lg-cal__day:focus-visible, td[data-range="end"] .lg-cal__day:focus-visible { outline-color: var(--lg-fg); }
+td[data-range="selected"] .lg-cal__day:focus-visible, td[data-range="start"] .lg-cal__day:focus-visible, td[data-range="end"] .lg-cal__day:focus-visible { outline-color: var(--lg-on-primary); outline-offset: -4px; }
 td[data-range="middle"] { background: var(--lg-primary-soft); background-clip: content-box; }
 td[data-range="middle"] .lg-cal__day { border-radius: 0; }
 td[data-range="middle"] .lg-cal__day:hover { background: var(--lg-primary-soft-hover); }
@@ -32,5 +32,6 @@ td[data-range="end"] { background: linear-gradient(to left, transparent 50%, var
 @media (max-width: 359px) { .lg-cal { --_cell: 38px; } }
 @media (forced-colors: active) {
   td[data-range] .lg-cal__day { background: Highlight; color: HighlightText; forced-color-adjust: none; }
-  .lg-cal__day[data-today="true"] { outline: 1px solid CanvasText; outline-offset: -3px; }
+  .lg-cal__day[data-today="true"]:not(:focus-visible) { outline: 1px solid CanvasText; outline-offset: -3px; }
+  td[data-range] .lg-cal__day:focus-visible { outline: 2px solid HighlightText; outline-offset: -4px; }
 }

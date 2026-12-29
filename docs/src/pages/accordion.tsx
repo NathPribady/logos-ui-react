@@ -22,12 +22,12 @@ export function Basic() {
 export function Multiple() {
   return (
     <Col max={620}>
-      <Accordion multiple headingLevel={3}>
+      <Accordion multiple titleLevel={3}>
         <AccordionItem value="a" title="Several panels can be open at once">
           With multiple, opening one panel leaves the others as they are.
         </AccordionItem>
         <AccordionItem value="b" title="Headings set the outline">
-          headingLevel chooses the heading element around each button.
+          titleLevel chooses the heading element around each button.
         </AccordionItem>
       </Accordion>
     </Col>

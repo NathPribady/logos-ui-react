@@ -36,7 +36,7 @@ export function Remote() {
   return (
     <Col max={460}>
       <Field label="Find a record" hint="Try “harbour” or “women”.">
-        <Combobox options={results} filter={false} inputValue={text} onInputChange={setText} loading={loading} startIcon={<IconSearch size={16} />} emptyText={text ? "No records match" : "Start typing a title"} allowCustomValue />
+        <Combobox options={results} filter={false} inputValue={text} onInputValueChange={setText} loading={loading} startIcon={<IconSearch size={16} />} emptyText={text ? "No records match" : "Start typing a title"} allowCustomValue />
       </Field>
     </Col>
   );
@@ -50,7 +50,7 @@ export function Multi() {
         <MultiSelect options={cities} value={tags} onValueChange={setTags} placeholder="Add a place" />
       </Field>
       <Field label="Keywords" hint="Type a new word and press Enter to create it.">
-        <MultiSelect creatable defaultValue={["labour", "education"]} options={["labour", "education", "press", "trade", "music"].map((k) => ({ value: k, label: k }))} />
+        <MultiSelect allowCustomValue defaultValue={["labour", "education"]} options={["labour", "education", "press", "trade", "music"].map((k) => ({ value: k, label: k }))} />
       </Field>
     </Col>
   );

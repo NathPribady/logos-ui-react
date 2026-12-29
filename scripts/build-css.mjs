@@ -14,4 +14,6 @@ for (const file of readdirSync(src).filter((f) => f.endsWith(".css") && f !== "i
   writeFileSync(file === "tokens.css" ? "dist/tokens.css" : `dist/css/${file}`, code);
   count++;
 }
+// TypeScript 6 checks imports such as `import "@logosid/ui/styles.css"` too: this file says there is nothing in them.
+writeFileSync("dist/css.d.ts", "export {};\n");
 console.log(`css written: dist/styles.css, dist/tokens.css, ${count - 1} files in dist/css/`);

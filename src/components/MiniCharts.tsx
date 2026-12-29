@@ -124,7 +124,7 @@ export interface SegmentedBarProps extends React.HTMLAttributes<HTMLDivElement> 
   /** Show each part's share of the total beside its value (default). */
   showPercent?: boolean;
   /** Thickness of the bar in px. */
-  size?: number;
+  thickness?: number;
   /** `vertical` lists the legend one part per line. */
   legendOrientation?: "horizontal" | "vertical";
 }
@@ -133,14 +133,14 @@ export interface SegmentedBarProps extends React.HTMLAttributes<HTMLDivElement> 
  * One bar split into parts of a whole. Easier to read than a donut: lengths
  * on a shared line compare directly, and every part is labelled with its value.
  */
-export function SegmentedBar({ label, segments, valueFormat, showPercent = true, size = 12, legendOrientation = "horizontal", className, ...rest }: SegmentedBarProps) {
+export function SegmentedBar({ label, segments, valueFormat, showPercent = true, thickness = 12, legendOrientation = "horizontal", className, ...rest }: SegmentedBarProps) {
   const { locale } = useLocale();
   const fmt = valueFormat ?? ((v: number) => formatNumber(v, locale));
   const total = segments.reduce((sum, s) => sum + Math.max(0, s.value), 0) || 1;
   const pct = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 });
   return (
     <div role="group" aria-label={label} className={cx("lg-segbar", className)} {...rest}>
-      <div className="lg-segbar__bar" style={{ height: size }} aria-hidden="true">
+      <div className="lg-segbar__bar" style={{ height: thickness }} aria-hidden="true">
         {segments.map((s, i) => s.value > 0 && <span key={s.label} className="lg-segbar__seg" style={{ flex: `${s.value} 0 0`, background: s.color ?? chartColor(i) }} />)}
       </div>
       <Legend

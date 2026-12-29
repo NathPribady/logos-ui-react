@@ -29,7 +29,8 @@ export interface ResizableProps extends Omit<React.HTMLAttributes<HTMLDivElement
 /**
  * Two panes with a draggable divider (WAI-ARIA window splitter). The divider
  * is a focusable separator: arrow keys resize, Home and End jump to the
- * limits. On narrow screens the panes stack.
+ * limits. A press without dragging moves it by 10%, and turns around at the
+ * limits (WCAG 2.5.7). On narrow screens the panes stack.
  */
 export function Resizable({ first, second, orientation = "horizontal", size, defaultSize = 50, onSizeChange, min = 15, max = 85, label, stackBelow = 640, className, style, ...rest }: ResizableProps) {
   const { t } = useLocale();
@@ -39,6 +40,8 @@ export function Resizable({ first, second, orientation = "horizontal", size, def
   const paneA = React.useRef<HTMLDivElement>(null);
   const paneB = React.useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = React.useState(false);
+  // Where a press began, whether it became a drag, and which way the next press without a drag moves.
+  const press = React.useRef({ x: 0, y: 0, moved: false, way: 1 });
   const horizontal = orientation === "horizontal";
   const stacked = horizontal && width > 0 && width < stackBelow;
   // A pane that scrolls becomes a tab stop, so its content can be scrolled from the keyboard.
@@ -68,10 +71,23 @@ export function Resizable({ first, second, orientation = "horizontal", size, def
             e.preventDefault();
             e.currentTarget.setPointerCapture(e.pointerId);
             e.currentTarget.focus();
+            Object.assign(press.current, { x: e.clientX, y: e.clientY, moved: false });
             setDragging(true);
           }}
-          onPointerMove={(e) => dragging && fromPointer(e)}
-          onPointerUp={() => setDragging(false)}
+          onPointerMove={(e) => {
+            const p = press.current;
+            if (!dragging || (!p.moved && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 4)) return;
+            p.moved = true;
+            fromPointer(e);
+          }}
+          onPointerUp={() => {
+            const p = press.current;
+            setDragging(false);
+            if (!dragging || p.moved) return;
+            if (value >= max) p.way = -1;
+            else if (value <= min) p.way = 1;
+            set(value + p.way * 10);
+          }}
           onPointerCancel={() => setDragging(false)}
           onKeyDown={(e) => {
             const step = e.shiftKey ? 10 : 2;

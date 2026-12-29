@@ -5,7 +5,7 @@ import { axe } from "vitest-axe";
 import {
   Accordion, AccordionItem, AlertDialog, Attachment, BarChart, Bubble, Button, Calendar, Checkbox, CodeBlock, Combobox, CopyButton, DataTable, DatePicker, DateRangePicker, Dialog, FacetList, Field, FileUpload, Form, GeoMap,
   Highlight, Input, InputAddon, InputGroup, InputOTP, Lightbox, LocaleProvider, Map, MapAreas, MapBubbles, MapMarker, Marker, Menu, MenuItem, Message, MessageList, MultiSelect, NativeSelect, NavBrand, Navbar, NumberInput, Pagination, PasswordInput,
-  MessageInput, Questionnaire, Radio, RadioGroup, Rating, SearchInput, Select, Stepper, Tab, TabList, TabPanel, Tabs, Textarea, Toaster, Trace, TraceStep, Tree, localeId, toast, type Question,
+  MessageInput, Questionnaire, Radio, RadioGroup, Rating, SearchInput, Select, Stepper, Tab, TabList, TabPanel, Tabs, Textarea, Toaster, Trace, TraceStep, Tree, messagesId, toast, type Question,
 } from "../src";
 
 const user = () => userEvent.setup();
@@ -45,7 +45,7 @@ describe("Field and Form", () => {
   it("shows native validation messages inline, in the chosen language, and focuses the first problem", async () => {
     const onSubmit = vi.fn();
     render(
-      <LocaleProvider locale="id-ID" messages={localeId}>
+      <LocaleProvider locale="id-ID" messages={messagesId}>
         <Form onSubmit={onSubmit}>
           <Field label="Nama" required><Input name="name" /></Field>
           <Button type="submit">Kirim</Button>
@@ -56,7 +56,7 @@ describe("Field and Form", () => {
     expect(onSubmit).not.toHaveBeenCalled();
     const input = screen.getByRole("textbox");
     expect(input).toHaveFocus();
-    expect(input).toHaveAccessibleDescription(localeId.validation.valueMissing);
+    expect(input).toHaveAccessibleDescription(messagesId.validation.valueMissing);
     await user().type(input, "Siti");
     await user().click(screen.getByRole("button", { name: "Kirim" }));
     expect(onSubmit).toHaveBeenCalledTimes(1);
@@ -234,7 +234,7 @@ describe("overlays", () => {
     const u = user();
     let finish!: () => void;
     const onConfirm = vi.fn(() => new Promise<void>((r) => (finish = r)));
-    render(<AlertDialog defaultOpen title="Delete the list?" confirmLabel="Delete list" cancelLabel="Keep list" onConfirm={onConfirm} destructive />);
+    render(<AlertDialog defaultOpen title="Delete the list?" confirmLabel="Delete list" cancelLabel="Keep list" onConfirm={onConfirm} danger />);
     await u.keyboard("{Escape}");
     expect(screen.getByRole("alertdialog")).toBeInTheDocument();
     await u.click(screen.getByRole("button", { name: "Delete list" }));
@@ -422,7 +422,7 @@ describe("data display", () => {
     expect(screen.queryByRole("combobox", { name: "Sort by" })).toBeNull();
   });
   it("DataTable names the Sort by select in the page's language", () => {
-    render(<LocaleProvider locale="id-ID" messages={localeId}><DataTable caption="Arsip" columns={columns} rows={rows} stack /></LocaleProvider>);
+    render(<LocaleProvider locale="id-ID" messages={messagesId}><DataTable caption="Arsip" columns={columns} rows={rows} stack /></LocaleProvider>);
     expect(within(screen.getByRole("combobox", { name: "Urutkan menurut" })).getAllByRole("option").map((o) => o.textContent).slice(0, 3)).toEqual(["Urutan asli", "Title, menaik", "Title, menurun"]);
   });
   it("Highlight marks every search term", () => {
@@ -693,7 +693,7 @@ describe("conversations, step logs and questionnaires", () => {
     const u = user();
     const onComplete = vi.fn();
     render(
-      <LocaleProvider locale="id-ID" messages={localeId}>
+      <LocaleProvider locale="id-ID" messages={messagesId}>
         <Questionnaire label="Permintaan kunjungan" questions={questions.slice(2)} onComplete={onComplete} />
       </LocaleProvider>,
     );
@@ -756,7 +756,7 @@ describe("accessibility (axe, structure only: contrast is checked in a real brow
           <Button type="submit">Send</Button>
         </Form>
         <Tabs defaultValue="a"><TabList label="Sections"><Tab value="a">About</Tab></TabList><TabPanel value="a">One</TabPanel></Tabs>
-        <Accordion headingLevel={2}><AccordionItem value="a" title="Question">Answer</AccordionItem></Accordion>
+        <Accordion titleLevel={2}><AccordionItem value="a" title="Question">Answer</AccordionItem></Accordion>
         <Pagination page={2} pageCount={5} />
         <Tree label="Collections" items={[{ id: "a", label: "Press", children: [{ id: "b", label: "Dailies" }] }]} defaultExpanded={["a"]} />
         <DataTable caption="Records" columns={[{ key: "title", header: "Title", sortable: true }]} rows={[{ title: "Letters" }]} selectable searchable pageSize={5} />

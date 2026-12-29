@@ -4,7 +4,7 @@ import { useLocale } from "../locale";
 import { IconX } from "./icons";
 import { Portal } from "./Portal";
 
-export type ToastVariant = "default" | "primary" | "success" | "danger" | "warning" | "info";
+export type ToastTone = "default" | "primary" | "success" | "danger" | "warning" | "info";
 
 export interface ToastOptions {
   /** The message. */
@@ -12,7 +12,7 @@ export interface ToastOptions {
   /** A second line of detail. */
   description?: React.ReactNode;
   /** Colour and icon for the kind of message. */
-  variant?: ToastVariant;
+  tone?: ToastTone;
   /** Milliseconds before it leaves; 0 keeps it until dismissed. Default 5000, or 10000 with an action. */
   duration?: number;
   /** One follow-up action, such as Undo. */
@@ -43,7 +43,7 @@ function dismiss(id?: number) {
   items = id === undefined ? [] : items.filter((t) => t.id !== id);
   emit();
 }
-const variant = (v: ToastVariant) => (title: React.ReactNode, description?: React.ReactNode) => show({ title, description, variant: v });
+const withTone = (v: ToastTone) => (title: React.ReactNode, description?: React.ReactNode) => show({ title, description, tone: v });
 
 /**
  * Show a brief, non-blocking message. Callable from anywhere, including
@@ -54,18 +54,18 @@ const variant = (v: ToastVariant) => (title: React.ReactNode, description?: Reac
  *   toast.promise(save(), { loading: "Saving…", success: "Saved", error: "Could not save" });
  */
 export const toast = /* @__PURE__ */ Object.assign(show, {
-  success: /* @__PURE__ */ variant("success"),
-  error: /* @__PURE__ */ variant("danger"),
-  warning: /* @__PURE__ */ variant("warning"),
-  info: /* @__PURE__ */ variant("info"),
+  success: /* @__PURE__ */ withTone("success"),
+  error: /* @__PURE__ */ withTone("danger"),
+  warning: /* @__PURE__ */ withTone("warning"),
+  info: /* @__PURE__ */ withTone("info"),
   update,
   dismiss,
   /** Follow a promise: a sticky "loading" toast that turns into success or error. */
   promise<T>(promise: Promise<T>, messages: { loading: React.ReactNode; success: React.ReactNode | ((value: T) => React.ReactNode); error: React.ReactNode | ((reason: unknown) => React.ReactNode) }) {
     const id = show({ title: messages.loading, duration: 0 });
     promise.then(
-      (value) => update(id, { title: typeof messages.success === "function" ? messages.success(value) : messages.success, variant: "success" }),
-      (reason) => update(id, { title: typeof messages.error === "function" ? messages.error(reason) : messages.error, variant: "danger" }),
+      (value) => update(id, { title: typeof messages.success === "function" ? messages.success(value) : messages.success, tone: "success" }),
+      (reason) => update(id, { title: typeof messages.error === "function" ? messages.error(reason) : messages.error, tone: "danger" }),
     );
     return promise;
   },
@@ -114,9 +114,9 @@ function ToastView({ item, closeLabel }: { item: ToastItem; closeLabel: string }
   }, [duration, paused, item]);
   return (
     <div
-      role={item.variant === "danger" ? "alert" : "status"}
+      role={item.tone === "danger" ? "alert" : "status"}
       className={cx("lg-toast")}
-      data-variant={item.variant && item.variant !== "default" ? item.variant : undefined}
+      data-tone={item.tone && item.tone !== "default" ? item.tone : undefined}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

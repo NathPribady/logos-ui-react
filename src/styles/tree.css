@@ -12,4 +12,4 @@
 .lg-tree__label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .lg-tree__badge { flex-shrink: 0; font-size: var(--lg-text-xs); color: var(--lg-fg-subtle); font-weight: 400; font-variant-numeric: tabular-nums; }
 @media (pointer: coarse) { .lg-tree__row { min-height: 44px; } }
-@media (forced-colors: active) { .lg-tree__item[aria-selected="true"] > .lg-tree__row { outline: 1px solid Highlight; outline-offset: -1px; } }
+@media (forced-colors: active) { .lg-tree__item[aria-selected="true"]:not(:focus-visible) > .lg-tree__row { outline: 1px solid Highlight; outline-offset: -1px; } .lg-tree__item[aria-selected="true"] > .lg-tree__row { font-weight: 700; } }

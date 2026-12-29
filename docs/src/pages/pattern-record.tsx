@@ -27,7 +27,7 @@ export function RecordPage() {
   return (
     <article style={{ padding: "clamp(16px, 3vw, 28px)", display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 32 }}>
       <PageHeader
-        level={2}
+        titleLevel={2}
         breadcrumb={<Breadcrumb items={[{ label: "Archive", href: "?p=pattern-search" }, { label: "Oral history", href: "?p=pattern-search" }, { label: record.title }]} />}
         eyebrow={`${record.type}, ${record.year}`}
         title={record.title}
@@ -65,7 +65,7 @@ export function RecordPage() {
             <p>The second half turns to the years when dyes were scarce and to the eleven women who worked beside her. All of this text is sample content.</p>
           </Prose>
           <section aria-labelledby="chronology">
-            <SectionHeader level={3} headingId="chronology" title="Chronology" />
+            <SectionHeader titleLevel={3} headingId="chronology" title="Chronology" />
             <Timeline density="compact">
               <TimelineItem time="1931" title="Begins work in her mother's workshop" />
               <TimelineItem time="1948" title="Takes over the workshop" />
@@ -96,7 +96,7 @@ export function RecordPage() {
         </aside>
       </div>
       <section aria-labelledby="related">
-        <SectionHeader level={3} headingId="related" title="From the same collection" action={<Button variant="link">See all</Button>} />
+        <SectionHeader titleLevel={3} headingId="related" title="From the same collection" actions={<Button variant="link">See all</Button>} />
         <Grid min="150px" gap={5} as="ul" style={{ listStyle: "none", padding: 0, margin: "16px 0 0" }}>
           {records.slice(6, 10).map((r, i) => (
             <MediaCard key={r.id} as="li" titleLevel={4} href="?p=pattern-record" image={cover(r.title, i + 2)} title={r.title} meta={`${r.type}, ${r.year}`} kind={r.type === "Recording" ? "audio" : undefined} />

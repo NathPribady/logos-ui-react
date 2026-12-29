@@ -145,7 +145,7 @@ export interface MenuItemProps extends Omit<React.ButtonHTMLAttributes<HTMLButto
   icon?: React.ReactNode;
   /** A keyboard shortcut shown at the trailing edge (display only). */
   shortcut?: string;
-  /** For destructive actions. */
+  /** For danger actions. */
   danger?: boolean;
   /** Render as a link. */
   href?: string;

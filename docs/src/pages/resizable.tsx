@@ -47,7 +47,7 @@ export default definePage({
     { id: "Sideways", title: "Side by side", description: "Below 640 pixels the panes stack and the divider is removed.", render: Sideways },
     { id: "Vertical", title: "Stacked", render: Vertical },
   ],
-  a11y: ["The divider is a focusable separator (the WAI-ARIA window splitter): it exposes its position as a percentage and has a name.", "Its visible line is thin, but the grab area is 17 pixels wide, with a grip that shows on hover and focus."],
+  a11y: ["The divider is a focusable separator (the WAI-ARIA window splitter): it exposes its position as a percentage and has a name.", "Its visible line is thin, but the grab area is 24 pixels wide, with a grip that shows on hover and focus.", "Nothing has to be dragged: a press moves the divider by 10%, and turns around at the limits (WCAG 2.5.7)."],
   keyboard: [
     ["← / → (↑ / ↓ when stacked)", "Moves the divider by 2%"],
     ["Shift + arrow", "Moves it by 10%"],

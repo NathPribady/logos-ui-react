@@ -1,7 +1,7 @@
 import type { Messages } from "./locale";
 
 /** Bahasa Indonesia. */
-export const localeId: Messages = {
+export const messagesId: Messages = {
   close: "Tutup",
   dismiss: "Tutup",
   loading: "Memuat",

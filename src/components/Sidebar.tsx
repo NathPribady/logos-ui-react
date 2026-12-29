@@ -50,7 +50,7 @@ export function SidebarLayout({ sidebar, label, defaultCollapsed = false, width 
             </div>
           )
         ) : (
-          <Sheet side="left" open={open} onOpenChange={setOpen} title={label} hideTitle size={width + 40} className="lg-sidebar-sheet">
+          <Sheet side="left" open={open} onOpenChange={setOpen} title={label} titleHidden size={width + 40} className="lg-sidebar-sheet">
             <nav aria-label={label} className="lg-sidebar__nav" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
               {sidebar}
             </nav>

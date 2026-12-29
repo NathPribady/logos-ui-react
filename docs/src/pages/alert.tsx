@@ -7,14 +7,14 @@ export function Alerts() {
   return (
     <Col>
       <Alert title="Your request was sent">We will email you when the items are ready, usually within two working days.</Alert>
-      <Alert variant="success" title="Payment received">
+      <Alert tone="success" title="Payment received">
         Thank you. A receipt is on its way to your inbox.
       </Alert>
-      <Alert variant="warning" title="The reading room closes early on Friday" actions={<Button size="sm" variant="outline">See opening hours</Button>}>
+      <Alert tone="warning" title="The reading room closes early on Friday" actions={<Button size="sm" variant="outline">See opening hours</Button>}>
         Last entry is at 14:00 because of maintenance.
       </Alert>
       {shown ? (
-        <Alert variant="danger" title="We could not save your changes" onClose={() => setShown(false)}>
+        <Alert tone="danger" title="We could not save your changes" onDismiss={() => setShown(false)}>
           The connection dropped. Your text is still here: try saving again.
         </Alert>
       ) : (
@@ -43,7 +43,7 @@ export function Callouts() {
 export function Banners() {
   return (
     <div>
-      <Banner action={<Button size="sm" variant="secondary">Donate</Button>}>Help us digitise 2,000 more photographs this year.</Banner>
+      <Banner actions={<Button size="sm" variant="secondary">Donate</Button>}>Help us digitise 2,000 more photographs this year.</Banner>
       <Banner tone="neutral" dismissible aria-label="Maintenance notice">
         The catalogue will be read-only on Sunday from 02:00 to 04:00.
       </Banner>

@@ -76,7 +76,7 @@ export function Bottom() {
         On phones the bar sits at the bottom edge, inside the safe area.
       </Text>
       <BottomNav
-        always
+        alwaysVisible
         label="Sections"
         items={[
           { label: "Home", icon: <IconHome />, href: "?p=navbar", active: true },

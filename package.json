@@ -29,9 +29,18 @@
         "default": "./dist/index.cjs"
       }
     },
-    "./styles.css": "./dist/styles.css",
-    "./tokens.css": "./dist/tokens.css",
-    "./css/*": "./dist/css/*",
+    "./styles.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/styles.css"
+    },
+    "./tokens.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/tokens.css"
+    },
+    "./css/*": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/css/*"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -51,8 +60,9 @@
     "size": "node scripts/size.mjs",
     "check:a11y": "node scripts/a11y-check.mjs",
     "check:e2e": "node scripts/e2e-check.mjs && node scripts/e2e-check.mjs --motion",
+    "check:wcag": "node scripts/wcag-check.mjs",
     "check:visual": "node scripts/visual-check.mjs && node scripts/visual-check.mjs --theme=dark",
-    "check": "npm run check:ssr && npm run check:a11y && npm run check:e2e && npm run check:visual",
+    "check": "npm run check:ssr && npm run check:a11y && npm run check:wcag && npm run check:e2e && npm run check:visual",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
     "check:ssr": "node scripts/ssr-check.mjs"
   },

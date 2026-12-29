@@ -8,10 +8,10 @@ export function Basic() {
   return (
     <Col max={420}>
       <Field label="Volume">
-        <Slider value={volume} onValueChange={setVolume} showValue formatValue={(v) => `${v}%`} />
+        <Slider value={volume} onValueChange={setVolume} showValue valueFormat={(v) => `${v}%`} />
       </Field>
       <Field label="Text size">
-        <Slider min={14} max={22} step={2} defaultValue={16} showValue formatValue={(v) => `${v} px`} />
+        <Slider min={14} max={22} step={2} defaultValue={16} showValue valueFormat={(v) => `${v} px`} />
       </Field>
     </Col>
   );
@@ -36,9 +36,10 @@ export default definePage({
   ],
   usage: ["Use a slider when an approximate value is fine. For an exact number, offer a NumberInput as well.", "Always show the current value: the thumb's position alone is hard to read."],
   a11y: [
-    "Both are native range inputs, so touch, keyboard and screen readers work as the platform intends; formatValue sets what is announced.",
+    "Both are native range inputs, so touch, keyboard and screen readers work as the platform intends; valueFormat sets what is announced.",
     "RangeSlider is two labelled inputs (“Years, from” and “Years, to”) that cannot cross.",
     "On touch screens the thumb grows from 20 to 28 pixels and the track's touch area to 32.",
+    "A press on the track moves the thumb there, the nearer one of two, so nothing has to be dragged (WCAG 2.5.7).",
   ],
   keyboard: [
     ["← / → / ↑ / ↓", "Changes the value by one step"],

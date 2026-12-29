@@ -16,13 +16,13 @@ const icons: Record<Tone, (p: { size?: number }) => React.ReactElement> = {
 
 export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   /** Colour and icon for the kind of message. `danger` and `warning` are announced at once; the others wait their turn. */
-  variant?: Tone;
+  tone?: Tone;
   /** A short heading above the message. */
   title?: React.ReactNode;
   /** Replace the default icon, or pass false for none. */
   icon?: React.ReactNode | false;
   /** Adds a dismiss button. */
-  onClose?: () => void;
+  onDismiss?: () => void;
   /** Buttons or links related to the message. */
   actions?: React.ReactNode;
 }
@@ -32,19 +32,19 @@ export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
  * attention. Announced to screen readers when it appears. For editorial
  * asides that are part of the content, use <Callout>.
  */
-export function Alert({ variant = "info", title, icon, onClose, actions, className, children, ...rest }: AlertProps) {
+export function Alert({ tone = "info", title, icon, onDismiss, actions, className, children, ...rest }: AlertProps) {
   const { t } = useLocale();
-  const Icon = icons[variant];
+  const Icon = icons[tone];
   return (
-    <div role={variant === "danger" || variant === "warning" ? "alert" : "status"} className={cx("lg-alert", className)} data-variant={variant} {...rest}>
+    <div role={tone === "danger" || tone === "warning" ? "alert" : "status"} className={cx("lg-alert", className)} data-tone={tone} {...rest}>
       {icon !== false && <span className="lg-alert__icon">{icon ?? <Icon size={20} />}</span>}
       <div className="lg-alert__body">
         {title && <p className="lg-alert__title">{title}</p>}
         {children && <div className="lg-alert__desc">{children}</div>}
         {actions && <div className="lg-alert__actions">{actions}</div>}
       </div>
-      {onClose && (
-        <button type="button" className="lg-btn lg-alert__close" data-variant="ghost" data-size="icon-sm" onClick={onClose} aria-label={t.dismiss}>
+      {onDismiss && (
+        <button type="button" className="lg-btn lg-alert__close" data-variant="ghost" data-size="icon-sm" onClick={onDismiss} aria-label={t.dismiss}>
           <IconX />
         </button>
       )}
@@ -80,8 +80,8 @@ export function Callout({ tone = "neutral", title, icon, className, children, ..
 export interface BannerProps extends React.HTMLAttributes<HTMLDivElement> {
   /** `primary` is the solid brand colour, `neutral` the dark inverse of the page, `soft` a pink wash. */
   tone?: "primary" | "neutral" | "soft";
-  /** A link or button shown after the message. */
-  action?: React.ReactNode;
+  /** Links or buttons shown after the message. */
+  actions?: React.ReactNode;
   /** Show a dismiss button. */
   dismissible?: boolean;
   /** Remember the dismissal in this browser under this key. */
@@ -91,7 +91,7 @@ export interface BannerProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /** A page-wide announcement bar: a new feature, an event, a funding appeal. */
-export function Banner({ tone = "primary", action, dismissible, storageKey, onDismiss, className, children, ...rest }: BannerProps) {
+export function Banner({ tone = "primary", actions, dismissible, storageKey, onDismiss, className, children, ...rest }: BannerProps) {
   const { t } = useLocale();
   const [hidden, setHidden] = React.useState(false);
   React.useEffect(() => {
@@ -118,7 +118,7 @@ export function Banner({ tone = "primary", action, dismissible, storageKey, onDi
     <div role="region" aria-label={t.announcement} className={cx("lg-banner", className)} data-tone={tone} {...rest}>
       <div className="lg-banner__inner">
         <div className="lg-banner__text">{children}</div>
-        {action && <div className="lg-banner__action">{action}</div>}
+        {actions && <div className="lg-banner__action">{actions}</div>}
       </div>
       {dismissible && (
         <button type="button" className="lg-banner__close" onClick={dismiss} aria-label={t.dismiss}>
