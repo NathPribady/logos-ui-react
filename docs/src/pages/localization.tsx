@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Code, CodeBlock, DatePicker, Field, FileUpload, LocaleProvider, Pagination, SegmentedControl, localeEn, localeId } from "@logosid/ui";
+import { Code, CodeBlock, DatePicker, Field, FileUpload, LocaleProvider, Pagination, SegmentedControl, messagesEn, messagesId } from "@logosid/ui";
 import { Col, definePage } from "../lib/page";
 
 export function SwitchLanguage() {
@@ -16,7 +16,7 @@ export function SwitchLanguage() {
           { value: "id", label: "Bahasa Indonesia" },
         ]}
       />
-      <LocaleProvider locale={lang === "id" ? "id-ID" : "en-GB"} messages={lang === "id" ? localeId : localeEn}>
+      <LocaleProvider locale={lang === "id" ? "id-ID" : "en-GB"} messages={lang === "id" ? messagesId : messagesEn}>
         <Field label={lang === "id" ? "Tanggal kunjungan" : "Date of visit"}>
           <DatePicker defaultValue={new Date(2026, 7, 17)} />
         </Field>
@@ -36,9 +36,9 @@ function Guide() {
       </p>
       <CodeBlock
         language="tsx"
-        code={`import { LocaleProvider, localeId } from "@logosid/ui";
+        code={`import { LocaleProvider, messagesId } from "@logosid/ui";
 
-<LocaleProvider locale="id-ID" messages={localeId}>
+<LocaleProvider locale="id-ID" messages={messagesId}>
   <App />
 </LocaleProvider>`}
       />
@@ -59,7 +59,7 @@ function Guide() {
 export default definePage({
   title: "Localization",
   summary: "Every built-in label, announcement and date format can follow your language.",
-  imports: ["LocaleProvider", "localeId", "useLocale"],
+  imports: ["LocaleProvider", "messagesId", "useLocale"],
   Body: Guide,
   demos: [{ id: "SwitchLanguage", title: "English and Indonesian", description: "The date format, month names, upload prompt and pagination labels all change with the provider.", render: SwitchLanguage }],
 });

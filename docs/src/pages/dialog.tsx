@@ -62,7 +62,7 @@ export function Confirm() {
       description="This cannot be undone."
       confirmLabel="Delete list"
       cancelLabel="Keep list"
-      destructive
+      danger
       onConfirm={async () => {
         await new Promise((r) => setTimeout(r, 900));
         toast("Reading list deleted");

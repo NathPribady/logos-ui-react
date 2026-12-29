@@ -4,7 +4,7 @@ import { Col, definePage } from "../lib/page";
 export function Header() {
   return (
     <PageHeader
-      level={2}
+      titleLevel={2}
       breadcrumb={<Breadcrumb items={[{ label: "Home", href: "?p=page-header" }, { label: "Oral history", href: "?p=page-header" }, { label: "Interview" }]} />}
       eyebrow="Recording, 1961"
       title="Interview with a batik workshop owner"
@@ -29,8 +29,8 @@ export function Header() {
 export function Sections() {
   return (
     <Col gap={24}>
-      <SectionHeader title="Recently added" description="New in the library this month." action={<Button variant="link">See all</Button>} />
-      <SectionHeader level={3} title="From the same collection" />
+      <SectionHeader title="Recently added" description="New in the library this month." actions={<Button variant="link">See all</Button>} />
+      <SectionHeader titleLevel={3} title="From the same collection" />
     </Col>
   );
 }
@@ -43,5 +43,5 @@ export default definePage({
     { id: "Header", title: "Page header", description: "Every part is optional. Actions sit beside the title on wide screens and under it on phones.", render: Header },
     { id: "Sections", title: "Section header", render: Sections },
   ],
-  a11y: ["PageHeader renders the page's h1 by default. There should be exactly one; set level to 2 when you use it inside a page, as this demo does.", "SectionHeader's level sets the heading element, so the outline stays in order."],
+  a11y: ["PageHeader renders the page's h1 by default. There should be exactly one; set titleLevel to 2 when you use it inside a page, as this demo does.", "SectionHeader's titleLevel sets the heading element, so the outline stays in order."],
 });

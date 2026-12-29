@@ -4,7 +4,7 @@ import { picture } from "../lib/sample";
 
 const images = Array.from({ length: 8 }, (_, i) => ({
   src: picture(i, 1280, 960),
-  thumb: picture(i, 320, 320),
+  thumbnail: picture(i, 320, 320),
   alt: `Placeholder landscape ${i + 1}: hills under a pale sun`,
   caption: `Generated placeholder ${i + 1}. In a real gallery this caption gives the photographer, place and year.`,
 }));
@@ -25,7 +25,7 @@ export default definePage({
     { id: "Basic", title: "Gallery", description: "Open an image, then use the arrow keys, the buttons or a swipe to move through the set.", render: Basic },
     { id: "Wide", title: "Wider thumbnails", render: Wide },
   ],
-  usage: ["Use Lightbox by itself when your thumbnails are laid out some other way: it takes images, open and index.", "Serve a small thumb for the grid and the large src only in the viewer."],
+  usage: ["Use Lightbox by itself when your thumbnails are laid out some other way: it takes images, open and index.", "Serve a small thumbnail for the grid and the large src only in the viewer."],
   a11y: [
     "Each thumbnail is a button named “Open image:” followed by the image's alt text, which is required.",
     "The viewer is a modal dialog: focus is trapped, Escape closes it, and focus returns to the thumbnail.",
