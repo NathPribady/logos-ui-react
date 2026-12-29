@@ -35,16 +35,16 @@ export interface ModalBaseProps {
   onOpenChange?: (open: boolean) => void;
   /** An element (usually a Button) that opens the layer when clicked. Optional if you control `open` yourself. */
   trigger?: Trigger;
-  /** The accessible name, shown as the heading unless `hideTitle`. */
+  /** The accessible name, shown as the heading unless `titleHidden`. */
   title: React.ReactNode;
   /** A sentence of context under the title. */
   description?: React.ReactNode;
   /** Keep the title for screen readers only. */
-  hideTitle?: boolean;
+  titleHidden?: boolean;
   /** Actions, right-aligned. Put the main action last. */
   footer?: React.ReactNode;
   /** Allow closing with Escape, the overlay and the close button. Turn off only when a choice is mandatory. */
-  dismissable?: boolean;
+  dismissible?: boolean;
   /** Element to focus when it opens. Defaults to the first focusable element. */
   initialFocusRef?: React.RefObject<HTMLElement | null>;
   /** Class for the panel. */
@@ -54,12 +54,12 @@ export interface ModalBaseProps {
 }
 
 /** State and wiring shared by Dialog, Sheet and Drawer. */
-export function useModal({ open, defaultOpen = false, onOpenChange, dismissable = true, initialFocusRef }: Pick<ModalBaseProps, "open" | "defaultOpen" | "onOpenChange" | "dismissable" | "initialFocusRef">) {
+export function useModal({ open, defaultOpen = false, onOpenChange, dismissible = true, initialFocusRef }: Pick<ModalBaseProps, "open" | "defaultOpen" | "onOpenChange" | "dismissible" | "initialFocusRef">) {
   const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
   const ref = React.useRef<HTMLDivElement>(null);
   const id = React.useId();
   const close = React.useCallback(() => setOpen(false), [setOpen]);
-  useEscape(isOpen && dismissable, close);
+  useEscape(isOpen && dismissible, close);
   useFocusTrap(isOpen, ref, initialFocusRef);
   useScrollLock(isOpen);
   useAriaHideOthers(isOpen, ref);
@@ -67,12 +67,12 @@ export function useModal({ open, defaultOpen = false, onOpenChange, dismissable 
 }
 
 /** Title, description, body, footer and close button: the inside of every modal layer. */
-export function ModalParts({ id, title, description, hideTitle, footer, dismissable, close, children }: { id: string; close: () => void } & Pick<ModalBaseProps, "title" | "description" | "hideTitle" | "footer" | "dismissable" | "children">) {
+export function ModalParts({ id, title, description, titleHidden, footer, dismissible, close, children }: { id: string; close: () => void } & Pick<ModalBaseProps, "title" | "description" | "titleHidden" | "footer" | "dismissible" | "children">) {
   const { t } = useLocale();
   return (
     <>
-      <div className="lg-dialog__header" data-hidden={flag(hideTitle && !description)}>
-        <h2 id={`${id}-title`} className={hideTitle ? "lg-sr-only" : "lg-dialog__title"}>
+      <div className="lg-dialog__header" data-hidden={flag(titleHidden && !description)}>
+        <h2 id={`${id}-title`} className={titleHidden ? "lg-sr-only" : "lg-dialog__title"}>
           {title}
         </h2>
         {description && (
@@ -83,7 +83,7 @@ export function ModalParts({ id, title, description, hideTitle, footer, dismissa
       </div>
       {children != null && <div className="lg-dialog__body">{children}</div>}
       {footer && <div className="lg-dialog__footer">{footer}</div>}
-      {dismissable && (
+      {dismissible && (
         <Button variant="ghost" size="icon-sm" className="lg-dialog__close" onClick={close} aria-label={t.close} data-autofocus-skip>
           <IconX />
         </Button>
@@ -109,14 +109,14 @@ export interface DialogProps extends ModalBaseProps {
  * focus returns to where it was (WAI-ARIA dialog pattern).
  */
 export function Dialog(props: DialogProps) {
-  const { trigger, title, description, hideTitle, footer, dismissable = true, alert, size = "md", width, fullScreenOnMobile, className, children } = props;
+  const { trigger, title, description, titleHidden, footer, dismissible = true, alert, size = "md", width, fullScreenOnMobile, className, children } = props;
   const { isOpen, setOpen, close, ref, id } = useModal(props);
   return (
     <>
       {trigger && cloneTrigger(trigger, { "aria-haspopup": "dialog", onClick: () => setOpen(true) })}
       {isOpen && (
         <Portal>
-          <div className="lg-overlay" onClick={dismissable ? close : undefined} aria-hidden="true" />
+          <div className="lg-overlay" onClick={dismissible ? close : undefined} aria-hidden="true" />
           <div
             ref={ref}
             role={alert ? "alertdialog" : "dialog"}
@@ -129,7 +129,7 @@ export function Dialog(props: DialogProps) {
             data-mobile={fullScreenOnMobile ? "full" : undefined}
             style={width ? ({ "--lg-dialog-width": toLength(width) } as React.CSSProperties) : undefined}
           >
-            <ModalParts id={id} title={title} description={description} hideTitle={hideTitle} footer={footer} dismissable={dismissable} close={close}>
+            <ModalParts id={id} title={title} description={description} titleHidden={titleHidden} footer={footer} dismissible={dismissible} close={close}>
               {children}
             </ModalParts>
           </div>
@@ -139,22 +139,22 @@ export function Dialog(props: DialogProps) {
   );
 }
 
-export interface AlertDialogProps extends Omit<DialogProps, "alert" | "dismissable" | "footer"> {
+export interface AlertDialogProps extends Omit<DialogProps, "alert" | "dismissible" | "footer"> {
   /** Name the action: "Delete archive", not "OK". */
   confirmLabel: React.ReactNode;
   /** Text of the button that backs out. */
   cancelLabel: React.ReactNode;
   /** May return a promise; the confirm button shows a spinner until it settles. */
   onConfirm?: () => void | Promise<void>;
-  /** Style the confirm button as destructive. */
-  destructive?: boolean;
+  /** For an action that destroys something: the confirm button is red. */
+  danger?: boolean;
 }
 
 /**
  * Asks for confirmation before something that cannot be undone. Focus starts
  * on Cancel, and the dialog cannot be dismissed by clicking outside.
  */
-export function AlertDialog({ confirmLabel, cancelLabel, onConfirm, destructive, open, defaultOpen, onOpenChange, ...rest }: AlertDialogProps) {
+export function AlertDialog({ confirmLabel, cancelLabel, onConfirm, danger, open, defaultOpen, onOpenChange, ...rest }: AlertDialogProps) {
   const [isOpen, setOpen] = useControllable(open, defaultOpen ?? false, onOpenChange);
   const [busy, setBusy] = React.useState(false);
   const cancelRef = React.useRef<HTMLButtonElement>(null);
@@ -171,7 +171,7 @@ export function AlertDialog({ confirmLabel, cancelLabel, onConfirm, destructive,
     <Dialog
       alert
       size="sm"
-      dismissable={false}
+      dismissible={false}
       open={isOpen}
       onOpenChange={setOpen}
       initialFocusRef={cancelRef}
@@ -180,7 +180,7 @@ export function AlertDialog({ confirmLabel, cancelLabel, onConfirm, destructive,
           <Button ref={cancelRef} variant="outline" onClick={() => setOpen(false)}>
             {cancelLabel}
           </Button>
-          <Button variant={destructive ? "danger" : "primary"} loading={busy} onClick={confirm}>
+          <Button variant={danger ? "danger" : "primary"} loading={busy} onClick={confirm}>
             {confirmLabel}
           </Button>
         </>
@@ -199,14 +199,14 @@ export interface SheetProps extends ModalBaseProps {
 
 /** A modal panel anchored to an edge of the screen: filters, navigation, details. Same behaviour as Dialog. */
 export function Sheet(props: SheetProps) {
-  const { trigger, title, description, hideTitle, footer, dismissable = true, side = "right", size, className, children } = props;
+  const { trigger, title, description, titleHidden, footer, dismissible = true, side = "right", size, className, children } = props;
   const { isOpen, setOpen, close, ref, id } = useModal(props);
   return (
     <>
       {trigger && cloneTrigger(trigger, { "aria-haspopup": "dialog", onClick: () => setOpen(true) })}
       {isOpen && (
         <Portal>
-          <div className="lg-overlay" onClick={dismissable ? close : undefined} aria-hidden="true" />
+          <div className="lg-overlay" onClick={dismissible ? close : undefined} aria-hidden="true" />
           <div
             ref={ref}
             role="dialog"
@@ -218,7 +218,7 @@ export function Sheet(props: SheetProps) {
             data-side={side}
             style={size ? ({ "--lg-sheet-size": toLength(size) } as React.CSSProperties) : undefined}
           >
-            <ModalParts id={id} title={title} description={description} hideTitle={hideTitle} footer={footer} dismissable={dismissable} close={close}>
+            <ModalParts id={id} title={title} description={description} titleHidden={titleHidden} footer={footer} dismissible={dismissible} close={close}>
               {children}
             </ModalParts>
           </div>
@@ -238,12 +238,12 @@ export interface DrawerProps extends ModalBaseProps {
  * to close. The close button and Escape do the same for people who cannot drag (WCAG 2.5.7).
  */
 export function Drawer(props: DrawerProps) {
-  const { trigger, title, description, hideTitle, footer, dismissable = true, size, className, children } = props;
+  const { trigger, title, description, titleHidden, footer, dismissible = true, size, className, children } = props;
   const { isOpen, setOpen, close, ref, id } = useModal(props);
   const drag = React.useRef<{ y: number; t: number } | null>(null);
 
   const onPointerDown = (e: React.PointerEvent) => {
-    if (!dismissable) return;
+    if (!dismissible) return;
     drag.current = { y: e.clientY, t: e.timeStamp };
     e.currentTarget.setPointerCapture?.(e.pointerId);
   };
@@ -268,7 +268,7 @@ export function Drawer(props: DrawerProps) {
       {trigger && cloneTrigger(trigger, { "aria-haspopup": "dialog", onClick: () => setOpen(true) })}
       {isOpen && (
         <Portal>
-          <div className="lg-overlay" onClick={dismissable ? close : undefined} aria-hidden="true" />
+          <div className="lg-overlay" onClick={dismissible ? close : undefined} aria-hidden="true" />
           <div
             ref={ref}
             role="dialog"
@@ -283,7 +283,7 @@ export function Drawer(props: DrawerProps) {
             <div className="lg-drawer__grip" aria-hidden="true" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
               <span />
             </div>
-            <ModalParts id={id} title={title} description={description} hideTitle={hideTitle} footer={footer} dismissable={dismissable} close={close}>
+            <ModalParts id={id} title={title} description={description} titleHidden={titleHidden} footer={footer} dismissible={dismissible} close={close}>
               {children}
             </ModalParts>
           </div>

@@ -29,7 +29,7 @@ export interface ChartFrameProps extends Omit<React.HTMLAttributes<HTMLElement>,
   /** Heading level of the title, to fit the page outline. */
   titleLevel?: 2 | 3 | 4 | 5;
   /** Keep the title for screen readers only. */
-  hideTitle?: boolean;
+  titleHidden?: boolean;
   /** Usually a <Legend>. */
   legend?: React.ReactNode;
   /** The numbers behind the chart. Adds a "View as table" switch and gives screen readers the data. */
@@ -79,16 +79,16 @@ function TableParts({ table, caption }: { table: ChartTableData; caption?: React
  * to read the same numbers as a table, and a source line. Charts in this
  * library render it themselves; use it directly around custom graphics.
  */
-export function ChartFrame({ title, description, titleLevel = 3, hideTitle, legend, table, actions, footer, className, children, ...rest }: ChartFrameProps) {
+export function ChartFrame({ title, description, titleLevel = 3, titleHidden, legend, table, actions, footer, className, children, ...rest }: ChartFrameProps) {
   const { t } = useLocale();
   const [asTable, setAsTable] = React.useState(false);
   const id = React.useId();
   const Title = `h${titleLevel}` as "h3";
   return (
     <figure className={cx("lg-chart", className)} aria-labelledby={`${id}-title`} {...rest}>
-      <figcaption className="lg-chart__header" data-hidden={flag(hideTitle && !description && !actions && !table)}>
+      <figcaption className="lg-chart__header" data-hidden={flag(titleHidden && !description && !actions && !table)}>
         <div className="lg-chart__heading">
-          <Title id={`${id}-title`} className={hideTitle ? "lg-sr-only" : "lg-chart__title"}>
+          <Title id={`${id}-title`} className={titleHidden ? "lg-sr-only" : "lg-chart__title"}>
             {title}
           </Title>
           {description && <p className="lg-chart__desc">{description}</p>}

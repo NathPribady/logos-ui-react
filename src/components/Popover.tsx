@@ -172,7 +172,7 @@ export interface TooltipProps {
   /** Side of the element the tooltip opens on. It flips when there is no room. */
   side?: Side;
   /** Delay before showing on hover, in ms. */
-  delay?: number;
+  openDelay?: number;
 }
 
 /**
@@ -180,7 +180,7 @@ export interface TooltipProps {
  * Escape, stays while the pointer is over it, and is linked to its element
  * with aria-describedby (WCAG 1.4.13).
  */
-export function Tooltip({ content, children, side = "top", delay = 300 }: TooltipProps) {
+export function Tooltip({ content, children, side = "top", openDelay = 300 }: TooltipProps) {
   const [open, setOpen] = React.useState(false);
   const anchor = React.useRef<HTMLElement>(null);
   const tip = React.useRef<HTMLDivElement>(null);
@@ -200,7 +200,7 @@ export function Tooltip({ content, children, side = "top", delay = 300 }: Toolti
   useEscape(open, () => hide());
   return (
     <>
-      {cloneTrigger(children, { "aria-describedby": open ? id : (children.props["aria-describedby"] as string | undefined), onMouseEnter: () => show(delay), onMouseLeave: () => hide(80), onFocus: () => show(0), onBlur: () => hide() }, anchor)}
+      {cloneTrigger(children, { "aria-describedby": open ? id : (children.props["aria-describedby"] as string | undefined), onMouseEnter: () => show(openDelay), onMouseLeave: () => hide(80), onFocus: () => show(0), onBlur: () => hide() }, anchor)}
       {open && (
         <Portal>
           <div ref={tip} id={id} role="tooltip" className="lg-tooltip" style={style} onMouseEnter={() => show(0)} onMouseLeave={() => hide(80)}>

@@ -9,7 +9,7 @@ export interface GalleryImage {
   /** Address of the full-size image. */
   src: string;
   /** A smaller file for the grid. */
-  thumb?: string;
+  thumbnail?: string;
   /** Describes the image. Required: a caption rarely says what is in the picture. */
   alt: string;
   /** Shown with the image in the viewer. */
@@ -138,7 +138,7 @@ export function Gallery({ images, label, minWidth = 140, ratio = 1, className, s
                 setOpen(true);
               }}
             >
-              <img src={image.thumb ?? image.src} alt="" loading="lazy" decoding="async" />
+              <img src={image.thumbnail ?? image.src} alt="" loading="lazy" decoding="async" />
             </button>
           </li>
         ))}

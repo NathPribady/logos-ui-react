@@ -253,7 +253,7 @@ export interface BottomNavProps extends React.HTMLAttributes<HTMLElement> {
   /** Three to five destinations. */
   items: BottomNavItem[];
   /** Show on every screen size instead of phones only. */
-  always?: boolean;
+  alwaysVisible?: boolean;
 }
 
 /**
@@ -262,9 +262,9 @@ export interface BottomNavProps extends React.HTMLAttributes<HTMLElement> {
  * bottom padding of var(--lg-bottom-nav-height) to the page so nothing hides
  * behind it.
  */
-export function BottomNav({ label, items, always, className, ...rest }: BottomNavProps) {
+export function BottomNav({ label, items, alwaysVisible, className, ...rest }: BottomNavProps) {
   return (
-    <nav aria-label={label} className={cx("lg-bottomnav", className)} data-always={flag(always)} {...rest}>
+    <nav aria-label={label} className={cx("lg-bottomnav", className)} data-always={flag(alwaysVisible)} {...rest}>
       <ul>
         {items.map((it) => {
           const inner = (

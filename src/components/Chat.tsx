@@ -12,7 +12,7 @@ export interface MessageListProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Keep the newest message in view as messages arrive or grow, unless the reader has scrolled up. */
   follow?: boolean;
   /** Open at the newest message or at the first one. */
-  start?: "end" | "top";
+  start?: "bottom" | "top";
   /** A reply is still being written. Screen readers then wait and announce it once, when it is complete. */
   busy?: boolean;
 }
@@ -23,11 +23,11 @@ export interface MessageListProps extends React.HTMLAttributes<HTMLDivElement> {
  * you where you are once you scroll up, with a button to jump back. Give it a
  * height (or put it in a flex column) and fill it with <Message> and <Marker>.
  */
-export function MessageList({ label, follow = true, start = "end", busy, className, children, ...rest }: MessageListProps) {
+export function MessageList({ label, follow = true, start = "bottom", busy, className, children, ...rest }: MessageListProps) {
   const { t } = useLocale();
   const viewport = React.useRef<HTMLDivElement>(null);
   const content = React.useRef<HTMLDivElement>(null);
-  const atEnd = React.useRef(start === "end");
+  const atEnd = React.useRef(start === "bottom");
   const [away, setAway] = React.useState(false);
 
   const toEnd = React.useCallback((smooth = false) => {
@@ -39,7 +39,7 @@ export function MessageList({ label, follow = true, start = "end", busy, classNa
   }, []);
 
   useIsoLayoutEffect(() => {
-    if (start === "end") toEnd();
+    if (start === "bottom") toEnd();
   }, [start, toEnd]);
 
   // New or growing content keeps the end in view, but only while the reader is already there.

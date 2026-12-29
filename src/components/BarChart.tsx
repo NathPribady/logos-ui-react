@@ -33,7 +33,7 @@ export interface BarChartProps<T extends Row> extends CartesianChartProps<T> {
   /** Stack the series instead of placing them side by side. Values must not be negative. */
   stacked?: boolean;
   /** Thickest a bar may get, in px. */
-  barSize?: number;
+  maxBarWidth?: number;
 }
 
 const num = (v: unknown) => (typeof v === "number" && isFinite(v) ? v : null);
@@ -50,7 +50,7 @@ function barPath(x: number, w: number, y0: number, y1: number, round: boolean) {
  * at zero, stay thin, and are rounded only at the value end. Hover, tap or use
  * the arrow keys to read exact values; the same numbers are offered as a table.
  */
-export function BarChart<T extends Row>({ data, x, series, xLabel, height = 260, valueFormat, xFormat, yTicks = 4, label, tableView = true, stacked, barSize = 24, title, ...frame }: BarChartProps<T>) {
+export function BarChart<T extends Row>({ data, x, series, xLabel, height = 260, valueFormat, xFormat, yTicks = 4, label, tableView = true, stacked, maxBarWidth = 24, title, ...frame }: BarChartProps<T>) {
   const { t, locale } = useLocale();
   const ref = React.useRef<HTMLDivElement>(null);
   const { width } = useElementSize(ref);
@@ -81,7 +81,7 @@ export function BarChart<T extends Row>({ data, x, series, xLabel, height = 260,
   const y = scaleLinear(ticks[0]!, ticks[ticks.length - 1]!, top + ph, top);
   const bw = data.length ? pw / data.length : 0;
   const k = stacked ? 1 : series.length;
-  const bar = Math.max(1, Math.min(barSize, (bw * 0.76 - (k - 1) * 2) / k));
+  const bar = Math.max(1, Math.min(maxBarWidth, (bw * 0.76 - (k - 1) * 2) / k));
   const group = bar * k + (k - 1) * 2;
   const every = Math.max(1, Math.ceil((Math.max(0, ...cats.map(textWidth)) + 12) / (bw || 1)));
   const at = (e: React.PointerEvent<SVGElement>) => {

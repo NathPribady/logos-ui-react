@@ -9,7 +9,7 @@ interface AccordionValue {
   open: string[];
   toggle: (v: string) => void;
   id: string;
-  headingLevel: 2 | 3 | 4 | 5;
+  titleLevel: 2 | 3 | 4 | 5;
 }
 const AccordionContext = /* @__PURE__ */ React.createContext<AccordionValue | null>(null);
 
@@ -23,11 +23,11 @@ export interface AccordionProps extends Omit<React.HTMLAttributes<HTMLDivElement
   /** Called with the open sections when one opens or closes. */
   onValueChange?: (open: string[]) => void;
   /** Heading level of each section title, to fit the page outline. */
-  headingLevel?: 2 | 3 | 4 | 5;
+  titleLevel?: 2 | 3 | 4 | 5;
 }
 
 /** Stacked sections that expand and collapse: FAQs, long forms, filter groups (WAI-ARIA accordion). */
-export function Accordion({ multiple, value, defaultValue = [], onValueChange, headingLevel = 3, className, ...rest }: AccordionProps) {
+export function Accordion({ multiple, value, defaultValue = [], onValueChange, titleLevel = 3, className, ...rest }: AccordionProps) {
   const [open, set] = useControllable(value, defaultValue, onValueChange);
   const id = React.useId();
   const toggle = React.useCallback(
@@ -36,7 +36,7 @@ export function Accordion({ multiple, value, defaultValue = [], onValueChange, h
   );
   const ref = React.useRef<HTMLDivElement>(null);
   const roving = useRovingFocus(ref, ".lg-accordion__trigger", { orientation: "vertical" });
-  const ctx = React.useMemo(() => ({ open, toggle, id, headingLevel }), [open, toggle, id, headingLevel]);
+  const ctx = React.useMemo(() => ({ open, toggle, id, titleLevel }), [open, toggle, id, titleLevel]);
   return (
     <AccordionContext.Provider value={ctx}>
       <div ref={ref} className={cx("lg-accordion", className)} onKeyDown={roving} {...rest} />
@@ -57,7 +57,7 @@ export function AccordionItem({ value, title, disabled, className, children, ...
   const c = React.useContext(AccordionContext);
   if (!c) throw new Error("AccordionItem must be used inside <Accordion>");
   const expanded = c.open.includes(value);
-  const Heading = `h${c.headingLevel}` as "h3";
+  const Heading = `h${c.titleLevel}` as "h3";
   const triggerId = `${c.id}-${value}-trigger`;
   const panelId = `${c.id}-${value}-panel`;
   return (

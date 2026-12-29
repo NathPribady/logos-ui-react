@@ -15,12 +15,12 @@ export interface PageHeaderProps extends Omit<React.HTMLAttributes<HTMLElement>,
   /** Page-level actions: share, save, edit. */
   actions?: React.ReactNode;
   /** Heading level of the title. */
-  level?: 1 | 2;
+  titleLevel?: 1 | 2;
 }
 
 /** The top of a page: where you are, what this is, and what you can do with it. */
-export function PageHeader({ breadcrumb, eyebrow, title, lead, meta, actions, level = 1, className, children, ...rest }: PageHeaderProps) {
-  const Title = `h${level}` as "h1";
+export function PageHeader({ breadcrumb, eyebrow, title, lead, meta, actions, titleLevel = 1, className, children, ...rest }: PageHeaderProps) {
+  const Title = `h${titleLevel}` as "h1";
   return (
     <header className={cx("lg-pagehead", className)} {...rest}>
       {breadcrumb}
@@ -43,26 +43,26 @@ export interface SectionHeaderProps extends Omit<React.HTMLAttributes<HTMLDivEle
   title: React.ReactNode;
   /** A sentence under the heading. */
   description?: React.ReactNode;
-  /** A link or button at the trailing edge, typically "See all". */
-  action?: React.ReactNode;
+  /** A link or buttons at the trailing edge, typically "See all". */
+  actions?: React.ReactNode;
   /** Heading level of the title, to fit the page outline. */
-  level?: 2 | 3 | 4;
+  titleLevel?: 2 | 3 | 4;
   /** Id for the heading, to label the section with aria-labelledby. */
   headingId?: string;
 }
 
 /** A section title with an optional "see all" link on the same line. */
-export function SectionHeader({ title, description, action, level = 2, headingId, className, ...rest }: SectionHeaderProps) {
-  const Title = `h${level}` as "h2";
+export function SectionHeader({ title, description, actions, titleLevel = 2, headingId, className, ...rest }: SectionHeaderProps) {
+  const Title = `h${titleLevel}` as "h2";
   return (
     <div className={cx("lg-sechead", className)} {...rest}>
       <div className="lg-sechead__text">
-        <Title id={headingId} className="lg-heading" data-size={level === 2 ? "md" : "sm"}>
+        <Title id={headingId} className="lg-heading" data-size={titleLevel === 2 ? "md" : "sm"}>
           {title}
         </Title>
         {description && <p className="lg-sechead__desc">{description}</p>}
       </div>
-      {action && <div className="lg-sechead__action">{action}</div>}
+      {actions && <div className="lg-sechead__action">{actions}</div>}
     </div>
   );
 }

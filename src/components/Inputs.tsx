@@ -118,7 +118,7 @@ export interface NumberInputProps extends Omit<BaseInput, "value" | "defaultValu
   /** Marks the field as wrong: a red border and aria-invalid. */
   invalid?: boolean;
   /** Format the number for display when the field is not being edited, e.g. as currency. */
-  format?: (value: number) => string;
+  valueFormat?: (value: number) => string;
 }
 
 /**
@@ -127,7 +127,7 @@ export interface NumberInputProps extends Omit<BaseInput, "value" | "defaultValu
  * keyboard users have the arrow keys, so the buttons stay out of the tab order.
  */
 export const NumberInput = /* @__PURE__ */ React.forwardRef<HTMLInputElement, NumberInputProps>(function NumberInput(
-  { value, defaultValue = null, onValueChange, min = -Infinity, max = Infinity, step = 1, size = "md", invalid, format, disabled, className, style, onBlur, onFocus, onKeyDown, ...rest },
+  { value, defaultValue = null, onValueChange, min = -Infinity, max = Infinity, step = 1, size = "md", invalid, valueFormat, disabled, className, style, onBlur, onFocus, onKeyDown, ...rest },
   ref,
 ) {
   const { t } = useLocale();
@@ -145,7 +145,7 @@ export const NumberInput = /* @__PURE__ */ React.forwardRef<HTMLInputElement, Nu
     set(parsed === null || Number.isNaN(parsed) ? null : round(parsed));
     setText(null);
   };
-  const shown = text ?? (num === null ? "" : format ? format(num) : String(num));
+  const shown = text ?? (num === null ? "" : valueFormat ? valueFormat(num) : String(num));
   return (
     <div className={cx("lg-control lg-number", className)} style={style} data-size={size} data-invalid={flag(invalidOf(invalid, rest))} data-disabled={flag(disabled)}>
       <button type="button" className="lg-control__btn" tabIndex={-1} aria-label={t.decrease} disabled={disabled || (num !== null && num <= min)} onClick={() => bump(-1)}>
@@ -159,7 +159,7 @@ export const NumberInput = /* @__PURE__ */ React.forwardRef<HTMLInputElement, Nu
         aria-valuenow={num ?? undefined}
         aria-valuemin={isFinite(min) ? min : undefined}
         aria-valuemax={isFinite(max) ? max : undefined}
-        aria-valuetext={num !== null && format ? format(num) : undefined}
+        aria-valuetext={num !== null && valueFormat ? valueFormat(num) : undefined}
         autoComplete="off"
         disabled={disabled}
         className="lg-control__input"
@@ -167,7 +167,7 @@ export const NumberInput = /* @__PURE__ */ React.forwardRef<HTMLInputElement, Nu
         onChange={(e) => setText(e.target.value)}
         onFocus={(e) => {
           onFocus?.(e);
-          if (format && num !== null) setText(String(num));
+          if (valueFormat && num !== null) setText(String(num));
         }}
         onBlur={(e) => {
           onBlur?.(e);
