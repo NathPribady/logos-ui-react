@@ -277,6 +277,42 @@ test("number input: arrows, limits and typing", "inputs", async (page) => {
   eq(await input.inputValue(), "20", "typed values are clamped");
 });
 
+test("range slider: a press on the track moves the nearer thumb, nothing has to be dragged", "slider", async (page) => {
+  const range = page.locator(".lg-range:not([data-disabled])").first();
+  const [low, high] = [range.locator("input").nth(0), range.locator("input").nth(1)];
+  const top = await high.inputValue();
+  await range.locator(".lg-range__track").click({ position: { x: 14, y: 12 } });
+  const [min, max] = [Number(await low.getAttribute("min")), Number(await low.getAttribute("max"))];
+  ok((Number(await low.inputValue()) - min) / (max - min) < 0.05, "the lower thumb should be near the start");
+  eq(await high.inputValue(), top, "the upper thumb stays");
+  ok(await low.evaluate((el) => el === document.activeElement), "the moved thumb has focus");
+});
+
+test("tooltip: opens on focus and hover, stays under the pointer, leaves with Escape", "popover", async (page) => {
+  const owner = page.locator("#tooltips ~ .docs-example button").first();
+  await owner.focus();
+  const tip = page.locator(".lg-tooltip");
+  await tip.waitFor();
+  await page.keyboard.press("Escape");
+  await tip.waitFor({ state: "detached" });
+  await page.mouse.move(0, 0);
+  await owner.evaluate((el) => el.blur());
+  await owner.hover();
+  await tip.waitFor();
+  await tip.hover();
+  await page.waitForTimeout(400);
+  ok(await tip.isVisible(), "the tooltip stays while the pointer is on it");
+  await page.keyboard.press("Escape");
+  await tip.waitFor({ state: "detached" });
+});
+
+test("divider: a press without dragging moves it", "resizable", async (page) => {
+  const handle = page.getByRole("separator").first();
+  const before = Number(await handle.getAttribute("aria-valuenow"));
+  await handle.click();
+  eq(Number(await handle.getAttribute("aria-valuenow")), before + 10, "position after a press");
+});
+
 test("dialog: traps focus, Escape closes, focus returns", "dialog", async (page) => {
   const trigger = page.locator("#basic ~ .docs-example button", { hasText: "Suggest a correction" });
   await trigger.click();
