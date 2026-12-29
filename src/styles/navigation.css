@@ -7,7 +7,7 @@
 .lg-breadcrumb__sep { color: var(--lg-fg-disabled); user-select: none; }
 
 .lg-pagination ul { display: flex; align-items: center; flex-wrap: wrap; gap: var(--lg-space-1); margin: 0; padding: 0; list-style: none; }
-.lg-pagination__item { display: inline-grid; place-items: center; min-width: 36px; height: 36px; padding: 0 var(--lg-space-2); margin: 0; font: 500 var(--lg-text-sm)/1 var(--lg-font-sans); font-variant-numeric: tabular-nums; color: var(--lg-fg-2); text-decoration: none; background: none; border: 1px solid transparent; border-radius: 8px; cursor: pointer; }
+.lg-pagination__item { display: inline-grid; place-items: center; min-width: 36px; height: 36px; padding: 0 var(--lg-space-2); margin: 0; font: 500 var(--lg-text-sm)/1 var(--lg-font-sans); font-variant-numeric: tabular-nums; color: var(--lg-fg-2); text-decoration: none; background: none; border: 1px solid transparent; border-radius: var(--lg-radius); cursor: pointer; }
 .lg-pagination__item:hover:not(:disabled) { background: var(--lg-bg-hover); color: var(--lg-fg); }
 .lg-pagination__item[aria-current="page"] { color: var(--lg-on-inverse); background: var(--lg-bg-inverse); }
 .lg-pagination__item:disabled { color: var(--lg-fg-disabled); cursor: not-allowed; }

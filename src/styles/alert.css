@@ -36,7 +36,7 @@
 .lg-banner .lg-banner__action .lg-btn:not([data-variant="link"]) { --_bg: var(--_bn-fg); --_fg: var(--_bn-bg); --_bd: var(--_bn-fg); --_bg-h: var(--_bn-fg); --_fg-h: var(--_bn-bg); --_bd-h: var(--_bn-fg); }
 .lg-banner .lg-banner__action .lg-btn:not([data-variant="link"]):hover { opacity: 0.88; }
 .lg-banner .lg-btn[data-variant="link"] { --_fg: currentColor; --_fg-h: currentColor; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.lg-banner__close { position: absolute; right: var(--lg-space-2); top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 32px; height: 32px; padding: 0; color: inherit; background: none; border: 0; border-radius: 8px; cursor: pointer; }
+.lg-banner__close { position: absolute; right: var(--lg-space-2); top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 32px; height: 32px; padding: 0; color: inherit; background: none; border: 0; border-radius: var(--lg-radius); cursor: pointer; }
 .lg-banner__close:hover { background: color-mix(in srgb, currentColor 15%, transparent); }
 @media (pointer: coarse) { .lg-banner__close { width: 44px; height: 44px; right: 0; } }
 @media print { .lg-banner { display: none; } }

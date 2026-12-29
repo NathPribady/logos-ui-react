@@ -41,14 +41,14 @@ ul.lg-grid, ol.lg-grid { list-style: none; margin: 0; padding: 0; }
 .lg-separator[data-orientation="horizontal"] { height: 1px; width: 100%; }
 .lg-separator[data-orientation="vertical"] { width: 1px; align-self: stretch; }
 
-.lg-section { padding-block: var(--lg-space-12); }
+.lg-section { padding-block: var(--lg-space-10); }
 .lg-section[data-padding="sm"] { padding-block: var(--lg-space-8); }
-.lg-section[data-padding="lg"] { padding-block: var(--lg-space-16); }
+.lg-section[data-padding="lg"] { padding-block: var(--lg-space-12); }
 .lg-section[data-tone="alt"] { background: var(--lg-bg-alt); }
 .lg-section[data-tone="primary"] { background: var(--lg-primary); color: var(--lg-on-primary); --lg-ring: var(--lg-on-primary); }
 @media (max-width: 639px) {
   .lg-section { padding-block: var(--lg-space-8); }
-  .lg-section[data-padding="lg"] { padding-block: var(--lg-space-12); }
+  .lg-section[data-padding="lg"] { padding-block: var(--lg-space-10); }
 }
 
 .lg-aspect { position: relative; width: 100%; overflow: hidden; }

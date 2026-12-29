@@ -4,7 +4,7 @@
 .lg-datatable__bulk { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lg-space-2) var(--lg-space-3); margin-left: auto; font-size: var(--lg-text-sm); font-weight: 500; color: var(--lg-fg); }
 .lg-datatable__check { width: 1%; white-space: nowrap; }
 .lg-datatable__check .lg-check { display: flex; }
-.lg-datatable__empty { padding: var(--lg-space-10) var(--lg-space-4) !important; text-align: center !important; color: var(--lg-fg-subtle); }
+.lg-datatable__empty { padding: var(--lg-space-8) var(--lg-space-4) !important; text-align: center !important; color: var(--lg-fg-subtle); }
 .lg-datatable .lg-table[data-loading="true"] tbody { opacity: 0.5; }
 .lg-datatable__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--lg-space-2) var(--lg-space-4); }
 .lg-datatable__status { margin: 0 auto 0 0; font-size: var(--lg-text-sm); color: var(--lg-fg-muted); font-variant-numeric: tabular-nums; }

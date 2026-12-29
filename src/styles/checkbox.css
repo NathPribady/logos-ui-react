@@ -8,7 +8,7 @@
 .lg-check__input {
   -webkit-appearance: none; appearance: none; flex-shrink: 0; display: grid; place-items: center;
   width: 20px; height: 20px; margin: 0; cursor: inherit;
-  background: var(--lg-bg); border: 1.5px solid var(--lg-border-control); border-radius: 6px;
+  background: var(--lg-bg); border: 1.5px solid var(--lg-border-control); border-radius: var(--lg-radius-xs);
   transition: background var(--lg-duration) var(--lg-ease), border-color var(--lg-duration) var(--lg-ease);
 }
 .lg-check__input[type="radio"] { border-radius: 50%; }
