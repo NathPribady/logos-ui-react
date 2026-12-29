@@ -76,8 +76,7 @@ export function App() {
             <>
               <SidebarTrigger />
               <NavBrand href={href("")}>
-                <img src="./logo.png" width={28} height={28} alt="" />
-                Logos UI
+                <img className="docs-logo" src="./logos.svg" width={55} height={24} alt="Logos UI" />
               </NavBrand>
             </>
           }
