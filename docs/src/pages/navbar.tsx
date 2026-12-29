@@ -8,8 +8,8 @@ export function Header() {
       label="Example site"
       brand={
         <NavBrand href="?p=navbar">
-          <img src="./logo.png" width={28} height={28} alt="" />
-          Logos ID
+          <img src="./logos.svg" width={55} height={24} alt="" />
+          Archive
         </NavBrand>
       }
       end={

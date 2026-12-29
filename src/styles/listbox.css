@@ -7,7 +7,7 @@
 .lg-listbox__group + .lg-listbox__group, .lg-option + .lg-listbox__group { margin-top: var(--lg-space-1); padding-top: var(--lg-space-1); border-top: 1px solid var(--lg-border-2); }
 .lg-listbox__heading { padding: var(--lg-space-2) var(--lg-space-3) var(--lg-space-1); font-size: var(--lg-text-xs); font-weight: 600; color: var(--lg-fg-subtle); }
 .lg-listbox__empty { padding: var(--lg-space-4) var(--lg-space-3); text-align: center; color: var(--lg-fg-subtle); }
-.lg-option { display: flex; align-items: center; gap: var(--lg-space-2); min-height: 36px; padding: 6px var(--lg-space-3); line-height: 1.4; border-radius: 7px; cursor: pointer; scroll-margin: var(--lg-space-1); -webkit-tap-highlight-color: transparent; }
+.lg-option { display: flex; align-items: center; gap: var(--lg-space-2); min-height: 36px; padding: 6px var(--lg-space-3); line-height: 1.4; border-radius: var(--lg-radius-xs); cursor: pointer; scroll-margin: var(--lg-space-1); -webkit-tap-highlight-color: transparent; }
 /* The active option: a tint plus a brand bar on the leading edge (3:1), since focus itself stays on the input */
 .lg-option[data-active="true"] { background: var(--lg-bg-hover); box-shadow: inset 3px 0 0 var(--lg-primary); }
 .lg-option[aria-disabled="true"] { color: var(--lg-fg-disabled); cursor: not-allowed; }

@@ -17,7 +17,7 @@
 .lg-msg__content { display: flex; flex-direction: column; align-items: inherit; gap: 6px; min-width: 0; max-width: 100%; }
 .lg-msg__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--lg-space-2); padding-inline: 2px; font-size: var(--lg-text-xs); line-height: 1.5; color: var(--lg-fg-muted); }
 
-.lg-bubble { min-width: 0; max-width: 100%; padding: var(--lg-space-2) var(--lg-space-3); font-size: var(--lg-text-sm); line-height: 1.55; color: var(--lg-fg); background: var(--lg-bg-alt); border: 1px solid var(--lg-border); border-radius: 16px; overflow-wrap: anywhere; }
+.lg-bubble { min-width: 0; max-width: 100%; padding: var(--lg-space-2) var(--lg-space-3); font-size: var(--lg-text-sm); line-height: 1.55; color: var(--lg-fg); background: var(--lg-bg-alt); border: 1px solid var(--lg-border); border-radius: var(--lg-radius-xl); overflow-wrap: anywhere; }
 .lg-bubble[data-tone="primary"] { color: var(--lg-on-primary); background: var(--lg-primary); border-color: transparent; }
 .lg-bubble[data-tone="primary"] a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .lg-bubble > :first-child { margin-top: 0; }
@@ -34,7 +34,7 @@
 .lg-attachment { position: relative; display: flex; align-items: center; gap: var(--lg-space-3); min-width: 0; max-width: min(100%, 20rem); padding: var(--lg-space-2) var(--lg-space-3) var(--lg-space-2) var(--lg-space-2); font-size: var(--lg-text-sm); line-height: 1.4; color: var(--lg-fg); text-align: left; background: var(--lg-bg); border: 1px solid var(--lg-border-strong); border-radius: var(--lg-radius); overflow: hidden; }
 .lg-attachment:has(a.lg-attachment__name:hover) { border-color: var(--lg-border-control); }
 .lg-attachment:has(a.lg-attachment__name:focus-visible) { outline: 2px solid var(--lg-ring); outline-offset: 2px; }
-.lg-attachment__icon { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; color: var(--lg-fg-muted); background: var(--lg-bg-alt); border-radius: 8px; overflow: hidden; }
+.lg-attachment__icon { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; color: var(--lg-fg-muted); background: var(--lg-bg-alt); border-radius: var(--lg-radius); overflow: hidden; }
 .lg-attachment__icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .lg-attachment__text { display: flex; flex-direction: column; min-width: 0; }
 .lg-attachment__name { font-weight: 500; color: inherit; overflow-wrap: anywhere; }

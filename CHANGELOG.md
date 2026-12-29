@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Changed
+
+- The look of the Logos ID sites is the default: the pink of the logo (`--lg-brand: #ed166b`), and corners of 4, 6, 8 and 12 px instead of 6, 10, 12 and 16. Small buttons and fields have the corners of the others. To keep the old ones, set `--lg-radius-sm`, `--lg-radius`, `--lg-radius-lg` and `--lg-radius-xl`.
+- Less empty space: sections, footers and empty states take about a quarter less height.
+- No italics anywhere: `em`, `i` and `cite` stand upright, emphasis is weight, and comments in code are told apart by colour only.
+- `NavBrand` shows a logo as it is; it cut pictures to a circle. Round a square one yourself if you want that.
+- `Kbd` is set in the interface typeface. Only code uses a fixed-width one, which the system supplies.
+
 ### Added
 
 - `MapAreas`: shapes such as provinces or districts on a `Map`, from GeoJSON geometries, named on hover and pressable.

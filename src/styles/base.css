@@ -16,7 +16,11 @@
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
+  font-synthesis-style: none;
 }
+/* Emphasis is weight, never italics. */
+.lg-app :where(em, i, cite, dfn, var, address), .lg-root :where(em, i, cite, dfn, var, address) { font-style: normal; }
+:where(.lg-app, .lg-root) :where(em, i) { font-weight: 600; }
 .lg-app { background: var(--lg-bg); }
 body.lg-app, body:has(> .lg-app), body:has(> #root > .lg-app), body:has(> #app > .lg-app), body:has(> #__next > .lg-app) { margin: 0; }
 

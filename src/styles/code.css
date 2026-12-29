@@ -16,7 +16,7 @@
 .lg-codeblock__line[data-highlight="true"] { background: var(--lg-primary-soft); box-shadow: inset 3px 0 0 var(--lg-primary); }
 .lg-codeblock[data-numbers="true"] .lg-codeblock__pre { counter-reset: lg-line; }
 .lg-codeblock[data-numbers="true"] .lg-codeblock__line::before { counter-increment: lg-line; content: counter(lg-line); content: counter(lg-line) / ""; display: inline-block; width: 2.5ch; margin-right: var(--lg-space-4); text-align: right; color: var(--lg-fg-subtle); user-select: none; }
-.lg-tok-comment { color: var(--lg-code-comment); font-style: italic; }
+.lg-tok-comment { color: var(--lg-code-comment); }
 .lg-tok-string { color: var(--lg-code-string); }
 .lg-tok-keyword { color: var(--lg-code-keyword); }
 .lg-tok-number { color: var(--lg-code-number); }

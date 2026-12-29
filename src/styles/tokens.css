@@ -47,12 +47,12 @@
   --lg-space-12: 3rem;
   --lg-space-16: 4rem;
 
-  /* Radii: tags 6, controls 10, surfaces 12, dialogs 16, pills full */
+  /* Radii: items inside a surface 4, tags and controls 6, surfaces 8, dialogs 12, pills full */
   --lg-radius-xs: 4px;
   --lg-radius-sm: 6px;
-  --lg-radius: 10px;
-  --lg-radius-lg: 12px;
-  --lg-radius-xl: 16px;
+  --lg-radius: 6px;
+  --lg-radius-lg: 8px;
+  --lg-radius-xl: 12px;
   --lg-radius-full: 9999px;
 
   /* Control heights */
@@ -81,7 +81,7 @@
   --lg-ring: var(--lg-primary);
 
   /* ---------- Colours: light ---------- */
-  --lg-brand: #e92063;              /* logo pink; large text and fills only (4.3:1 on white) */
+  --lg-brand: #ed166b;              /* logo pink; large text and fills only (4.3:1 on white) */
   --lg-primary: #c81a54;            /* text, links and filled buttons (5.6:1 on white) */
   --lg-primary-hover: #ac1648;
   --lg-primary-active: #92113c;

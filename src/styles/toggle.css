@@ -1,4 +1,4 @@
-.lg-toggle { display: inline-flex; align-items: center; justify-content: center; gap: var(--lg-space-2); height: 36px; min-width: 36px; padding: 0 var(--lg-space-3); margin: 0; font: 500 var(--lg-text-sm)/1 var(--lg-font-sans); color: var(--lg-fg-2); background: transparent; border: 1px solid transparent; border-radius: 8px; cursor: pointer; transition: background var(--lg-duration) var(--lg-ease), color var(--lg-duration) var(--lg-ease); }
+.lg-toggle { display: inline-flex; align-items: center; justify-content: center; gap: var(--lg-space-2); height: 36px; min-width: 36px; padding: 0 var(--lg-space-3); margin: 0; font: 500 var(--lg-text-sm)/1 var(--lg-font-sans); color: var(--lg-fg-2); background: transparent; border: 1px solid transparent; border-radius: var(--lg-radius); cursor: pointer; transition: background var(--lg-duration) var(--lg-ease), color var(--lg-duration) var(--lg-ease); }
 .lg-toggle[data-size="sm"] { height: 30px; min-width: 30px; padding: 0 var(--lg-space-2); font-size: var(--lg-text-xs); }
 .lg-toggle:hover { background: var(--lg-bg-hover); color: var(--lg-fg); }
 .lg-toggle[data-variant="outline"] { border-color: var(--lg-border-strong); }
@@ -11,7 +11,7 @@
 .lg-seg { display: inline-flex; max-width: 100%; gap: 2px; padding: 3px; background: var(--lg-bg-hover); border-radius: var(--lg-radius); }
 .lg-seg[data-full="true"] { display: flex; }
 .lg-seg[data-full="true"] .lg-seg__item { flex: 1; }
-.lg-seg__item { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; height: 32px; padding: 0 var(--lg-space-3); margin: 0; font: 500 var(--lg-text-sm)/1 var(--lg-font-sans); color: var(--lg-fg-2); white-space: nowrap; background: transparent; border: 0; border-radius: 7px; cursor: pointer; transition: background var(--lg-duration) var(--lg-ease), color var(--lg-duration) var(--lg-ease); }
+.lg-seg__item { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; height: 32px; padding: 0 var(--lg-space-3); margin: 0; font: 500 var(--lg-text-sm)/1 var(--lg-font-sans); color: var(--lg-fg-2); white-space: nowrap; background: transparent; border: 0; border-radius: var(--lg-radius-xs); cursor: pointer; transition: background var(--lg-duration) var(--lg-ease), color var(--lg-duration) var(--lg-ease); }
 .lg-seg[data-size="sm"] .lg-seg__item { height: 26px; padding: 0 var(--lg-space-2); font-size: var(--lg-text-xs); }
 .lg-seg__item:hover { color: var(--lg-fg); }
 .lg-seg__item:disabled { color: var(--lg-fg-disabled); cursor: not-allowed; }

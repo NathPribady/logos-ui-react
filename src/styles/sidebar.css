@@ -11,7 +11,7 @@
 button.lg-sidebar__label { cursor: pointer; }
 button.lg-sidebar__label:hover { color: var(--lg-fg); }
 button.lg-sidebar__label[aria-expanded="false"] svg { transform: rotate(-90deg); }
-.lg-sidebar__item { display: flex; align-items: center; gap: var(--lg-space-2); min-height: 34px; padding: 6px var(--lg-space-3); font-size: var(--lg-text-sm); line-height: 1.35; color: var(--lg-fg-2); text-decoration: none; border-radius: 8px; }
+.lg-sidebar__item { display: flex; align-items: center; gap: var(--lg-space-2); min-height: 34px; padding: 6px var(--lg-space-3); font-size: var(--lg-text-sm); line-height: 1.35; color: var(--lg-fg-2); text-decoration: none; border-radius: var(--lg-radius); }
 .lg-sidebar__item:hover { color: var(--lg-fg); background: var(--lg-bg-hover); }
 /* Current page: tint, weight and a brand bar */
 .lg-sidebar__item[aria-current="page"] { color: var(--lg-primary); font-weight: 600; background: var(--lg-primary-soft); box-shadow: inset 3px 0 0 var(--lg-primary); }

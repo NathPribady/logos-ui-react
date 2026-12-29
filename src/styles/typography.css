@@ -30,7 +30,7 @@
 
 .lg-kbd {
   display: inline-block; padding: 0 var(--lg-space-2); min-width: 1.6em;
-  font: 500 var(--lg-text-xs)/1.7 var(--lg-font-mono); text-align: center; white-space: nowrap;
+  font: 500 var(--lg-text-xs)/1.7 var(--lg-font-sans); text-align: center; white-space: nowrap;
   color: var(--lg-fg-2); background: var(--lg-bg-alt);
   border: 1px solid var(--lg-border-strong); border-bottom-width: 2px; border-radius: var(--lg-radius-sm);
 }
