@@ -117,14 +117,25 @@ Light and dark themes are built in. Set `data-theme="light"`, `"dark"` or `"auto
 ## Language
 
 ```tsx
-import { LocaleProvider, localeId } from "@logosid/ui";
+import { LocaleProvider, messagesId } from "@logosid/ui";
 
-<LocaleProvider locale="id-ID" messages={localeId}>
+<LocaleProvider locale="id-ID" messages={messagesId}>
   <App />
 </LocaleProvider>;
 ```
 
 `locale` sets date and number formats, the first day of the week and the order in which dates are typed. `messages` may be partial. Without a provider the components speak English and format as `en`, whatever the browser's language, so a server and a browser always agree.
+
+## Names
+
+The same idea has the same name in every component, here and in the [Rust library](https://github.com/NathPribady/logos-ui-rust) (`valueFormat` there is `value_format`):
+
+- `value`, `defaultValue`, `onValueChange` for what a control holds; `open`, `defaultOpen`, `onOpenChange` for what opens. Other states follow the pattern: `selected`, `onSelectedChange`.
+- `tone` is the meaning of a colour (success, warning, danger), `variant` the way a component is drawn, `size` its size in steps.
+- `actions` holds buttons and links, `titleLevel` sets the heading level, `titleHidden`, `labelHidden` and `captionHidden` keep a text for screen readers only.
+- `dismissible` and `onDismiss` for what can be closed for good, `valueFormat` for how a number is written.
+
+From 1.0 on these stay as they are until the next major version: component and prop names, everything exported from `@logosid/ui`, the `--lg-*` variables, and the class of each component (`.lg-card`). The parts inside a component (`.lg-card__title`) and its markup may change in a minor version, so style them through variables and props where you can.
 
 ## Server rendering
 

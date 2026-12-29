@@ -2,6 +2,38 @@
 
 ## Unreleased
 
+### From 0.x to 1.0
+
+The names are settled: from 1.0 on they change only with a new major version. Where two components used different words for the same thing, one remains. TypeScript points out every place to change.
+
+| Component | Before | Now |
+| --- | --- | --- |
+| `Dialog`, `Sheet`, `Drawer` | `dismissable` | `dismissible` |
+| `Dialog`, `AlertDialog`, `Sheet`, `Drawer`, `ChartFrame`, `BarChart`, `LineChart` | `hideTitle` | `titleHidden` |
+| `AlertDialog` | `destructive` | `danger` |
+| `Alert` | `variant`, `onClose` | `tone`, `onDismiss` |
+| `toast()` | `variant`, type `ToastVariant` | `tone`, type `ToastTone` |
+| `Banner`, `SectionHeader` | `action` | `actions` |
+| `PageHeader`, `SectionHeader` | `level` | `titleLevel` |
+| `Accordion` | `headingLevel` | `titleLevel` |
+| `Slider`, `RangeSlider` | `formatValue` | `valueFormat` |
+| `NumberInput` | `format` | `valueFormat` |
+| `Combobox` | `onInputChange` | `onInputValueChange` |
+| `MultiSelect` | `creatable` | `allowCustomValue` |
+| `SegmentedBar` | `size` | `thickness` |
+| `BarChart` | `barSize` | `maxBarWidth` |
+| `BottomNav` | `always` | `alwaysVisible` |
+| `Tooltip` | `delay` | `openDelay` |
+| `Gallery`, `Lightbox` images | `thumb` | `thumbnail` |
+| `MessageList` | `start="end"` | `start="bottom"` |
+| Messages | `localeEn`, `localeId` | `messagesEn`, `messagesId` |
+
+In HTML and CSS written by hand, `.lg-alert` and `.lg-toast` take `data-tone` instead of `data-variant`.
+
+### Removed
+
+- Helpers that only the components need are no longer exported, such as `useFocusTrap`, `usePosition`, `useModal`, `niceTicks` and `getMonthGrid`. The hooks that remain are `useLocale`, `useTheme`, `useToday`, `useModKey` and `useMediaQuery`.
+
 ### Changed
 
 - The look of the Logos ID sites is the default: the pink of the logo (`--lg-brand: #ed166b`), and corners of 4, 6, 8 and 12 px instead of 6, 10, 12 and 16. Small buttons and fields have the corners of the others. To keep the old ones, set `--lg-radius-sm`, `--lg-radius`, `--lg-radius-lg` and `--lg-radius-xl`.
