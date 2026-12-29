@@ -44,6 +44,7 @@ In HTML and CSS written by hand, `.lg-alert` and `.lg-toast` take `data-tone` in
 
 ### Fixed
 
+- **WCAG 2.2, checked criterion by criterion.** What takes focus is no longer hidden behind a sticky `Navbar` or a `BottomNav` (2.4.11). `RangeSlider` and `Resizable` work without dragging: a press on the track moves the nearer thumb, and a press on the divider moves it by 10% (2.5.7). Focus is visible on a chosen day in the dark theme and on `VideoEmbed` over any picture, and in high-contrast mode on the divider, the chosen day, a selected tree row and the search field of `Command` (2.4.7). `npm run check:wcag` tests this on every page.
 - Large fields are 48 px high like large buttons. They were 52 px, so a search field and its button did not line up.
 - `import "@logosid/ui/styles.css"` type-checks with TypeScript 6 without a declaration of your own.
 
