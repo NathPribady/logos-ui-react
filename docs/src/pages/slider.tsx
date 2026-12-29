@@ -39,6 +39,7 @@ export default definePage({
     "Both are native range inputs, so touch, keyboard and screen readers work as the platform intends; valueFormat sets what is announced.",
     "RangeSlider is two labelled inputs (“Years, from” and “Years, to”) that cannot cross.",
     "On touch screens the thumb grows from 20 to 28 pixels and the track's touch area to 32.",
+    "A press on the track moves the thumb there, the nearer one of two, so nothing has to be dragged (WCAG 2.5.7).",
   ],
   keyboard: [
     ["← / → / ↑ / ↓", "Changes the value by one step"],

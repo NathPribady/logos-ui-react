@@ -17,6 +17,9 @@ function Guide() {
           <strong>Keyboard.</strong> Everything that works with a pointer works with the keyboard, focus is always visible as a 2 pixel ring, overlays trap focus and return it, and Escape closes them. Each page lists its keys.
         </li>
         <li>
+          <strong>Nothing hidden, nothing to drag.</strong> What takes focus stays clear of a sticky header and a bottom bar (WCAG 2.4.11), and whatever can be dragged also answers a press: sliders, dividers, drawers, carousels and maps (2.5.7).
+        </li>
+        <li>
           <strong>Contrast.</strong> Text meets 4.5 to 1 and control borders, focus rings and chart marks meet 3 to 1, in light and dark. Selected and current states never rely on colour alone: they add a bar, an underline, a check mark or a fill.
         </li>
         <li>
@@ -45,7 +48,7 @@ function Guide() {
       </ul>
       <h2 id="tested">How it is checked</h2>
       <p>
-        Every page of this documentation is run through axe-core in a real browser, in light and dark themes, as part of the build, and widgets have keyboard tests. Automated checks find perhaps a third of real problems, so the patterns were also written against the Authoring Practices and reviewed by hand with a keyboard. No library can promise conformance for your pages: test your own screens with a keyboard and a screen reader.
+        Every page of this documentation is run through axe-core in a real browser, in light and dark themes, as part of the build, and widgets have keyboard tests. A second check covers what axe cannot see: that every control visibly changes when it takes focus, in high-contrast mode too, that none is hidden, that wider text spacing cuts nothing off, and the contrast of borders, focus rings and chart colours. Automated checks find perhaps a third of real problems, so the patterns were also written against the Authoring Practices and reviewed by hand with a keyboard. No library can promise conformance for your pages: test your own screens with a keyboard and a screen reader.
       </p>
     </div>
   );
