@@ -18,4 +18,7 @@ describe("the visual guideline, in every stylesheet", () => {
   it("takes corners of 4 px and more from the scale", () => {
     for (const [file, text] of css) for (const [, value] of text.matchAll(/border-radius:\s*([^;}]+)/g)) expect(value, file).not.toMatch(/(^|\s)([5-9]|\d\d+)px/);
   });
+  it("gives fields and buttons of one size the same height", () => {
+    for (const [file, text] of css) if (["button.css", "input.css", "combobox.css"].includes(file)) for (const [rule] of text.matchAll(/[^{}]*\[data-size="(?:sm|lg)"\] \{[^}]*\}/g)) expect(rule, file).not.toMatch(/[ {](min-)?height: \d+px/);
+  });
 });
