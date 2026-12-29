@@ -29,9 +29,18 @@
         "default": "./dist/index.cjs"
       }
     },
-    "./styles.css": "./dist/styles.css",
-    "./tokens.css": "./dist/tokens.css",
-    "./css/*": "./dist/css/*",
+    "./styles.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/styles.css"
+    },
+    "./tokens.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/tokens.css"
+    },
+    "./css/*": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/css/*"
+    },
     "./package.json": "./package.json"
   },
   "files": [

@@ -42,6 +42,11 @@ In HTML and CSS written by hand, `.lg-alert` and `.lg-toast` take `data-tone` in
 - `NavBrand` shows a logo as it is; it cut pictures to a circle. Round a square one yourself if you want that.
 - `Kbd` is set in the interface typeface. Only code uses a fixed-width one, which the system supplies.
 
+### Fixed
+
+- Large fields are 48 px high like large buttons. They were 52 px, so a search field and its button did not line up.
+- `import "@logosid/ui/styles.css"` type-checks with TypeScript 6 without a declaration of your own.
+
 ### Added
 
 - `MapAreas`: shapes such as provinces or districts on a `Map`, from GeoJSON geometries, named on hover and pressable.
