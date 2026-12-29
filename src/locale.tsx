@@ -2,7 +2,7 @@ import * as React from "react";
 
 /**
  * Every string the components can show or announce by themselves. Pass your
- * own (or the bundled Indonesian set, `localeId`) to <LocaleProvider>.
+ * own (or the bundled Indonesian set, `messagesId`) to <LocaleProvider>.
  */
 export interface Messages {
   close: string;
@@ -148,7 +148,7 @@ export interface Messages {
   };
 }
 
-export const localeEn: Messages = {
+export const messagesEn: Messages = {
   close: "Close",
   dismiss: "Dismiss",
   loading: "Loading",
@@ -281,7 +281,7 @@ interface LocaleValue {
   locale: string;
   t: Messages;
 }
-const LocaleContext = /* @__PURE__ */ React.createContext<LocaleValue>({ locale: "en", t: localeEn });
+const LocaleContext = /* @__PURE__ */ React.createContext<LocaleValue>({ locale: "en", t: messagesEn });
 
 export interface LocaleProviderProps {
   /**
@@ -299,13 +299,13 @@ export interface LocaleProviderProps {
  * Sets the language of everything the components say by themselves (close
  * buttons, month names, validation messages…).
  *
- *   import { LocaleProvider, localeId } from "@logosid/ui";
- *   <LocaleProvider locale="id-ID" messages={localeId}>…</LocaleProvider>
+ *   import { LocaleProvider, messagesId } from "@logosid/ui";
+ *   <LocaleProvider locale="id-ID" messages={messagesId}>…</LocaleProvider>
  */
 export function LocaleProvider({ locale, messages, children }: LocaleProviderProps) {
   const inherited = React.useContext(LocaleContext).locale;
   const value = React.useMemo<LocaleValue>(
-    () => ({ locale: locale ?? inherited, t: messages ? { ...localeEn, ...messages, validation: { ...localeEn.validation, ...messages.validation } } : localeEn }),
+    () => ({ locale: locale ?? inherited, t: messages ? { ...messagesEn, ...messages, validation: { ...messagesEn.validation, ...messages.validation } } : messagesEn }),
     [locale, inherited, messages],
   );
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
